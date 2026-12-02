@@ -300,7 +300,7 @@ def plot_confusion_matrix(
     ax.set_xticklabels(["Guessed real", "Guessed synthetic"], fontsize=9)
     ax.set_yticks(range(len(labels)))
     ax.set_yticklabels(["True real", "True synthetic"], fontsize=9)
-    ax.set_title("Evaluator judgement accuracy", fontsize=12, color=TEXT, pad=10)
+    ax.set_title("Judgement Confusion Matrix", fontsize=12, color=TEXT, pad=10)
 
     cbar = fig.colorbar(im, ax=ax, shrink=0.8, pad=0.03)
     cbar.set_label("Row %", fontsize=9, color=MUTED)

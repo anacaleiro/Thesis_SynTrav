@@ -27,7 +27,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from prompt_template.generation_prompt import (
     ATYPICAL_ZERO_TRIP_PLAN,
 )
-from Rural_test.portugal_context import (
+from Scripts.portugal_context import (
     PORTUGAL_CONTEXT_FULL,
     PORTUGAL_CONTEXT_SHORT,
     build_portugal_context,
@@ -457,7 +457,7 @@ def run_generation_pipeline_portugal(
     use_daily_plan is always True — the ablation path is not relevant here.
 
     context_condition selects one of the four sensitivity-analysis conditions
-    (see prompt_template/portugal_context.py): "full" (baseline), "no_commuting",
+    (see Scripts/portugal_context.py): "full" (baseline), "no_commuting",
     "no_cycling", "minimal". Only the commuting-stats and cycling-note blocks
     differ between conditions — everything else in the prompt is identical.
     """

@@ -433,7 +433,7 @@ def build_mode_shift_table(
 # ── PT CONTEXT ABLATION: which injected prompt element drives the shift? ──────
 # The PT "full" prompt injects Oeiras-specific commuting statistics (a fact
 # block) plus a cycling treatment that varies in strength — see
-# prompt_template/portugal_context.py::_CONDITION_SPECS for the source of truth:
+# Scripts/portugal_context.py::_CONDITION_SPECS for the source of truth:
 #
 #   condition            commuting stats   cycling treatment
 #   full                      yes          soft    (descriptive: "not a viable mode")
@@ -459,7 +459,7 @@ PT_ABLATION_DIR = Path("Json_files/pt_ablations")
 # branch ablations off "full" — plot_ablation_mode_shares() groups the bars
 # to match, via _ABLATION_STAIRCASE below.
 # The four-step specificity staircase — the default, headline comparison.
-# "bare_location"/"minimal" (see prompt_template/portugal_context.py) were
+# "bare_location"/"minimal" (see Scripts/portugal_context.py) were
 # renamed here to "No context"/"Base context": "minimal" was never actually
 # minimal (it still carries modal ground truth, distance tables, the mobility
 # narrative, and walking constraints — see load_pt_ablation_records()
