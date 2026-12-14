@@ -34,7 +34,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from prompt_template.generation_prompt import (
     ATYPICAL_ZERO_TRIP_PLAN,
 )
-from Rural_test.portugal_context import (
+from Scripts.portugal_context import (
     PORTUGAL_CONTEXT_FULL,
     PORTUGAL_CONTEXT_SHORT,
     build_portugal_context,
