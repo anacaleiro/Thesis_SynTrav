@@ -95,7 +95,7 @@ from .viz_utils import (
     SD_BINS, SI_BINS,
     kde_curve, normalise, extract_si_gaps,
     CANONICAL_PURPOSE_ORDER,
-    mean_std_runs, prep_odin,
+    mean_std_runs, prep_odin, save_figure, panel_title,
 )
 
 
@@ -445,29 +445,22 @@ def plot_combined(
 
     set_style()
 
-    fig = plt.figure(figsize=(14, 7))
-    gs  = fig.add_gridspec(2, 6, hspace=0.55, wspace=0.45)
+    # Drawn at final print width (6.5 in ~ 16.5 cm) so text prints at 7-9 pt.
+    lw = 1.3
+    fig = plt.figure(figsize=(6.3, 4.4))
+    gs  = fig.add_gridspec(2, 3, hspace=0.62, wspace=0.45,
+                           left=0.10, right=0.97, top=0.93, bottom=0.10)
 
-    ax_dist = fig.add_subplot(gs[0, 0:2])
-    ax_dep  = fig.add_subplot(gs[0, 2:4])
-    ax_si   = fig.add_subplot(gs[0, 4:6])
-    ax_tpp  = fig.add_subplot(gs[1, 0:2])
-    ax_purp = fig.add_subplot(gs[1, 2:4])
+    ax_dist = fig.add_subplot(gs[0, 0])
+    ax_dep  = fig.add_subplot(gs[0, 1])
+    ax_si   = fig.add_subplot(gs[0, 2])
+    ax_tpp  = fig.add_subplot(gs[1, 0])
+    ax_purp = fig.add_subplot(gs[1, 1])
+    ax_leg  = fig.add_subplot(gs[1, 2])
 
     _panel_distance(ax_dist, odin_df, smp_runs, syntrav_runs)
-    strip_axes(ax_dist)
-    add_caption(ax_dist, "a", "Trip Distance", fontsize=11)
-
     _panel_departure(ax_dep, odin_df, smp_runs, syntrav_runs)
-    strip_axes(ax_dep)
-    ax_dep.set_ylabel("")
-    add_caption(ax_dep, "b", "Departure Time", fontsize=11)
-
     _panel_si(ax_si, odin_df, smp_runs, syntrav_runs)
-    strip_axes(ax_si)
-    ax_si.set_ylabel("")
-    add_caption(ax_si, "c", "Step Interval", fontsize=11)
-
     _draw_ecdf_panel(
         ax=ax_tpp,
         odin_vals=_trips_per_person(odin_df),
@@ -476,9 +469,6 @@ def plot_combined(
         xlabel="Trips per person",
         x_max=max_trips,
     )
-    strip_axes(ax_tpp)
-    add_caption(ax_tpp, "d", "Trips per Person", fontsize=11)
-
     _draw_ecdf_panel(
         ax=ax_purp,
         odin_vals=_unique_purposes_per_person(odin_df),
@@ -487,25 +477,33 @@ def plot_combined(
         xlabel="Unique purposes per person",
         x_max=max_purposes,
     )
-    strip_axes(ax_purp)
-    ax_purp.set_ylabel("")
-    add_caption(ax_purp, "e", "Purpose Diversity", fontsize=11)
 
-    smp_label = r"SMP (baseline, $\pm$1$\sigma$ over seeds)" if len(smp_runs) > 1 else "SMP (baseline)"
-    syn_label = r"SynTrav (LLM, $\pm$1$\sigma$ over seeds)" if len(syntrav_runs) > 1 else "SynTrav (LLM)"
+    titles = [(ax_dist, "a", "Trip distance"), (ax_dep, "b", "Departure time"),
+              (ax_si, "c", "Step interval"), (ax_tpp, "d", "Trips per person"),
+              (ax_purp, "e", "Purpose diversity")]
+    for ax, letter, title in titles:
+        strip_axes(ax)
+        panel_title(ax, letter, title)
+        for line in ax.get_lines():
+            line.set_linewidth(lw)
+    ax_si.yaxis.set_major_locator(mticker.MaxNLocator(4))
+    ax_dep.yaxis.set_major_locator(mticker.MaxNLocator(4))
+    ax_dist.yaxis.set_major_locator(mticker.MaxNLocator(4))
+
+    smp_label = "SMP baseline\n(mean $\\pm$1 SD over seeds)" if len(smp_runs) > 1 else "SMP baseline"
+    syn_label = "SynTrav\n(mean $\\pm$1 SD over seeds)" if len(syntrav_runs) > 1 else "SynTrav"
     handles = [
-        mlines.Line2D([], [], color=COLOR_ODIN,    lw=LW, ls=LS_ODIN,    label="ODiN (real data)"),
-        mlines.Line2D([], [], color=COLOR_SMP,     lw=LW, ls=LS_SMP,     label=smp_label),
-        mlines.Line2D([], [], color=COLOR_SYNTRAV, lw=LW, ls=LS_SYNTRAV, label=syn_label),
+        mlines.Line2D([], [], color=COLOR_ODIN,    lw=lw, ls=LS_ODIN,    label="ODiN (observed)"),
+        mlines.Line2D([], [], color=COLOR_SMP,     lw=lw, ls=LS_SMP,     label=smp_label),
+        mlines.Line2D([], [], color=COLOR_SYNTRAV, lw=lw, ls=LS_SYNTRAV, label=syn_label),
     ]
-    ax_si.legend(
-        handles=handles, loc="upper left", bbox_to_anchor=(1.04, 1.0),
-        frameon=False, fontsize=8, borderaxespad=0,
-    )
+    ax_leg.axis("off")
+    ax_leg.legend(handles=handles, loc="center left", frameon=False,
+                  fontsize=8, handlelength=2.2, labelspacing=0.9, borderaxespad=0)
 
     if save_path:
   
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -547,28 +545,33 @@ def plot_purpose_combined(
     set_style()
     plt.rcParams.update({"axes.spines.left": False, "xtick.direction": "out"})
 
-    fig, (ax_bars, ax_div) = plt.subplots(1, 2, figsize=(15, 6), sharey=True)
+    # Final print width (6.5 in): text prints at 7-9 pt.
+    fig, (ax_bars, ax_div) = plt.subplots(1, 2, figsize=(6.5, 4.0), sharey=True)
+    fig.subplots_adjust(left=0.26, right=0.98, top=0.93, bottom=0.20, wspace=0.08)
 
     y      = np.arange(len(order))
-    height = 0.25
+    height = 0.27
 
     ax_bars.barh(y + height, odin_vals.values, height, color=COLOR_ODIN,    alpha=0.90)
     ax_bars.barh(y,          smp_vals.values,  height, color=COLOR_SMP,     alpha=0.85)
     ax_bars.barh(y - height, llm_vals.values,  height, color=COLOR_SYNTRAV, alpha=0.85)
 
     ax_bars.set_yticks(y)
-    ax_bars.set_yticklabels(order, fontsize=8.5)
-    ax_bars.set_xlabel("Share of trips (%)", fontsize=9)
+    ax_bars.set_yticklabels(order, fontsize=8)
+    ax_bars.set_xlabel("Share of trips (%)", fontsize=8)
     ax_bars.set_xlim(0, max(odin_vals.max(), smp_vals.max(), llm_vals.max()) + 5)
     ax_bars.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"{x:.0f}%"))
     ax_bars.tick_params(left=False)
     strip_axes(ax_bars)
-    add_caption(ax_bars, "a", "Trip Purpose Distribution", fontsize=11)
+    panel_title(ax_bars, "a", "Share of trips by purpose")
 
-    x_max = max(llm_delta.abs().max(), smp_delta.abs().max()) + 4
+    x_max = max(llm_delta.abs().max(), smp_delta.abs().max()) + 6
 
-    ax_div.barh(y + height / 2, llm_delta.values, height, color=COLOR_SYNTRAV, alpha=0.85)
-    ax_div.barh(y - height / 2, smp_delta.values, height, color=COLOR_SMP,     alpha=0.85)
+    # Bars 0.4 rows apart (SMP above SynTrav, same order as panel a) so the
+    # value labels of the two bars in a row don't collide.
+    div_off, div_h = 0.2, 0.34
+    ax_div.barh(y - div_off, llm_delta.values, div_h, color=COLOR_SYNTRAV, alpha=0.85)
+    ax_div.barh(y + div_off, smp_delta.values, div_h, color=COLOR_SMP,     alpha=0.85)
     ax_div.axvline(0, color=COLOR_ODIN, linewidth=1.6, linestyle="-", zorder=5)
 
     for container, delta, color in [
@@ -582,33 +585,32 @@ def plot_purpose_combined(
             ax_div.text(
                 xpos + (0.2 if xpos >= 0 else -0.2),
                 bar.get_y() + bar.get_height() / 2,
-                f"{val:+.1f}pp",
+                f"{val:+.1f}",
                 va="center", ha="left" if xpos >= 0 else "right",
-                fontsize=6.5, color=color, fontweight="bold",
+                fontsize=6.5, color=color,
             )
 
-    ax_div.set_xlabel("Deviation from ODiN (pp)", fontsize=9)
+    ax_div.set_xlabel("Deviation from ODiN (percentage points)", fontsize=8)
     ax_div.set_xlim(-x_max, x_max)
-    ax_div.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"{x:+.0f}pp"))
+    ax_div.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"{x:+.0f}"))
     ax_div.tick_params(left=False)
     ax_div.axvspan( 0,  x_max, alpha=0.03, color=COLOR_SYNTRAV, zorder=0)
     ax_div.axvspan(-x_max, 0,  alpha=0.03, color="#444444",     zorder=0)
-    ax_div.text( x_max * 0.55, len(y) - 0.3, "Over",  fontsize=7, color="#aaaaaa", ha="center")
-    ax_div.text(-x_max * 0.55, len(y) - 0.3, "Under", fontsize=7, color="#aaaaaa", ha="center")
+    ax_div.text( x_max * 0.55, len(y) - 0.4, "Over",  fontsize=7, color="#777777", ha="center")
+    ax_div.text(-x_max * 0.55, len(y) - 0.4, "Under", fontsize=7, color="#777777", ha="center")
     strip_axes(ax_div)
-    add_caption(ax_div, "b", "Trip Purpose: Deviation from ODiN", fontsize=11)
+    panel_title(ax_div, "b", "Deviation from ODiN")
 
     handles = [
-        mpatches.Patch(color=COLOR_ODIN,    alpha=0.90, label="ODiN"),
-        mpatches.Patch(color=COLOR_SMP,     alpha=0.85, label="SMP"),
-        mpatches.Patch(color=COLOR_SYNTRAV, alpha=0.85, label="SynTrav (LLM)"),
+        mpatches.Patch(color=COLOR_ODIN,    alpha=0.90, label="ODiN (observed)"),
+        mpatches.Patch(color=COLOR_SMP,     alpha=0.85, label="SMP baseline"),
+        mpatches.Patch(color=COLOR_SYNTRAV, alpha=0.85, label="SynTrav"),
     ]
-    ax_div.legend(handles=handles, loc="lower right", fontsize=8, frameon=False)
+    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8,
+               frameon=False, bbox_to_anchor=(0.6, 0.0))
 
-    plt.tight_layout()
-
-    if save_path:      
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+    if save_path:
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -650,42 +652,44 @@ def plot_mode_distance(
               for r in runs]
     mean_table = sum(tables) / len(tables)
 
+    # `title` is no longer drawn inside the figure (journal style: the title
+    # belongs in the manuscript caption); the argument is kept for old calls.
+    set_style()
     n     = len(group_levels)
     ncols = 3
     nrows = (n + ncols) // ncols
-    fig, axes = plt.subplots(nrows, ncols, figsize=(14, 4 * nrows), sharey=True)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(6.5, 2.3 * nrows), sharey=True)
+    fig.subplots_adjust(left=0.09, right=0.99, top=0.94, bottom=0.12,
+                        wspace=0.12, hspace=0.75)
     axes_flat = np.atleast_1d(axes).flatten()
     x = np.arange(len(DIST_LABELS_KM))
 
-    for ax, grp in zip(axes_flat, group_levels):
+    for k, (ax, grp) in enumerate(zip(axes_flat, group_levels)):
         bottoms = np.zeros(len(DIST_LABELS_KM))
         for mode in MODES:
             shares = mean_table.loc[grp, mode].reindex(DIST_LABELS_KM).values
-            ax.bar(x, shares, bottom=bottoms, color=MODE_COLORS[mode], label=mode, width=0.65)
+            ax.bar(x, shares, bottom=bottoms, color=MODE_COLORS[mode], label=mode, width=0.7)
             bottoms += shares
-        ax.set_title(grp, fontsize=10)
+        panel_title(ax, "abcdefghij"[k], str(grp).capitalize())
         ax.set_xticks(x)
-        ax.set_xticklabels(DIST_LABELS_KM, rotation=30, ha="right", fontsize=8)
-        ax.set_ylabel("% of trips")
+        ax.set_xticklabels(DIST_LABELS_KM, rotation=35, ha="right", fontsize=7)
+        ax.tick_params(axis="x", length=2, pad=1)
+        if k % ncols == 0:
+            ax.set_ylabel("Share of trips (%)", fontsize=8)
         ax.set_ylim(0, 100)
         ax.spines[["top", "right"]].set_visible(False)
 
     legend_ax = axes_flat[len(group_levels)]
     legend_ax.axis("off")
     handles = [plt.Rectangle((0, 0), 1, 1, color=MODE_COLORS[m]) for m in MODES]
-    legend_ax.legend(handles, MODES, loc="center", fontsize=11,
-                      title="Mode", title_fontsize=12, borderpad=1.2, labelspacing=0.9)
+    legend_ax.legend(handles, MODES, loc="center", fontsize=8, frameon=False,
+                      title="Mode", title_fontsize=8, labelspacing=0.6)
 
     for ax in axes_flat[len(group_levels) + 1:]:
         ax.axis("off")
 
-    n_runs = len(runs)
-    suffix = f" (mean over {n_runs} seeds)" if n_runs > 1 else ""
-    plt.suptitle(title + suffix, fontsize=13, y=1.01)
-    plt.tight_layout()
-
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -763,31 +767,32 @@ def plot_mode_share(
     x     = np.arange(len(labels))
     width = 0.35
 
-    fig, ax = plt.subplots(figsize=(9, 5))
+    # Final print width (6.5 in): text prints at 7-8 pt.
+    fig, ax = plt.subplots(figsize=(6.5, 3.0))
     bars_real = ax.bar(x - width / 2, [real_shares[l] for l in labels], width,
-                        label="ODiN (real)", color=COLOR_ODIN)
+                        label="ODiN (observed)", color=COLOR_ODIN)
     n_runs    = len(runs)
-    syn_label = "SynTrav (mean over seeds)" if n_runs > 1 else "SynTrav"
+    syn_label = "SynTrav (mean ±1 SD over seeds)" if n_runs > 1 else "SynTrav"
     bars_syn  = ax.bar(x + width / 2, [syn_mean[l] for l in labels], width,
                         yerr=[syn_std[l] for l in labels] if n_runs > 1 else None,
-                        capsize=4, label=syn_label, color=COLOR_SYNTRAV)
+                        capsize=2, error_kw={"elinewidth": 0.8}, label=syn_label,
+                        color=COLOR_SYNTRAV)
 
-    ax.bar_label(bars_real, fmt="%.1f%%", padding=3, fontsize=9)
-    ax.bar_label(bars_syn,  fmt="%.1f%%", padding=(12 if n_runs > 1 else 3), fontsize=9)
+    ax.bar_label(bars_real, fmt="%.1f%%", padding=2, fontsize=7)
+    ax.bar_label(bars_syn,  fmt="%.1f%%", padding=(6 if n_runs > 1 else 2), fontsize=7)
 
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=11)
-    ax.set_ylabel("Share of trips (%)")
-    ax.set_title("Mode of Transportation")
-    ax.legend()
-    ax.set_ylim(0, max(max(real_shares.values()), max(syn_mean.values())) * 1.25)
+    ax.set_xticklabels(labels, fontsize=8)
+    ax.set_ylabel("Share of trips (%)", fontsize=8)
+    ax.legend(frameon=False, fontsize=8)
+    ax.set_ylim(0, max(max(real_shares.values()), max(syn_mean.values())) * 1.2)
     strip_axes(ax)
 
     plt.tight_layout()
 
     if save_path:
   
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -840,12 +845,14 @@ def plot_departure_by_persona(
     y_max = max(max(yo.max(), yl.max()) for yo, yl, _ in panels) * 1.15
 
     set_style()
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
-    fig.subplots_adjust(wspace=0.08)
+    # Final print width (6.5 in): text prints at 7-9 pt.
+    lw = 1.3
+    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.5), sharey=True)
+    fig.subplots_adjust(left=0.09, right=0.99, top=0.88, bottom=0.33, wspace=0.10)
 
-    for ax, g, (y_odin, y_llm, y_llm_std) in zip(axes, _PERSONA_GROUPS, panels):
-        ax.plot(x, y_odin, color=COLOR_ODIN,    lw=LW, ls=LS_ODIN)
-        ax.plot(x, y_llm,  color=COLOR_SYNTRAV, lw=LW, ls=LS_SYNTRAV)
+    for k, (ax, g, (y_odin, y_llm, y_llm_std)) in enumerate(zip(axes, _PERSONA_GROUPS, panels)):
+        ax.plot(x, y_odin, color=COLOR_ODIN,    lw=lw, ls=LS_ODIN)
+        ax.plot(x, y_llm,  color=COLOR_SYNTRAV, lw=lw, ls=LS_SYNTRAV)
         ax.fill_between(
             x, np.clip(y_llm - y_llm_std, 0, None), y_llm + y_llm_std,
             color=COLOR_SYNTRAV, alpha=ALPHA_BAND,
@@ -853,24 +860,24 @@ def plot_departure_by_persona(
         ax.set_xlim(0, 24)
         ax.set_ylim(0, y_max)
         ax.set_xticks([0, 6, 12, 18, 24])
-        ax.set_xticklabels(["0h", "6h", "12h", "18h", "24h"])
-        ax.set_title(g["title"], fontsize=10, pad=6)
-        ax.set_xlabel("Hour of day", fontsize=9)
+        panel_title(ax, "abc"[k], g["title"])
+        ax.set_xlabel("Hour of day", fontsize=8)
         strip_axes(ax)
 
-    axes[0].set_ylabel("Density", fontsize=9)
+    axes[0].set_ylabel("Density", fontsize=8)
 
     n_runs    = len(runs)
-    syn_label = r"SynTrav (LLM, $\pm$1$\sigma$ over seeds)" if n_runs > 1 else "SynTrav (LLM)"
+    syn_label = "SynTrav (mean ±1 SD over seeds)" if n_runs > 1 else "SynTrav"
     handles = [
-        mlines.Line2D([], [], color=COLOR_ODIN,    lw=LW, ls=LS_ODIN,    label="ODiN (real data)"),
-        mlines.Line2D([], [], color=COLOR_SYNTRAV, lw=LW, ls=LS_SYNTRAV, label=syn_label),
+        mlines.Line2D([], [], color=COLOR_ODIN,    lw=lw, ls=LS_ODIN,    label="ODiN (observed)"),
+        mlines.Line2D([], [], color=COLOR_SYNTRAV, lw=lw, ls=LS_SYNTRAV, label=syn_label),
     ]
-    axes[2].legend(handles=handles, loc="upper right", frameon=False, fontsize=8)
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=8,
+               bbox_to_anchor=(0.54, 0.0))
 
     if save_path:
   
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -895,7 +902,8 @@ def _row_norm_matrix(df: pd.DataFrame, purpose: str) -> np.ndarray:
     return mat
 
 
-def _draw_heatmap_panel(ax: plt.Axes, mat: np.ndarray, title: str) -> None:
+def _draw_heatmap_panel(ax: plt.Axes, mat: np.ndarray, title: str, letter: str = "",
+                        show_ylabels: bool = True) -> None:
     n_occ, n_dist = len(OCC_LEVELS), len(DIST_LABELS_KM)
     ax.imshow(mat, cmap=_CMAP, norm=_NORM, aspect="auto", interpolation="none")
 
@@ -906,38 +914,41 @@ def _draw_heatmap_panel(ax: plt.Axes, mat: np.ndarray, title: str) -> None:
                 rgba       = _CMAP(_NORM(val))
                 brightness = 0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]
                 txt_color  = "white" if brightness < 0.50 else "#2a1000"
-                ax.text(j, i, f"{val * 100:.0f}%", ha="center", va="center",
-                        fontsize=5.8, color=txt_color, fontweight="bold")
+                ax.text(j, i, f"{val * 100:.0f}", ha="center", va="center",
+                        fontsize=7, color=txt_color)
 
     ax.set_xticks(range(n_dist))
-    ax.set_xticklabels(DIST_LABELS_KM, fontsize=6.5, rotation=30, ha="right")
+    ax.set_xticklabels(DIST_LABELS_KM, fontsize=7, rotation=35, ha="right")
     ax.set_yticks(range(n_occ))
-    ax.set_yticklabels([o.capitalize() for o in OCC_LEVELS], fontsize=7)
-    ax.set_title(title, fontsize=9, fontweight="bold", pad=4)
+    ax.set_yticklabels([o.capitalize() for o in OCC_LEVELS] if show_ylabels else [],
+                       fontsize=7)
+    if letter:
+        panel_title(ax, letter, title, fontsize=8)
+    else:
+        ax.set_title(title, fontsize=8, fontweight="bold", pad=4)
     for spine in ax.spines.values():
         spine.set_visible(False)
-    ax.tick_params(length=0)
+    ax.tick_params(length=0, pad=2)
 
 
 def _draw_legend_panel(ax: plt.Axes) -> None:
     ax.axis("off")
-    ax.text(0.50, 0.92, "Share within occupation", transform=ax.transAxes,
-            ha="center", va="top", fontsize=8.5, fontweight="bold")
+    ax.text(0.50, 0.95, "Share of trips within\noccupation (%)", transform=ax.transAxes,
+            ha="center", va="top", fontsize=8)
 
-    cbar_ax = ax.inset_axes([0.08, 0.58, 0.84, 0.22])
+    cbar_ax = ax.inset_axes([0.10, 0.50, 0.80, 0.12])
     sm = plt.cm.ScalarMappable(cmap=_CMAP, norm=_NORM)
     sm.set_array([])
     cbar = plt.colorbar(sm, cax=cbar_ax, orientation="horizontal")
     cbar.set_ticks([0.0, 0.25, 0.50, 0.75])
-    cbar.set_ticklabels(["0%", "25%", "50%", ">=75%"])
-    cbar.ax.tick_params(labelsize=8, length=3)
+    cbar.set_ticklabels(["0", "25", "50", "≥75"])
+    cbar.ax.tick_params(labelsize=7, length=2)
     cbar.outline.set_linewidth(0.6)
 
-    ax.text(0.50, 0.10,
-            "- Each row sums to 100% within occupation x purpose.\n"
-            "- Services reflects smaller trip samples.",
+    ax.text(0.50, 0.05,
+            "Each row sums to 100%\nwithin occupation × purpose.",
             transform=ax.transAxes, ha="center", va="bottom",
-            fontsize=7, color="#666666", style="italic")
+            fontsize=7, color="#555555")
 
 
 def plot_dist_heatmap(
@@ -953,25 +964,22 @@ def plot_dist_heatmap(
         per_run = [_row_norm_matrix(r, purpose) for r in runs]
         matrices.append(np.mean(per_run, axis=0))
 
-    plt.rcParams.update({"font.family": "serif", "font.size": 9,
-                          "figure.dpi": 150, "pdf.fonttype": 42})
+    set_style()
 
-    fig, axes = plt.subplots(3, 3, figsize=(12, 10))
+    # Final print width (6.5 in): text prints at 7-8 pt.
+    fig, axes = plt.subplots(3, 3, figsize=(6.5, 6.6))
+    fig.subplots_adjust(left=0.13, right=0.99, top=0.96, bottom=0.08,
+                        wspace=0.08, hspace=0.55)
     axes_flat = axes.flatten()
 
-    for ax, purpose, mat in zip(axes_flat[:8], TOP_PURPOSES, matrices):
-        _draw_heatmap_panel(ax, mat, PURPOSE_SHORT.get(purpose, purpose))
+    for k, (ax, purpose, mat) in enumerate(zip(axes_flat[:8], TOP_PURPOSES, matrices)):
+        _draw_heatmap_panel(ax, mat, PURPOSE_SHORT.get(purpose, purpose),
+                            letter="abcdefgh"[k], show_ylabels=(k % 3 == 0))
     _draw_legend_panel(axes_flat[8])
-
-    n_runs = len(runs)
-    suffix = f" (mean over {n_runs} seeds)" if n_runs > 1 else ""
-    fig.suptitle("Trip distance distribution by purpose & occupation" + suffix,
-                 fontsize=11, fontweight="bold", y=1.01)
-    plt.tight_layout(h_pad=2.5, w_pad=1.8)
 
     if save_path:
 
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -1146,8 +1154,11 @@ def _render_activity_panel(ax, df, title, letter, xmin, xmax, ymin, ymax, kde_re
     ax.set_xlim(xmin, xmax)
     ax.set_ylim(ymin, ymax)
     try:
+        # Esri World Street Map: closest to the original OSM look (colours +
+        # place names) and needs no API key. tile.openstreetmap.org now blocks
+        # scripted requests and CartoDB requires a key.
         ctx.add_basemap(ax, crs="EPSG:3857",
-                        source=ctx.providers.OpenStreetMap.Mapnik,
+                        source=ctx.providers.Esri.WorldStreetMap,
                         zoom="auto", attribution=False)
     except Exception:
         ax.set_facecolor("#dce8d4")
@@ -1172,20 +1183,20 @@ def _render_activity_panel(ax, df, title, letter, xmin, xmax, ymin, ymax, kde_re
     for _, row in cat_groups.iterrows():
         pct = row["count"] / total * 100
         emoji, cat = row["emoji"], row["cat_name"]
-        ax.text(row["mean_x"] + 200, row["mean_y"] - 200, emoji,
-                fontsize=22, ha="center", va="center",
+        ax.text(row["mean_x"] + 120, row["mean_y"] - 120, emoji,
+                fontsize=13, ha="center", va="center",
                 color="black", alpha=0.2, zorder=5, fontproperties=_EMOJI_FONT)
         ax.text(row["mean_x"], row["mean_y"], emoji,
-                fontsize=22, ha="center", va="center",
+                fontsize=13, ha="center", va="center",
                 zorder=6, fontproperties=_EMOJI_FONT)
         legend_lines.append((emoji, cat, pct))
 
     n_lines = len(legend_lines)
-    line_h  = 0.068
-    pad     = 0.018
-    box_w   = 0.30
+    line_h  = 0.075
+    pad     = 0.02
+    box_w   = 0.36
     box_h   = n_lines * line_h + 2 * pad
-    lx = 0.97
+    lx = 0.98
     ly = 0.02
 
     ax.add_patch(mpatches.FancyBboxPatch(
@@ -1196,17 +1207,14 @@ def _render_activity_panel(ax, df, title, letter, xmin, xmax, ymin, ymax, kde_re
     ))
     for i, (emoji, cat, pct) in enumerate(reversed(legend_lines)):
         y_pos = ly + pad + i * line_h + line_h * 0.35
-        ax.text(lx - box_w + 0.012, y_pos,
+        ax.text(lx - box_w + 0.015, y_pos,
                 f"{emoji} {cat}  {pct:.0f}%",
-                transform=ax.transAxes, fontsize=7.8,
+                transform=ax.transAxes, fontsize=7,
                 va="center", ha="left", zorder=9,
                 fontproperties=_EMOJI_FONT)
 
-    ax.text(0.015, 0.975, f"({letter})",
-            transform=ax.transAxes, fontsize=12, fontfamily="serif",
-            va="top", ha="left", color="black", zorder=10,
-            bbox=dict(fc="white", alpha=0.6, ec="none", pad=1))
-    ax.set_title(title, fontsize=10.5, fontweight="bold", pad=6)
+    panel_title(ax, letter, title)
+    ax.set_aspect("equal")          # undistorted map
     ax.set_xticks([])
     ax.set_yticks([])
     for spine in ax.spines.values():
@@ -1242,34 +1250,32 @@ def plot_activity_intention(
 
     xmin, xmax, ymin, ymax = _rotterdam_bbox_merc()
 
-    fig, axes = plt.subplots(
-        1, n,
-        figsize=(7.2 * n + 1.0, 7.4),
-        gridspec_kw={"wspace": 0.05},
-    )
+    # Final print width (6.5 in). `fig_title` is no longer drawn (it belongs in
+    # the manuscript caption); the argument is kept for old calls.
+    set_style()
+    map_aspect = (ymax - ymin) / (xmax - xmin)
+    panel_w = (6.5 - 0.55) / n                     # leave room for the colour bar
+    fig_h = panel_w * map_aspect + 0.35            # + room for panel titles
+    fig, axes = plt.subplots(1, n, figsize=(6.5, fig_h))
     axes_flat = list(axes) if n > 1 else [axes]
 
     for ax, gkey, title, letter in zip(axes_flat, group_keys, panel_titles, letters):
         df = _load_activity_group(records, gkey)
         _render_activity_panel(ax, df, title, letter, xmin, xmax, ymin, ymax, kde_res)
 
-    fig.subplots_adjust(left=0.01, right=0.90, top=0.91, bottom=0.04)
-    cbar_ax = fig.add_axes([0.92, 0.08, 0.013, 0.78])
+    fig.subplots_adjust(left=0.005, right=0.905, top=1 - 0.28 / fig_h, bottom=0.01,
+                        wspace=0.04)
+    cbar_ax = fig.add_axes([0.925, 0.12, 0.018, 0.70])
     sm = ScalarMappable(cmap="RdYlGn_r", norm=Normalize(vmin=0, vmax=1))
     sm.set_array([])
     cbar = fig.colorbar(sm, cax=cbar_ax)
     cbar.set_ticks([0, 0.5, 1])
-    cbar.set_ticklabels(["Low", "Mid", "High"], fontsize=8.5)
-    cbar.set_label("Visit density (normalised)", fontsize=9, labelpad=7)
+    cbar.set_ticklabels(["Low", "Mid", "High"], fontsize=7)
+    cbar.set_label("Visit density (normalised)", fontsize=7.5, labelpad=4)
     cbar.outline.set_visible(False)
 
-    fig.suptitle(fig_title, fontsize=11.5, y=0.97, fontweight="bold")
-    fig.text(0.46, 0.005,
-             "Weekday activity destinations · Rotterdam · all day",
-             ha="center", va="bottom", fontsize=8.5, style="italic")
-
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path, kind="combo")
 
     plt.close(fig)
     return fig
@@ -1298,26 +1304,41 @@ def plot_distance_pair(odin_df, *run_label_pairs, save_path=None):
     x = np.linspace(0.05, x_max, 400)
     y_odin = kde_curve(odin_df["distance_km"].dropna().clip(upper=x_max), x)
 
-    fig, axes = plt.subplots(1, n, figsize=(5 * n, 4), sharey=True)
+    # Final print width (6.5 in, or 3.3 in for a single panel).
+    lw = 1.3
+    fig_w = 6.5 if n > 1 else 3.3
+    fig, axes = plt.subplots(1, n, figsize=(fig_w, 2.5), sharey=True)
+    fig.subplots_adjust(left=0.10 if n > 1 else 0.2, right=0.99, top=0.88,
+                        bottom=0.33, wspace=0.10)
     axes = list(axes) if n > 1 else [axes]
 
-    for ax, (runs, label) in zip(axes, conditions):
+    for k, (ax, (runs, label)) in enumerate(zip(axes, conditions)):
         y, y_std = mean_std_runs(
             [kde_curve(r["distance_km"].dropna().clip(upper=x_max), x) for r in runs]
         )
-        ax.plot(x, y_odin, color=COLOR_ODIN, lw=LW, ls=LS_ODIN, label="ODiN")
-        ax.plot(x, y, color=COLOR_SYNTRAV, label=label)
+        ax.plot(x, y_odin, color=COLOR_ODIN, lw=lw, ls=LS_ODIN)
+        ax.plot(x, y, color=COLOR_SYNTRAV, lw=lw)
         ax.fill_between(x, np.clip(y - y_std, 0, None), y + y_std,
                          color=COLOR_SYNTRAV, alpha=ALPHA_BAND)
-        ax.set_xlabel("Distance (km)")
+        ax.set_xlabel("Distance (km)", fontsize=8)
         ax.set_xlim(0, x_max)
-        ax.set_title(label)
+        panel_title(ax, "abcdefgh"[k], label)
         strip_axes(ax)
 
-    axes[0].set_ylabel("Density")
-    axes[0].legend(frameon=False, fontsize=9)
+    axes[0].set_ylabel("Density", fontsize=8)
+    multi = any(len(r) > 1 for r, _ in conditions)
+    handles = [
+        mlines.Line2D([], [], color=COLOR_ODIN, lw=lw, ls=LS_ODIN, label="ODiN (observed)"),
+        mlines.Line2D([], [], color=COLOR_SYNTRAV, lw=lw,
+                      label="SynTrav (mean ±1 SD over seeds)" if multi else "SynTrav"),
+    ]
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=8,
+               bbox_to_anchor=(0.55, 0.0))
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
+
+    plt.close(fig)
+    return fig
 
 

@@ -91,7 +91,7 @@ from .fig_gallery import (
 )
 from .viz_utils import (
     set_style, strip_axes, add_caption,
-    kde_curve, mean_std_runs, extract_si_gaps,
+    kde_curve, mean_std_runs, extract_si_gaps, save_figure, panel_title,
 )
 
 
@@ -193,7 +193,8 @@ def plot_province_ranking_map(
     provinces_gdf = _load_provinces_gdf()
     merged = provinces_gdf.merge(province_rank, on="province", how="left").to_crs(epsg=3857)
 
-    fig, ax = plt.subplots(figsize=(7, 9))
+    # Print size (~4.5 in wide). `title` is no longer drawn (manuscript caption).
+    fig, ax = plt.subplots(figsize=(4.5, 5.0))
     fig.patch.set_facecolor("white")
 
     merged.plot(
@@ -215,19 +216,22 @@ def plot_province_ranking_map(
         vmin=0, vmax=1,
     )
 
-    ctx.add_basemap(ax, source=ctx.providers.CartoDB.Positron)
+    ctx.add_basemap(ax, source=ctx.providers.Esri.WorldGrayCanvas)
 
     for _, row in merged.iterrows():
         cx, cy = row.geometry.centroid.x, row.geometry.centroid.y
         ax.text(cx, cy, row["province"], ha="center", va="center",
-                fontsize=7.5, color="black", weight="bold")
+                fontsize=7, color="black")
 
     ax.set_axis_off()
-    ax.set_title(title, fontsize=13, pad=12, color="black")
+    cbar_ax = fig.axes[-1] if len(fig.axes) > 1 else None
+    if cbar_ax is not None:
+        cbar_ax.tick_params(labelsize=7)
+        cbar_ax.yaxis.label.set_size(8)
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path, kind="combo")
 
     plt.close(fig)
     return fig
@@ -323,80 +327,82 @@ def plot_mode_shift(
                           fractions.
     save_path           : if given, saves "<save_path>.png" at 300 dpi.
     """
+    # Same design as the original (framed box, legend outside right, bold
+    # value labels), only scaled to the final print width (6.5 in) so text
+    # prints at 7-8 pt. `title` is not drawn (it goes in the caption).
     set_style()
     y_pos = np.arange(len(modes))
 
-    fig, ax = plt.subplots(figsize=(11, 5))
+    fig, ax = plt.subplots(figsize=(6.5, 3.0))
     fig.patch.set_facecolor("white")
     ax.set_facecolor("white")
 
     # Connector lines NL -> PT
     for i in range(len(modes)):
         ax.plot([nl[i], pt[i]], [y_pos[i], y_pos[i]],
-                color=LIGHT_GREY, linewidth=2, zorder=1, solid_capstyle="round")
+                color=LIGHT_GREY, linewidth=1.5, zorder=1, solid_capstyle="round")
 
     # IMOB target - vertical tick
     for i in range(len(modes)):
         ax.plot([imob[i], imob[i]], [y_pos[i] - 0.22, y_pos[i] + 0.22],
-                color=GREY, linewidth=2, linestyle="--", zorder=2)
+                color=GREY, linewidth=1.3, linestyle="--", zorder=2)
 
     # NL circles
-    ax.scatter(nl, y_pos, s=160, color=ORANGE, zorder=3, marker="o", linewidths=0)
+    ax.scatter(nl, y_pos, s=60, color=ORANGE, zorder=3, marker="o", linewidths=0)
 
     # PT triangles
-    ax.scatter(pt, y_pos, s=280, color=GREEN, zorder=3, marker="^", linewidths=0)
+    ax.scatter(pt, y_pos, s=100, color=GREEN, zorder=3, marker="^", linewidths=0)
 
     # Annotations: NL values
     for i, v in enumerate(nl):
         offset = -1.8 if nl[i] < pt[i] else 1.8
-        ax.text(v + offset, y_pos[i] + 0.28, f"{v}%",
-                ha="center", va="bottom", fontsize=9, color=ORANGE, fontweight="bold")
+        ax.text(v + offset, y_pos[i] + 0.25, f"{v}%",
+                ha="center", va="bottom", fontsize=7, color=ORANGE, fontweight="bold")
 
     # Annotations: PT values
     for i, v in enumerate(pt):
         offset = 1.8 if pt[i] > nl[i] else -1.8
-        ax.text(v + offset, y_pos[i] + 0.28, f"{v}%",
-                ha="center", va="bottom", fontsize=9, color=GREEN, fontweight="bold")
+        ax.text(v + offset, y_pos[i] + 0.25, f"{v}%",
+                ha="center", va="bottom", fontsize=7, color=GREEN, fontweight="bold")
 
     # Axes formatting
     ax.set_yticks(y_pos)
-    ax.set_yticklabels([MODE_DISPLAY_LABELS.get(m, m) for m in modes], fontsize=11, color=TEXT)
+    ax.set_yticklabels([MODE_DISPLAY_LABELS.get(m, m) for m in modes], fontsize=8, color=TEXT)
     ax.set_xlim(-7, 75)
     ax.set_ylim(-0.9, len(modes) - 0.1)
-    ax.set_xlabel("Behaviour shift (%)", fontsize=11, color=MUTED)
+    ax.set_xlabel("Behaviour shift (%)", fontsize=8, color=MUTED)
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{int(x)}%"))
-    ax.tick_params(axis="x", colors=MUTED, labelsize=10)
-    ax.tick_params(axis="y", length=0, pad=10)
+    ax.tick_params(axis="x", colors=MUTED, labelsize=7.5)
+    ax.tick_params(axis="y", length=0, pad=6)
 
     # Grid
     ax.set_xticks(np.arange(0, 75, 10))
-    ax.xaxis.grid(True, color=LIGHT_GREY, linewidth=0.8, zorder=0)
+    ax.xaxis.grid(True, color=LIGHT_GREY, linewidth=0.6, zorder=0)
     ax.set_axisbelow(True)
 
     # Frame
     for spine in ax.spines.values():
         spine.set_visible(True)
         spine.set_edgecolor(GREY)
-        spine.set_linewidth(1.2)
+        spine.set_linewidth(1.0)
 
     # Legend - top right outside, with correct markers
     nl_handle   = plt.Line2D([0], [0], marker="o", color="w",
-                             markerfacecolor=ORANGE, markersize=9,
+                             markerfacecolor=ORANGE, markersize=6,
                              label="NL synthetic")
     pt_handle   = plt.Line2D([0], [0], marker="^", color="w",
-                             markerfacecolor=GREEN, markersize=11,
+                             markerfacecolor=GREEN, markersize=7.5,
                              label="PT synthetic")
-    imob_handle = plt.Line2D([0], [0], color=GREY, linewidth=2,
+    imob_handle = plt.Line2D([0], [0], color=GREY, linewidth=1.3,
                              linestyle="--", label="IMOB 2017 target")
     ax.legend(handles=[nl_handle, pt_handle, imob_handle],
               loc="upper left", bbox_to_anchor=(1.02, 1.0),
-              fontsize=10, frameon=False, labelcolor=MUTED)
+              fontsize=7.5, frameon=False, labelcolor=MUTED)
 
-    ax.set_title(title, fontsize=13, color=TEXT, pad=12)
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -433,7 +439,7 @@ def build_mode_shift_table(
 # ── PT CONTEXT ABLATION: which injected prompt element drives the shift? ──────
 # The PT "full" prompt injects Oeiras-specific commuting statistics (a fact
 # block) plus a cycling treatment that varies in strength — see
-# Scripts/portugal_context.py::_CONDITION_SPECS for the source of truth:
+# prompt_template/portugal_context.py::_CONDITION_SPECS for the source of truth:
 #
 #   condition            commuting stats   cycling treatment
 #   full                      yes          soft    (descriptive: "not a viable mode")
@@ -459,7 +465,7 @@ PT_ABLATION_DIR = Path("Json_files/pt_ablations")
 # branch ablations off "full" — plot_ablation_mode_shares() groups the bars
 # to match, via _ABLATION_STAIRCASE below.
 # The four-step specificity staircase — the default, headline comparison.
-# "bare_location"/"minimal" (see Scripts/portugal_context.py) were
+# "bare_location"/"minimal" (see prompt_template/portugal_context.py) were
 # renamed here to "No context"/"Base context": "minimal" was never actually
 # minimal (it still carries modal ground truth, distance tables, the mobility
 # narrative, and walking constraints — see load_pt_ablation_records()
@@ -621,7 +627,9 @@ def plot_ablation_mode_shares(
     cluster_half_width = (slots.max() - slots.min()) / 2 + 0.5
     offsets = slots * bar_width
 
-    fig, ax = plt.subplots(figsize=(12, 5.5))
+    # Final print width (6.5 in). `title` and the divider note are no longer
+    # drawn (they belong in the manuscript caption).
+    fig, ax = plt.subplots(figsize=(6.5, 3.4))
     fig.patch.set_facecolor("white")
     ax.set_facecolor("white")
 
@@ -635,7 +643,7 @@ def plot_ablation_mode_shares(
         if target is not None:
             span = cluster_half_width * bar_width
             ax.plot([x[i] - span, x[i] + span], [target, target],
-                    color=GREY, linewidth=2, linestyle="--", zorder=4)
+                    color=GREY, linewidth=1.2, linestyle="--", zorder=4)
 
     # Divider between the staircase group and the branch-ablation group, one
     # per mode cluster (thin dotted line spanning the full plot height).
@@ -646,36 +654,26 @@ def plot_ablation_mode_shares(
                        linestyle=":", zorder=1)
 
     ax.set_xticks(x)
-    ax.set_xticklabels(modes, fontsize=11, color=TEXT)
-    ax.set_ylabel("Mode share (%)", fontsize=11, color=MUTED)
+    ax.set_xticklabels(modes, fontsize=8, color=TEXT)
+    ax.set_ylabel("Mode share (%)", fontsize=8, color=TEXT)
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda y, _: f"{int(y)}%"))
-    ax.tick_params(axis="y", colors=MUTED, labelsize=10)
-    ax.tick_params(axis="x", length=0, pad=8)
-    ax.yaxis.grid(True, color=LIGHT_GREY, linewidth=0.8, zorder=0)
+    ax.tick_params(axis="y", colors=TEXT, labelsize=8)
+    ax.tick_params(axis="x", length=0, pad=4)
+    ax.yaxis.grid(True, color=LIGHT_GREY, linewidth=0.6, zorder=0)
     ax.set_axisbelow(True)
 
     for spine in ax.spines.values():
         spine.set_visible(False)
 
     bar_handles, bar_labels = ax.get_legend_handles_labels()
-    imob_handle = plt.Line2D([0], [0], color=GREY, linewidth=2, linestyle="--", label="IMOB 2017 target")
+    imob_handle = plt.Line2D([0], [0], color=GREY, linewidth=1.2, linestyle="--", label="IMOB 2017 target")
     ax.legend(handles=bar_handles + [imob_handle], labels=bar_labels + ["IMOB 2017 target"],
-              loc="upper left", bbox_to_anchor=(1.02, 1.0),
-              fontsize=9.5, frameon=False, labelcolor=MUTED)
-
-    ax.set_title(title, fontsize=13, color=TEXT, pad=12)
-    if 0 < n_staircase < n_cond:
-        fig.suptitle(
-            "left of divider: specificity staircase (bare → minimal → full → strict)"
-            "   |   right of divider: single-factor removals from full",
-            fontsize=8.5, color=MUTED, style="italic", y=0.99,
-        )
-        plt.tight_layout(rect=[0, 0, 1, 0.94])
-    else:
-        plt.tight_layout()
+              loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=4,
+              fontsize=7.5, frameon=False, columnspacing=1.2, handlelength=1.5)
+    plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -784,61 +782,56 @@ def plot_combined_nl_pt(
 
     set_style()
 
-    fig = plt.figure(figsize=(14, 7))
-    gs  = fig.add_gridspec(2, 6, hspace=0.55, wspace=0.45)
+    # Same print-size layout as fig_gallery.plot_combined (6.5 in wide).
+    lw = 1.3
+    fig = plt.figure(figsize=(6.3, 4.4))
+    gs  = fig.add_gridspec(2, 3, hspace=0.62, wspace=0.45,
+                           left=0.10, right=0.97, top=0.93, bottom=0.10)
 
-    ax_dist = fig.add_subplot(gs[0, 0:2])
-    ax_dep  = fig.add_subplot(gs[0, 2:4])
-    ax_si   = fig.add_subplot(gs[0, 4:6])
-    ax_tpp  = fig.add_subplot(gs[1, 0:2])
-    ax_purp = fig.add_subplot(gs[1, 2:4])
+    ax_dist = fig.add_subplot(gs[0, 0])
+    ax_dep  = fig.add_subplot(gs[0, 1])
+    ax_si   = fig.add_subplot(gs[0, 2])
+    ax_tpp  = fig.add_subplot(gs[1, 0])
+    ax_purp = fig.add_subplot(gs[1, 1])
+    ax_leg  = fig.add_subplot(gs[1, 2])
 
     _panel_distance_nl_pt(ax_dist, nl_runs, pt_runs)
-    strip_axes(ax_dist)
-    add_caption(ax_dist, "a", "Trip Distance", fontsize=11)
-
     _panel_departure_nl_pt(ax_dep, nl_runs, pt_runs)
-    strip_axes(ax_dep)
-    ax_dep.set_ylabel("")
-    add_caption(ax_dep, "b", "Departure Time", fontsize=11)
-
     _panel_si_nl_pt(ax_si, nl_runs, pt_runs)
-    strip_axes(ax_si)
-    ax_si.set_ylabel("")
-    add_caption(ax_si, "c", "Step Interval", fontsize=11)
-
     _draw_ecdf_panel_nl_pt(
         ax_tpp,
         [_trips_per_person(r) for r in nl_runs],
         [_trips_per_person(r) for r in pt_runs],
         xlabel="Trips per person", x_max=max_trips,
     )
-    strip_axes(ax_tpp)
-    add_caption(ax_tpp, "d", "Trips per Person", fontsize=11)
-
     _draw_ecdf_panel_nl_pt(
         ax_purp,
         [_unique_purposes_per_person(r) for r in nl_runs],
         [_unique_purposes_per_person(r) for r in pt_runs],
         xlabel="Unique purposes per person", x_max=max_purposes,
     )
-    strip_axes(ax_purp)
-    ax_purp.set_ylabel("")
-    add_caption(ax_purp, "e", "Purpose Diversity", fontsize=11)
 
-    nl_label = r"NL synthetic ($\pm$1$\sigma$ over seeds)" if len(nl_runs) > 1 else "NL synthetic"
-    pt_label = r"PT synthetic ($\pm$1$\sigma$ over seeds)" if len(pt_runs) > 1 else "PT synthetic"
+    for ax, letter, title in [(ax_dist, "a", "Trip distance"), (ax_dep, "b", "Departure time"),
+                              (ax_si, "c", "Step interval"), (ax_tpp, "d", "Trips per person"),
+                              (ax_purp, "e", "Purpose diversity")]:
+        strip_axes(ax)
+        panel_title(ax, letter, title)
+        for line in ax.get_lines():
+            line.set_linewidth(lw)
+        ax.yaxis.set_major_locator(plt.MaxNLocator(4))
+
+    nl_label = "NL synthetic\n(mean $\\pm$1 SD over seeds)" if len(nl_runs) > 1 else "NL synthetic"
+    pt_label = "PT synthetic\n(mean $\\pm$1 SD over seeds)" if len(pt_runs) > 1 else "PT synthetic"
     handles = [
-        mlines.Line2D([], [], color=ORANGE, lw=2, label=nl_label),
-        mlines.Line2D([], [], color=GREEN,  lw=2, label=pt_label),
+        mlines.Line2D([], [], color=ORANGE, lw=lw, label=nl_label),
+        mlines.Line2D([], [], color=GREEN,  lw=lw, label=pt_label),
     ]
-    ax_si.legend(
-        handles=handles, loc="upper left", bbox_to_anchor=(1.04, 1.0),
-        frameon=False, fontsize=8, borderaxespad=0,
-    )
+    ax_leg.axis("off")
+    ax_leg.legend(handles=handles, loc="center left", frameon=False, fontsize=8,
+                  handlelength=2.2, labelspacing=0.9, borderaxespad=0)
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -912,52 +905,48 @@ def plot_mode_share_by_purpose(
 
     x = np.arange(len(MODE_ORDER_PURPOSE))
 
+    # Final print width (6.5 in): text prints at 7-8 pt. No in-figure title
+    # (it belongs in the manuscript caption).
     set_style()
     ncols = 2
     nrows = (n_purposes + ncols - 1) // ncols
-    fig, axes = plt.subplots(nrows, ncols, figsize=(13, 4 * nrows), sharey=True)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(6.5, 2.3 * nrows), sharey=True)
     fig.patch.set_facecolor("white")
     axes_flat = np.atleast_1d(axes).flatten()
 
-    for ax, purpose in zip(axes_flat, top_purposes):
+    for k, (ax, purpose) in enumerate(zip(axes_flat, top_purposes)):
         ax.set_facecolor("white")
 
         nl = [nl_shares[purpose][m] for m in MODE_ORDER_PURPOSE]
         pt = [pt_shares[purpose][m] for m in MODE_ORDER_PURPOSE]
 
-        # Lines
-        ax.plot(x, nl, color=ORANGE, linewidth=2, zorder=2)
-        ax.plot(x, pt, color=GREEN,  linewidth=2, zorder=2)
+        ax.plot(x, nl, color=ORANGE, linewidth=1.3, zorder=2)
+        ax.plot(x, pt, color=GREEN,  linewidth=1.3, zorder=2)
+        ax.scatter(x, nl, s=25, color=ORANGE, zorder=3, marker="o", linewidths=0)
+        ax.scatter(x, pt, s=40, color=GREEN,  zorder=3, marker="^", linewidths=0)
 
-        # Markers
-        ax.scatter(x, nl, s=120, color=ORANGE, zorder=3, marker="o", linewidths=0)
-        ax.scatter(x, pt, s=220, color=GREEN,  zorder=3, marker="^", linewidths=0)
-
-        # Value labels - PT's triangle marker (s=220) is visually larger than
-        # NL's circle (s=120), so it needs more clearance to keep the label
-        # from sitting on top of the marker.
-        NL_LABEL_OFFSET = 5.0
-        PT_LABEL_OFFSET = 8.0
+        # Value labels: the higher value goes above its marker, the lower below.
+        LABEL_OFFSET = 6.0
         for i, (nv, pv) in enumerate(zip(nl, pt)):
             nl_va = "bottom" if nv >= pv else "top"
             pt_va = "bottom" if pv > nv else "top"
-            nl_y  = nv + NL_LABEL_OFFSET if nl_va == "bottom" else nv - NL_LABEL_OFFSET
-            pt_y  = pv + PT_LABEL_OFFSET if pt_va == "bottom" else pv - PT_LABEL_OFFSET
-            ax.text(x[i], nl_y, f"{nv:.1f}%",
-                    ha="center", va=nl_va, fontsize=8, color=ORANGE, fontweight="bold")
-            ax.text(x[i], pt_y, f"{pv:.1f}%",
-                    ha="center", va=pt_va, fontsize=8, color=GREEN, fontweight="bold")
+            nl_y  = nv + LABEL_OFFSET if nl_va == "bottom" else nv - LABEL_OFFSET
+            pt_y  = pv + LABEL_OFFSET if pt_va == "bottom" else pv - LABEL_OFFSET
+            ax.text(x[i], nl_y, f"{nv:.0f}",
+                    ha="center", va=nl_va, fontsize=7, color=ORANGE)
+            ax.text(x[i], pt_y, f"{pv:.0f}",
+                    ha="center", va=pt_va, fontsize=7, color=GREEN)
 
-        ax.set_title(PURPOSE_DISPLAY.get(purpose, purpose),
-                     fontsize=11, color=TEXT, fontweight="bold", pad=8)
+        panel_title(ax, "abcdefgh"[k], PURPOSE_DISPLAY.get(purpose, purpose))
         ax.set_xticks(x)
-        ax.set_xticklabels(MODE_ORDER_PURPOSE, fontsize=10, color=TEXT)
-        ax.set_ylim(-14, 114)
+        ax.set_xticklabels(MODE_ORDER_PURPOSE, fontsize=8, color=TEXT)
+        ax.set_ylim(-16, 116)
         ax.set_yticks(np.arange(0, 101, 25))
         ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda y, _: f"{int(y)}%"))
-        ax.set_ylabel("% of trips", fontsize=9, color=MUTED)
-        ax.tick_params(axis="x", length=0, pad=6)
-        ax.tick_params(axis="y", colors=MUTED, labelsize=9)
+        if k % ncols == 0:
+            ax.set_ylabel("Share of trips (%)", fontsize=8, color=TEXT)
+        ax.tick_params(axis="x", length=0, pad=4)
+        ax.tick_params(axis="y", colors=TEXT, labelsize=8)
         ax.yaxis.grid(True, color=LIGHT_GREY, linewidth=0.8, zorder=0)
         ax.set_axisbelow(True)
 
@@ -970,22 +959,19 @@ def plot_mode_share_by_purpose(
     for ax in axes_flat[len(top_purposes):]:
         ax.axis("off")
 
-    nl_handle = plt.Line2D([0], [0], marker="o", color=ORANGE,
-                           markerfacecolor=ORANGE, markersize=8, label="NL synthetic")
-    pt_handle = plt.Line2D([0], [0], marker="^", color=GREEN,
-                           markerfacecolor=GREEN,  markersize=10, label="PT synthetic")
+    nl_handle = plt.Line2D([0], [0], marker="o", color=ORANGE, lw=1.3,
+                           markerfacecolor=ORANGE, markersize=5, label="NL synthetic")
+    pt_handle = plt.Line2D([0], [0], marker="^", color=GREEN, lw=1.3,
+                           markerfacecolor=GREEN,  markersize=6, label="PT synthetic")
     fig.legend(
         handles=[nl_handle, pt_handle],
-        loc="lower center", bbox_to_anchor=(0.5, -0.03),
-        ncol=2, fontsize=10, frameon=False, labelcolor=MUTED,
+        loc="lower center", bbox_to_anchor=(0.5, 0.0),
+        ncol=2, fontsize=8, frameon=False,
     )
-
-    fig.suptitle("Mode share shift by trip purpose: NL vs PT synthetic",
-                 fontsize=13, color=TEXT, fontweight="bold", y=1.02)
-    plt.tight_layout(rect=[0, 0.04, 1, 1])
+    plt.tight_layout(rect=[0, 0.05, 1, 1], h_pad=1.2)
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -1201,40 +1187,43 @@ def plot_pt_target_fit(
     y = np.arange(len(df))
     colors = [PT_TARGET_CATEGORY_COLORS.get(c, MUTED) for c in df["Category"]]
 
-    fig, ax = plt.subplots(figsize=(9, 0.42 * len(df) + 1.5))
+    # Final print width (6.5 in). `title` is no longer drawn (manuscript caption).
+    fig, ax = plt.subplots(figsize=(6.5, 0.2 * len(df) + 1.1))
     fig.patch.set_facecolor("white")
     ax.set_facecolor("white")
 
     ax.barh(y, df["% error"], color=colors, zorder=3, height=0.62)
-    ax.axvline(0, color=GREY, linewidth=1.4, zorder=4)
+    ax.axvline(0, color=GREY, linewidth=1.0, zorder=4)
 
     for yi, val in zip(y, df["% error"]):
         if pd.isna(val):
             continue
         ax.text(val + (2 if val >= 0 else -2), yi, f"{val:+.0f}%",
                  ha="left" if val >= 0 else "right", va="center",
-                 fontsize=8, color=TEXT)
+                 fontsize=7, color=TEXT)
 
+    lo, hi = df["% error"].min(), df["% error"].max()
+    pad = 0.12 * (hi - lo)
+    ax.set_xlim(min(lo, 0) - pad, max(hi, 0) + pad)   # room for the value labels
     ax.set_yticks(y)
-    ax.set_yticklabels(df.index, fontsize=9, color=TEXT)
-    ax.set_xlabel("PT synthetic vs IMOB 2017 target (% error)", fontsize=10, color=MUTED)
-    ax.xaxis.grid(True, color=LIGHT_GREY, linewidth=0.8, zorder=0)
+    ax.set_yticklabels(df.index, fontsize=7.5, color=TEXT)
+    ax.set_xlabel("PT synthetic vs IMOB 2017 target (% error)", fontsize=8, color=TEXT)
+    ax.tick_params(axis="x", labelsize=8)
+    ax.xaxis.grid(True, color=LIGHT_GREY, linewidth=0.6, zorder=0)
     ax.set_axisbelow(True)
     ax.tick_params(axis="y", length=0)
 
     for spine in ax.spines.values():
         spine.set_visible(False)
 
-    handles = [mlines.Line2D([0], [0], color=c, lw=6, label=cat)
+    handles = [mlines.Line2D([0], [0], color=c, lw=5, label=cat)
                for cat, c in PT_TARGET_CATEGORY_COLORS.items() if cat in df["Category"].values]
-    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.02, 1.0),
-              fontsize=9, frameon=False, labelcolor=MUTED)
-
-    ax.set_title(title, fontsize=13, color=TEXT, pad=12)
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0 + 0.5 / (0.2 * len(df) + 1.1)),
+              ncol=len(handles), fontsize=8, frameon=False)
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -1291,6 +1280,6 @@ def plot_activity_intention_pt(
             txt.set_text("Weekday activity destinations · Oeiras · all day")
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path, kind="combo")
 
     return fig

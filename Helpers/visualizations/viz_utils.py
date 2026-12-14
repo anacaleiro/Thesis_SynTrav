@@ -108,7 +108,31 @@ def set_style() -> None:
     })
 
 
-#Axis helpers 
+#Saving
+# Journal requirements: 1200 dpi line art, 600 dpi grayscale, 300 dpi colour
+# (at final size). Charts are treated as line art; maps/photos get 600 dpi.
+SAVE_DPI = {"line": 1200, "combo": 600}
+
+
+def save_figure(fig: plt.Figure, save_path, kind: str = "line") -> None:
+    """Save `fig` as <save_path>.jpg (journal submission) and <save_path>.pdf
+    (vector master). Any extension on `save_path` is ignored.
+
+    kind : "line"  -> charts, heatmaps, text (1200 dpi)
+           "combo" -> figures with a basemap or photo (600 dpi)
+    """
+    from pathlib import Path
+    base = Path(save_path)
+    if base.suffix.lower() in {".png", ".jpg", ".jpeg", ".pdf", ".svg"}:
+        base = base.with_suffix("")
+    base.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(f"{base}.pdf", bbox_inches="tight")
+    fig.savefig(f"{base}.jpg", dpi=SAVE_DPI[kind], bbox_inches="tight",
+                facecolor="white",
+                pil_kwargs={"quality": 95, "subsampling": 0, "optimize": True})
+
+
+#Axis helpers
 def strip_axes(ax: plt.Axes) -> None:
     """Remove top/right spines and disable gridlines."""
     ax.spines["top"].set_visible(False)
@@ -117,12 +141,19 @@ def strip_axes(ax: plt.Axes) -> None:
     ax.tick_params(direction="out", length=3)
 
 
+def panel_title(ax: plt.Axes, letter: str, title: str, fontsize: int = 9) -> None:
+    """Left-aligned panel heading "(a) Title" above `ax` (journal multi-part label)."""
+    ax.set_title(f"({letter}) {title}", loc="left", fontsize=fontsize,
+                 fontweight="bold", pad=6)
+
+
 def add_caption(ax: plt.Axes, letter: str, caption: str,
                 y_offset: float = -0.22, fontsize: int = 8) -> None:
-    """Place centred italic caption below the x-axis of `ax`."""
+    """Place centred italic caption, prefixed by the panel letter "(a)",
+    below the x-axis of `ax`."""
     ax.text(
         0.5, y_offset,
-        caption,
+        f"({letter}) {caption}" if letter else caption,
         transform=ax.transAxes,
         ha="center", va="top",
         style="italic", fontsize=fontsize,
@@ -410,7 +441,8 @@ def plot_purpose_divergence(
         "xtick.direction":  "out",
     })
 
-    fig, ax = plt.subplots(figsize=(10, 6))
+    # Final print width (6.5 in); no in-figure title (manuscript caption).
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
 
     y      = np.arange(len(order))
     height = 0.35
@@ -422,7 +454,7 @@ def plot_purpose_divergence(
 
     ax.axvline(0, color=COLOR_ODIN, linewidth=1.6, linestyle="-", zorder=5)
 
-    x_max = max(llm_delta.abs().max(), smp_delta.abs().max()) + 1
+    x_max = max(llm_delta.abs().max(), smp_delta.abs().max()) + 4   # room for value labels
 
     # Delta labels on bars (skip tiny bars)
     for bars, delta, color in [
@@ -436,14 +468,14 @@ def plot_purpose_divergence(
             ax.text(
                 xpos + (0.2 if xpos >= 0 else -0.2),
                 bar.get_y() + bar.get_height() / 2,
-                f"{val:+.1f}pp",
+                f"{val:+.1f}",
                 va="center", ha="left" if xpos >= 0 else "right",
-                fontsize=6.5, color=color, fontweight="bold",
+                fontsize=7, color=color,
             )
 
     ax.set_yticks(y)
-    ax.set_yticklabels(order, fontsize=8.5)
-    ax.set_xlabel("Deviation from ODiN (percentage points)", fontsize=9)
+    ax.set_yticklabels(order, fontsize=8)
+    ax.set_xlabel("Deviation from ODiN (percentage points)", fontsize=8)
     ax.set_xlim(-x_max, x_max)
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"{x:+.0f}pp"))
     ax.tick_params(left=False)
@@ -451,23 +483,21 @@ def plot_purpose_divergence(
 
     ax.axvspan( 0,  x_max, alpha=0.03, color=COLOR_SYNTRAV, zorder=0)
     ax.axvspan(-x_max, 0,  alpha=0.03, color="#444444",     zorder=0)
-    ax.text( x_max * 0.55, len(y) - 0.3, "Overestimated",  fontsize=7, color="#aaaaaa", ha="center")
-    ax.text(-x_max * 0.55, len(y) - 0.3, "Underestimated", fontsize=7, color="#aaaaaa", ha="center")
+    ax.text( x_max * 0.55, len(y) - 0.3, "Overestimated",  fontsize=7, color="#777777", ha="center")
+    ax.text(-x_max * 0.55, len(y) - 0.3, "Underestimated", fontsize=7, color="#777777", ha="center")
 
     handles = [
         mpatches.Patch(color=COLOR_SYNTRAV, alpha=0.85, label="LLM deviation"),
         mpatches.Patch(color=COLOR_SMP,     alpha=0.85, label="SMP deviation"),
         plt.Line2D([0], [0], color=COLOR_ODIN, lw=1.6, label="ODiN (reference = 0)"),
     ]
-    ax.legend(handles=handles, loc="lower right", fontsize=8)
-
-    add_caption(ax, "f", "Trip Purpose: Deviation from ODiN", fontsize=11)
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.16),
+              ncol=3, fontsize=8, frameon=False)
 
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.pdf", dpi=300, bbox_inches="tight")
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     return fig
 
@@ -519,7 +549,8 @@ def plot_purpose_bars(
     set_style()
     plt.rcParams.update({"axes.spines.left": False, "xtick.direction": "out"})
 
-    fig, ax = plt.subplots(figsize=(10, 6))
+    # Final print width (6.5 in); no in-figure title (manuscript caption).
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
 
     y      = np.arange(len(order))
     height = 0.25
@@ -529,8 +560,8 @@ def plot_purpose_bars(
     ax.barh(y - height,     llm_vals.values,  height, color=COLOR_SYNTRAV, alpha=0.85, label="SynTrav (LLM)")
 
     ax.set_yticks(y)
-    ax.set_yticklabels(order, fontsize=8.5)
-    ax.set_xlabel("Share of trips (%)", fontsize=9)
+    ax.set_yticklabels(order, fontsize=8)
+    ax.set_xlabel("Share of trips (%)", fontsize=8)
     ax.set_xlim(0, max(odin_vals.max(), smp_vals.max(), llm_vals.max()) + 5)
     ax.xaxis.set_major_formatter(
         __import__("matplotlib.ticker", fromlist=["FuncFormatter"])
@@ -544,15 +575,12 @@ def plot_purpose_bars(
         mpatches.Patch(color=COLOR_SMP,     alpha=0.85, label="SMP"),
         mpatches.Patch(color=COLOR_SYNTRAV, alpha=0.85, label="SynTrav (LLM)"),
     ]
-    ax.legend(handles=handles, loc="lower right", fontsize=8)
-
-    add_caption(ax, "g", "Trip Purpose Distribution", fontsize=11)
+    ax.legend(handles=handles, loc="lower right", fontsize=8, frameon=False)
 
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.pdf", dpi=300, bbox_inches="tight")
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     return fig
 
@@ -584,7 +612,8 @@ def plot_si_kde(
     y_syn, y_syn_std = mean_std_runs(run_kdes)
 
     set_style()
-    fig, ax = plt.subplots(figsize=(9, 5))
+    # Print size (4.5 in); no in-figure title (manuscript caption).
+    fig, ax = plt.subplots(figsize=(4.5, 2.8))
 
     ax.plot(x, y_odin, color=COLOR_ODIN,    lw=LW, ls=LS_ODIN)
     ax.plot(x, y_smp,  color=COLOR_SMP,     lw=LW, ls=LS_SMP)
@@ -608,14 +637,15 @@ def plot_si_kde(
         mlines.Line2D([], [], color=COLOR_SMP,     lw=LW, ls=LS_SMP,     label="SMP"),
         mlines.Line2D([], [], color=COLOR_SYNTRAV, lw=LW, ls=LS_SYNTRAV, label=syn_label),
     ]
-    ax.legend(handles=handles, loc="upper right", frameon=False, fontsize=9)
-
-    add_caption(ax, "c", "Step Interval")
+    for line in ax.get_lines():
+        line.set_linewidth(1.3)
+    for h in handles:
+        h.set_linewidth(1.3)
+    ax.legend(handles=handles, loc="upper right", frameon=False, fontsize=8)
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.pdf", dpi=300, bbox_inches="tight")
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.show()
     return fig

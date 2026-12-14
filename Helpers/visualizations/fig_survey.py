@@ -47,7 +47,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import matplotlib.colors as mcolors
 
-from .viz_utils import set_style, strip_axes, add_caption, COLOR_ODIN, COLOR_SYNTRAV
+from .viz_utils import set_style, strip_axes, add_caption, COLOR_ODIN, COLOR_SYNTRAV, save_figure, panel_title
 
 
 #  Output location
@@ -231,7 +231,8 @@ def plot_respondent_demographics(
                  [a for a in age_counts.index if a not in AGE_ORDER]
     age_counts = age_counts.reindex(age_order)
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+    # Final print width (6.5 in); no in-figure title (manuscript caption).
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.8))
     fig.patch.set_facecolor("white")
 
     for ax, counts, letter, caption in [
@@ -243,19 +244,18 @@ def plot_respondent_demographics(
         ax.bar(x, counts.values, color=NEUTRAL, alpha=0.85)
         for xi, v in zip(x, counts.values):
             ax.text(xi, v + 0.3, str(int(v)), ha="center", va="bottom",
-                    fontsize=9, color=TEXT)
+                    fontsize=7, color=TEXT)
         labels = [FAMILIARITY_DISPLAY.get(c, c) for c in counts.index]
         ax.set_xticks(x)
-        ax.set_xticklabels(labels, fontsize=8.5, rotation=25, ha="right")
-        ax.set_ylabel("Respondents", fontsize=9, color=MUTED)
+        ax.set_xticklabels(labels, fontsize=8, rotation=25, ha="right")
+        ax.set_ylabel("Respondents", fontsize=8, color=TEXT)
         strip_axes(ax)
-        add_caption(ax, letter, caption, fontsize=10)
+        panel_title(ax, letter, caption)
 
-    fig.suptitle("Survey respondent profile", fontsize=13, color=TEXT, fontweight="bold")
-    plt.tight_layout(rect=[0, 0.03, 1, 0.96])
+    plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -279,7 +279,8 @@ def plot_confusion_matrix(
     )
     pct = counts.div(counts.sum(axis=1), axis=0) * 100
 
-    fig, ax = plt.subplots(figsize=(5, 4.5))
+    # Print size (3.5 in, one column); no in-figure title (manuscript caption).
+    fig, ax = plt.subplots(figsize=(3.5, 2.7))
     fig.patch.set_facecolor("white")
 
     frac = pct.values / 100.0
@@ -292,24 +293,25 @@ def plot_confusion_matrix(
             txt_color  = "white" if brightness < 0.50 else "#2a1000"
             ax.text(
                 j, i, f"{pct.values[i, j]:.0f}%\n(n={counts.values[i, j]})",
-                ha="center", va="center", fontsize=10,
-                color=txt_color, fontweight="bold",
+                ha="center", va="center", fontsize=8,
+                color=txt_color,
             )
 
     ax.set_xticks(range(len(labels)))
-    ax.set_xticklabels(["Guessed real", "Guessed synthetic"], fontsize=9)
+    ax.set_xticklabels(["Guessed real", "Guessed synthetic"], fontsize=8)
     ax.set_yticks(range(len(labels)))
-    ax.set_yticklabels(["True real", "True synthetic"], fontsize=9)
-    ax.set_title("Judgement Confusion Matrix", fontsize=12, color=TEXT, pad=10)
+    ax.set_yticklabels(["True real", "True synthetic"], fontsize=8)
+    ax.tick_params(length=0)
 
-    cbar = fig.colorbar(im, ax=ax, shrink=0.8, pad=0.03)
-    cbar.set_label("Row %", fontsize=9, color=MUTED)
+    cbar = fig.colorbar(im, ax=ax, shrink=0.9, pad=0.04)
+    cbar.set_label("Row share (%)", fontsize=8, color=TEXT)
+    cbar.ax.tick_params(labelsize=7)
     cbar.ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda t, _: f"{t * 100:.0f}"))
 
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -337,27 +339,26 @@ def plot_plausibility_distribution(
     x = np.arange(len(ratings))
     width = 0.35
 
-    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    # Print size (4.5 in); no in-figure title (manuscript caption).
+    fig, ax = plt.subplots(figsize=(4.5, 2.8))
     fig.patch.set_facecolor("white")
 
     bars_real = ax.bar(x - width / 2, real_pct.values, width, color=REAL, alpha=0.90, label="Real diaries")
     bars_syn  = ax.bar(x + width / 2, syn_pct.values,  width, color=SYNTHETIC, alpha=0.85, label="Synthetic diaries")
-    ax.bar_label(bars_real, fmt="%.0f%%", padding=2, fontsize=8, color=MUTED)
-    ax.bar_label(bars_syn,  fmt="%.0f%%", padding=2, fontsize=8, color=MUTED)
+    ax.bar_label(bars_real, fmt="%.0f%%", padding=2, fontsize=7, color=TEXT)
+    ax.bar_label(bars_syn,  fmt="%.0f%%", padding=2, fontsize=7, color=TEXT)
 
     ax.set_xticks(x)
     ax.set_xticklabels(ratings)
-    ax.set_xlabel("Plausibility rating (1 = implausible, 5 = very plausible)", fontsize=9, color=MUTED)
-    ax.set_ylabel("Share of ratings (%)", fontsize=9, color=MUTED)
+    ax.set_xlabel("Plausibility rating (1 = implausible, 5 = very plausible)", fontsize=8, color=TEXT)
+    ax.set_ylabel("Share of ratings (%)", fontsize=8, color=TEXT)
     ax.set_ylim(0, max(real_pct.max(), syn_pct.max()) * 1.25)
     strip_axes(ax)
-    ax.legend(loc="upper left", frameon=False, fontsize=9)
-
-    ax.set_title("Plausibility ratings: real vs synthetic diaries", fontsize=12, color=TEXT, pad=10)
+    ax.legend(loc="upper left", frameon=False, fontsize=8)
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -378,30 +379,29 @@ def plot_accuracy_by_familiarity(
             [f for f in acc.index if f not in FAMILIARITY_ORDER]
     acc, n = acc.reindex(order), n.reindex(order)
 
-    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    # Print size (4.5 in); no in-figure title (manuscript caption).
+    fig, ax = plt.subplots(figsize=(4.5, 2.9))
     fig.patch.set_facecolor("white")
 
     x = np.arange(len(order))
     bars = ax.bar(x, acc.values, color=NEUTRAL, alpha=0.85)
     for xi, v, ni in zip(x, acc.values, n.values):
         ax.text(xi, v + 1.5, f"{v:.0f}%\n(n={ni})", ha="center", va="bottom",
-                fontsize=8.5, color=TEXT)
+                fontsize=7, color=TEXT)
 
-    ax.axhline(50, color=GREY, linewidth=1.2, linestyle="--", zorder=1)
-    ax.text(len(order) - 0.4, 51.5, "Chance level", fontsize=8, color=MUTED, ha="right")
+    ax.axhline(50, color=GREY, linewidth=0.9, linestyle="--", zorder=1)
+    ax.text(len(order) - 0.4, 51.5, "Chance level", fontsize=7, color=TEXT, ha="right")
 
     ax.set_xticks(x)
     ax.set_xticklabels([FAMILIARITY_DISPLAY.get(f, f) for f in order],
-                       fontsize=8.5, rotation=20, ha="right")
-    ax.set_ylabel("Guess accuracy (%)", fontsize=9, color=MUTED)
-    ax.set_ylim(0, max(acc.max() + 15, 60))
+                       fontsize=8, rotation=20, ha="right")
+    ax.set_ylabel("Guess accuracy (%)", fontsize=8, color=TEXT)
+    ax.set_ylim(0, max(acc.max() + 18, 60))
     strip_axes(ax)
-
-    ax.set_title("Guess accuracy by self-reported ODiN familiarity", fontsize=12, color=TEXT, pad=10)
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -427,19 +427,20 @@ def plot_per_diary_accuracy(
     )
     colors = [REAL if lbl == "real" else SYNTHETIC for lbl in stats["true_label"]]
 
-    fig, ax = plt.subplots(figsize=(8, 6))
+    # Print size (4.5 in); no in-figure title (manuscript caption).
+    fig, ax = plt.subplots(figsize=(4.5, 0.17 * len(stats) + 1.0))
     fig.patch.set_facecolor("white")
 
     y = np.arange(len(stats))
     ax.barh(y, stats["correct"].values, color=colors, alpha=0.88)
     for yi, v in zip(y, stats["correct"].values):
-        ax.text(v + 1.5, yi, f"{v:.0f}%", va="center", fontsize=8, color=TEXT)
+        ax.text(v + 1.5, yi, f"{v:.0f}%", va="center", fontsize=7, color=TEXT)
 
-    ax.axvline(50, color=GREY, linewidth=1.2, linestyle="--", zorder=1)
+    ax.axvline(50, color=GREY, linewidth=0.9, linestyle="--", zorder=1)
 
     ax.set_yticks(y)
-    ax.set_yticklabels(stats["diary_id"], fontsize=8.5)
-    ax.set_xlabel("Evaluators correctly identified this diary (%)", fontsize=9, color=MUTED)
+    ax.set_yticklabels(stats["diary_id"], fontsize=7)
+    ax.set_xlabel("Evaluators correctly identified this diary (%)", fontsize=8, color=TEXT)
     ax.set_xlim(0, 100)
     strip_axes(ax)
 
@@ -447,13 +448,11 @@ def plot_per_diary_accuracy(
         mpatches.Patch(color=REAL, alpha=0.88, label="True label: real"),
         mpatches.Patch(color=SYNTHETIC, alpha=0.88, label="True label: synthetic"),
     ]
-    ax.legend(handles=handles, loc="lower right", frameon=False, fontsize=9)
-
-    ax.set_title("Per-diary judgement accuracy", fontsize=12, color=TEXT, pad=10)
+    ax.legend(handles=handles, loc="lower right", frameon=False, fontsize=7.5)
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
@@ -482,7 +481,8 @@ def plot_implausibility_reasons(
     counts["total"] = counts.sum(axis=1)
     counts = counts.sort_values("total").tail(top_n)
 
-    fig, ax = plt.subplots(figsize=(9, 5))
+    # Final print width (6.5 in); no in-figure title (manuscript caption).
+    fig, ax = plt.subplots(figsize=(6.5, 0.28 * len(counts) + 0.9))
     fig.patch.set_facecolor("white")
 
     y = np.arange(len(counts))
@@ -491,16 +491,14 @@ def plot_implausibility_reasons(
             color=SYNTHETIC, alpha=0.85, label="Cited on synthetic diaries")
 
     ax.set_yticks(y)
-    ax.set_yticklabels(counts.index, fontsize=9)
-    ax.set_xlabel("Times cited", fontsize=9, color=MUTED)
+    ax.set_yticklabels(counts.index, fontsize=8)
+    ax.set_xlabel("Times cited", fontsize=8, color=TEXT)
     strip_axes(ax)
-    ax.legend(loc="lower right", frameon=False, fontsize=9)
-
-    ax.set_title("Reasons cited for a low plausibility rating", fontsize=12, color=TEXT, pad=10)
+    ax.legend(loc="lower right", frameon=False, fontsize=8)
     plt.tight_layout()
 
     if save_path:
-        fig.savefig(f"{save_path}.png", dpi=300, bbox_inches="tight")
+        save_figure(fig, save_path)
 
     plt.close(fig)
     return fig
