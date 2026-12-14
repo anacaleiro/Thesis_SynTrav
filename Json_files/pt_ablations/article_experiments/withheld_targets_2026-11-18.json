@@ -1,0 +1,620 @@
+{
+  "frozen_on": "2026-11-18",
+  "rule": "No number in W_all may appear in any prompt, calibration, model selection or tuning. W_C1 numbers appear in the Full prompt and are used only to evaluate C1 against B1. Do not edit after the first run.",
+  "source_file": "IMOB 2017, AML annex tables (INE), Census 2021 (pending)",
+  "notation": {
+    "x": "confidential (stored as null)",
+    "§": "low precision (listed under low_precision)"
+  },
+  "definitions": {
+    "TI": "individual transport; includes walking and cycling (checked: AML TI 84.1% vs car 58.9%)",
+    "TC": "public/collective transport = public bus + school/company bus + train + metro + boat + plane (reproduces IV.3 TC total exactly)",
+    "purpose_base_IV13": "IV.13 has no 'return home' category, unlike VII.1. Check the IMOB methodological note; until confirmed, compare against synthetic OUTBOUND trips only."
+  },
+  "W_all": {
+    "TC_share_by_sex_age": {
+      "source": "IMOB IV.3",
+      "geo": "AML",
+      "compare_to": "share of synthetic trips by public transport, by agent sex × age band",
+      "values": {
+        "AML": {
+          "TI_pct": 84.14,
+          "TC_pct": 15.48,
+          "OT_pct": 0.38
+        },
+        "Masculino": {
+          "TI_pct": 86.76,
+          "TC_pct": 12.77,
+          "OT_pct": 0.47
+        },
+        "Masculino 6 a 24 anos": {
+          "TI_pct": 80.63,
+          "TC_pct": 19.29,
+          "OT_pct": 0.08
+        },
+        "Masculino 25 a 44 anos": {
+          "TI_pct": 87.21,
+          "TC_pct": 12.29,
+          "OT_pct": 0.5
+        },
+        "Masculino 45 a 64 anos": {
+          "TI_pct": 89.11,
+          "TC_pct": 10.39,
+          "OT_pct": 0.5
+        },
+        "Masculino 65 a 84 anos": {
+          "TI_pct": 89.61,
+          "TC_pct": 9.54,
+          "OT_pct": 0.85
+        },
+        "Feminino": {
+          "TI_pct": 81.73,
+          "TC_pct": 17.97,
+          "OT_pct": 0.29
+        },
+        "Feminino 6 a 24 anos": {
+          "TI_pct": 77.21,
+          "TC_pct": 22.72,
+          "OT_pct": 0.07
+        },
+        "Feminino 25 a 44 anos": {
+          "TI_pct": 83.43,
+          "TC_pct": 16.45,
+          "OT_pct": 0.13
+        },
+        "Feminino 45 a 64 anos": {
+          "TI_pct": 81.56,
+          "TC_pct": 18.07,
+          "OT_pct": 0.37
+        },
+        "Feminino 65 a 84 anos": {
+          "TI_pct": 83.93,
+          "TC_pct": 15.34,
+          "OT_pct": 0.73
+        }
+      }
+    },
+    "TC_share_by_employment": {
+      "source": "IMOB IV.4",
+      "geo": "AML",
+      "values": {
+        "AML": {
+          "TI_pct": 84.14,
+          "TC_pct": 15.48,
+          "OT_pct": 0.38
+        },
+        "Trabalha": {
+          "TI_pct": 83.44,
+          "TC_pct": 16.22,
+          "OT_pct": 0.34
+        },
+        "Estuda": {
+          "TI_pct": 65.38,
+          "TC_pct": 34.54,
+          "OT_pct": 0.08
+        },
+        "Desempregado(a)": {
+          "TI_pct": 87.22,
+          "TC_pct": 12.61,
+          "OT_pct": 0.17
+        },
+        "Reformado(a)": {
+          "TI_pct": 87.74,
+          "TC_pct": 11.63,
+          "OT_pct": 0.63
+        },
+        "Doméstico(a)": {
+          "TI_pct": 90.4,
+          "TC_pct": 9.33,
+          "OT_pct": 0.28
+        },
+        "Outros inativos": {
+          "TI_pct": 86.34,
+          "TC_pct": 9.83,
+          "OT_pct": 3.84
+        },
+        "Outras situações": {
+          "TI_pct": 90.37,
+          "TC_pct": 9.59,
+          "OT_pct": 0.04
+        }
+      }
+    },
+    "TC_share_by_education": {
+      "source": "IMOB IV.5",
+      "geo": "AML",
+      "values": {
+        "AML": {
+          "TI_pct": 84.14,
+          "TC_pct": 15.48,
+          "OT_pct": 0.38
+        },
+        "Até ao ensino básico (1º ciclo)": {
+          "TI_pct": 84.8,
+          "TC_pct": 14.54,
+          "OT_pct": 0.66
+        },
+        "Ensino básico (2º e 3º ciclo)": {
+          "TI_pct": 82.02,
+          "TC_pct": 17.58,
+          "OT_pct": 0.4
+        },
+        "Ensino secundário e pós-sec.": {
+          "TI_pct": 81.66,
+          "TC_pct": 18.02,
+          "OT_pct": 0.31
+        },
+        "Ensino superior": {
+          "TI_pct": 86.75,
+          "TC_pct": 13.08,
+          "OT_pct": 0.17
+        },
+        "Outras situações": {
+          "TI_pct": 92.64,
+          "TC_pct": 6.78,
+          "OT_pct": 0.57
+        }
+      }
+    },
+    "oeiras_mode_share": {
+      "source": "IMOB IV.1",
+      "geo": "Oeiras residents",
+      "strength": "strong for C1, medium for Full (Full prompt has the AML marginal)",
+      "values": {
+        "car": 64.7,
+        "walk": 19.7,
+        "bicycle": 0.24,
+        "public_transport_TC": 13.39,
+        "other": 1.94
+      },
+      "low_precision_modes": [
+        "plane"
+      ],
+      "confidential_modes": [
+        "boat"
+      ],
+      "for_reference_AML_same_grouping": {
+        "car": 58.92,
+        "walk": 23.01,
+        "bicycle": 0.49,
+        "public_transport_TC": 15.48,
+        "other": 2.11
+      }
+    },
+    "oeiras_purpose_share": {
+      "source": "IMOB IV.13",
+      "geo": "Oeiras residents",
+      "strength": "strong for C1, medium for Full",
+      "values": {
+        "work": 29.58,
+        "study": 9.94,
+        "accompany": 13.19,
+        "leisure": 13.65,
+        "shopping": 19.14,
+        "personal_business": 13.78,
+        "other": 0.72
+      }
+    },
+    "arrival_hour_by_purpose_weekday": {
+      "source": "IMOB VII.1",
+      "geo": "AML",
+      "role": "secondary; synthetic arrival = departure + mode-specific mean duration (approximation)",
+      "unit": "% of each purpose's trips by arrival hour",
+      "values": {
+        "work": {
+          "01": 0.12,
+          "02": 0.08,
+          "03": 0.02,
+          "04": 0.01,
+          "05": 0.45,
+          "06": 1.53,
+          "07": 4.75,
+          "08": 16.5,
+          "09": 28.75,
+          "10": 19.2,
+          "11": 6.11,
+          "12": 3.01,
+          "13": 2.17,
+          "14": 3.13,
+          "15": 4.74,
+          "16": 3.03,
+          "17": 1.57,
+          "18": 1.34,
+          "19": 1.63,
+          "20": 0.7,
+          "21": 0.43,
+          "22": 0.1,
+          "23": 0.28,
+          "24": 0.34
+        },
+        "study": {
+          "01": 0.15,
+          "02": 0.07,
+          "03": 0.01,
+          "04": null,
+          "05": null,
+          "06": null,
+          "07": 0.42,
+          "08": 12.24,
+          "09": 50.43,
+          "10": 12.06,
+          "11": 2.86,
+          "12": 1.12,
+          "13": 1.78,
+          "14": 4.69,
+          "15": 3.16,
+          "16": 1.88,
+          "17": 1.95,
+          "18": 2.68,
+          "19": 2.41,
+          "20": 1.04,
+          "21": 0.41,
+          "22": 0.37,
+          "23": 0.14,
+          "24": 0.13
+        },
+        "accompany": {
+          "01": 0.25,
+          "02": 0.14,
+          "03": 0.15,
+          "04": null,
+          "05": null,
+          "06": 0.31,
+          "07": 0.54,
+          "08": 7.61,
+          "09": 24.95,
+          "10": 8.26,
+          "11": 2.07,
+          "12": 0.87,
+          "13": 1.63,
+          "14": 2.65,
+          "15": 1.85,
+          "16": 3.3,
+          "17": 7.62,
+          "18": 13.87,
+          "19": 14.22,
+          "20": 5.46,
+          "21": 1.91,
+          "22": 1.22,
+          "23": 0.49,
+          "24": 0.61
+        },
+        "leisure": {
+          "01": 0.45,
+          "02": 0.05,
+          "03": 0.16,
+          "04": null,
+          "05": null,
+          "06": 0.3,
+          "07": 0.66,
+          "08": 2.26,
+          "09": 4.93,
+          "10": 10.55,
+          "11": 9.17,
+          "12": 4.46,
+          "13": 1.72,
+          "14": 2.32,
+          "15": 7.44,
+          "16": 5.67,
+          "17": 7.58,
+          "18": 6.52,
+          "19": 12.47,
+          "20": 10.32,
+          "21": 7.3,
+          "22": 3.24,
+          "23": 1.46,
+          "24": 0.95
+        },
+        "shopping": {
+          "01": 0.51,
+          "02": 0.1,
+          "03": 0.05,
+          "04": null,
+          "05": null,
+          "06": null,
+          "07": 0.08,
+          "08": 0.44,
+          "09": 4.69,
+          "10": 12.23,
+          "11": 19.11,
+          "12": 9.52,
+          "13": 7.65,
+          "14": 6.18,
+          "15": 7.24,
+          "16": 6.37,
+          "17": 4.6,
+          "18": 5.74,
+          "19": 4.1,
+          "20": 3.13,
+          "21": 4.64,
+          "22": 1.98,
+          "23": 1.09,
+          "24": 0.54
+        },
+        "personal_business": {
+          "01": 0.06,
+          "02": 0.54,
+          "03": null,
+          "04": null,
+          "05": null,
+          "06": null,
+          "07": 0.47,
+          "08": 2.71,
+          "09": 6.5,
+          "10": 14.04,
+          "11": 14.57,
+          "12": 10.67,
+          "13": 4.82,
+          "14": 5.66,
+          "15": 7.43,
+          "16": 8.44,
+          "17": 5.59,
+          "18": 4.71,
+          "19": 5.68,
+          "20": 3.28,
+          "21": 2.9,
+          "22": 1.07,
+          "23": 0.37,
+          "24": 0.46
+        },
+        "other": {
+          "01": null,
+          "02": null,
+          "03": null,
+          "04": null,
+          "05": null,
+          "06": null,
+          "07": 2.09,
+          "08": 7.57,
+          "09": 5.8,
+          "10": 13.69,
+          "11": 7.14,
+          "12": 7.46,
+          "13": 3.92,
+          "14": 8.07,
+          "15": 7.53,
+          "16": 3.12,
+          "17": 6.66,
+          "18": 7.22,
+          "19": 6.81,
+          "20": 6.14,
+          "21": 2.56,
+          "22": 1.29,
+          "23": 0.57,
+          "24": 2.36
+        },
+        "return_home": {
+          "01": 2.45,
+          "02": 0.97,
+          "03": 0.52,
+          "04": 0.24,
+          "05": 0.09,
+          "06": 0.03,
+          "07": 0.09,
+          "08": 0.33,
+          "09": 1.67,
+          "10": 2.8,
+          "11": 3.07,
+          "12": 4.62,
+          "13": 4.87,
+          "14": 5.84,
+          "15": 3.62,
+          "16": 3.85,
+          "17": 7.16,
+          "18": 13.57,
+          "19": 15.59,
+          "20": 12.75,
+          "21": 7.22,
+          "22": 3.7,
+          "23": 2.6,
+          "24": 2.36
+        }
+      }
+    },
+    "mean_distance_by_purpose_x_mode": {
+      "source": "IMOB IV.17",
+      "geo": "AML",
+      "role": "secondary; only the purpose × mode cells are withheld, the margins are in the Full prompt; synthetic distance from distance-class midpoints",
+      "unit": "km",
+      "values": {
+        "AML": {
+          "total": 11.02,
+          "car_driver": 12.8,
+          "car_passenger": 13.4,
+          "bus_public": 12.14,
+          "train": 19.09,
+          "metro": 8.56,
+          "walk": 1.48,
+          "bicycle": 8.84
+        },
+        "Trabalho": {
+          "total": 14.76,
+          "car_driver": 14.66,
+          "car_passenger": 15.83,
+          "bus_public": 12.5,
+          "train": 18.46,
+          "metro": 8.9,
+          "walk": 1.39,
+          "bicycle": 8.0
+        },
+        "Estudo": {
+          "total": 6.87,
+          "car_driver": 14.14,
+          "car_passenger": 5.7,
+          "bus_public": 10.69,
+          "train": 20.07,
+          "metro": 7.54,
+          "walk": 1.54,
+          "bicycle": 7.52
+        },
+        "Acompanhar familiares/amigos": {
+          "total": 7.08,
+          "car_driver": 7.45,
+          "car_passenger": 10.04,
+          "bus_public": 8.56,
+          "train": 15.99,
+          "metro": 7.09,
+          "walk": 1.27,
+          "bicycle": 0.87
+        },
+        "Lazer": {
+          "total": 14.2,
+          "car_driver": 18.97,
+          "car_passenger": 20.73,
+          "bus_public": 18.99,
+          "train": 13.64,
+          "metro": 5.73,
+          "walk": 1.96,
+          "bicycle": 9.24
+        },
+        "Compras": {
+          "total": 5.67,
+          "car_driver": 7.73,
+          "car_passenger": 10.57,
+          "bus_public": 6.71,
+          "train": 15.5,
+          "metro": 6.59,
+          "walk": 1.36,
+          "bicycle": 8.87
+        },
+        "Assuntos pessoais": {
+          "total": 16.93,
+          "car_driver": 19.6,
+          "car_passenger": 20.06,
+          "bus_public": 17.26,
+          "train": 26.62,
+          "metro": 6.7,
+          "walk": 1.53,
+          "bicycle": 11.79
+        },
+        "Regresso a casa": {
+          "total": 10.85,
+          "car_driver": 13.04,
+          "car_passenger": 13.77,
+          "bus_public": 11.33,
+          "train": 18.84,
+          "metro": 9.5,
+          "walk": 1.44,
+          "bicycle": 9.47
+        }
+      }
+    },
+    "census_commute_mode": {
+      "source": "INE Census 2021, 'Principal meio de transporte' by residence, sex, employment condition (Oeiras residents, all workplaces)",
+      "geo": "Oeiras residents",
+      "unit": "% of persons by main commute mode",
+      "compare_to": "first work trip of employed agents / first education trip of student agents; split by sex",
+      "caveats": [
+        "main mode of the usual commute, not all trips",
+        "reference date 19 April 2021 (pandemic conditions)",
+        "TC = bus + company/school transport + metro + train + boat"
+      ],
+      "values": {
+        "all|all": {
+          "n_persons": 94459,
+          "bicycle": 0.37,
+          "car": 63.89,
+          "other": 2.12,
+          "public_transport_TC": 19.55,
+          "walk": 14.07
+        },
+        "all|employed": {
+          "n_persons": 63342,
+          "bicycle": 0.39,
+          "car": 69.32,
+          "other": 2.75,
+          "public_transport_TC": 18.33,
+          "walk": 9.2
+        },
+        "all|student": {
+          "n_persons": 31117,
+          "bicycle": 0.31,
+          "car": 52.84,
+          "other": 0.84,
+          "public_transport_TC": 22.03,
+          "walk": 23.97
+        },
+        "female|all": {
+          "n_persons": 49420,
+          "bicycle": 0.12,
+          "car": 62.6,
+          "other": 0.82,
+          "public_transport_TC": 21.81,
+          "walk": 14.65
+        },
+        "female|employed": {
+          "n_persons": 34386,
+          "bicycle": 0.12,
+          "car": 66.91,
+          "other": 0.87,
+          "public_transport_TC": 21.33,
+          "walk": 10.77
+        },
+        "female|student": {
+          "n_persons": 15034,
+          "bicycle": 0.13,
+          "car": 52.74,
+          "other": 0.7,
+          "public_transport_TC": 22.91,
+          "walk": 23.53
+        },
+        "male|all": {
+          "n_persons": 45039,
+          "bicycle": 0.64,
+          "car": 65.31,
+          "other": 3.56,
+          "public_transport_TC": 17.07,
+          "walk": 13.43
+        },
+        "male|employed": {
+          "n_persons": 28956,
+          "bicycle": 0.72,
+          "car": 72.18,
+          "other": 4.99,
+          "public_transport_TC": 14.78,
+          "walk": 7.34
+        },
+        "male|student": {
+          "n_persons": 16083,
+          "bicycle": 0.48,
+          "car": 52.94,
+          "other": 0.98,
+          "public_transport_TC": 21.21,
+          "walk": 24.39
+        }
+      }
+    }
+  },
+  "W_C1": {
+    "oeiras_mean_distance_km": {
+      "source": "IMOB IV.15",
+      "value": 12.04
+    }
+  },
+  "sanity_only_not_transfer_tests": {
+    "oeiras_share_mobile_pct": {
+      "source": "IMOB II.1",
+      "value": 77.7,
+      "reason": "set by zero-trip sampler"
+    },
+    "oeiras_trips_per_mobile_person": {
+      "source": "IMOB IV.2",
+      "value": 2.69,
+      "reason": "set by Dutch budget sampler"
+    }
+  },
+  "dropped": {
+    "oeiras_mean_duration_min (IV.14)": "no durations generated",
+    "oeiras_daily_travel_time (VII.3)": "no durations generated",
+    "intra_municipal_mode_oeiras (V.8)": "destinations are allocated inside Oeiras only; inter-municipal trips not identifiable",
+    "inbound/destination tables (V.1-V.5, VI.x, VII.4-VII.11)": "count trips arriving in Oeiras, not trips by residents",
+    "bus_vs_rail_split": "Train/Bus forced in code"
+  },
+  "category_mapping_ODiN_to_IMOB": {
+    "Passenger car (driver/passenger)": "car",
+    "On foot": "walk",
+    "Non-electric bicycle / E-bike": "bicycle",
+    "Train / Bus / Tram-Metro": "public_transport_TC",
+    "Other": "other"
+  }
+}

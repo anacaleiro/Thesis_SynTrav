@@ -331,7 +331,7 @@ def _log_likelihood(
     Averages over all observed transitions.
     Returns nan if group_key column is absent (holdout data without persona labels).
     """
-    from smp.episode_extractor import extract_episodes
+    from baselines.episode_extractor import extract_episodes
 
     c = cfg["columns"]
     if c["group_key"] not in real_df.columns:

@@ -31,10 +31,10 @@ import numpy as np
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from smp.episode_extractor import extract_episodes, load_config
-from smp.estimator         import fit, save_model, load_model
-from smp.simulator         import simulate_population
-from smp.evaluator         import evaluate_smp, prepare_real
+from baselines.episode_extractor import extract_episodes, load_config
+from baselines.estimator         import fit, save_model, load_model
+from baselines.simulator         import simulate_population
+from baselines.evaluator         import evaluate_smp, prepare_real
 
 # 
 # Paths

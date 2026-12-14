@@ -258,9 +258,9 @@ def _smp_setup():
     if _SMP_STATE is not None:
         return _SMP_STATE
 
-    from smp.episode_extractor import load_config
-    from smp.estimator import load_model
-    from smp.run_smp import load_data, build_persona_list, CONFIG_PATH, MODEL_PATH, N_SYNTHETIC
+    from baselines.episode_extractor import load_config
+    from baselines.estimator import load_model
+    from baselines.run_smp import load_data, build_persona_list, CONFIG_PATH, MODEL_PATH, N_SYNTHETIC
 
     if not Path(MODEL_PATH).exists():
         raise FileNotFoundError(
@@ -283,7 +283,7 @@ def load_smp_runs(seeds: list[int] = SEEDS) -> list[pd.DataFrame]:
     common schema as load_condition_runs(). Nothing is written to disk; this is
     the SMP equivalent of load_condition_runs() for the seed-variance figures.
     """
-    from smp.simulator import simulate_population
+    from baselines.simulator import simulate_population
 
     state = _smp_setup()
     return [

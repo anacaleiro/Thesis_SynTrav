@@ -1,0 +1,61 @@
+B2p baseline (person-level mode calibration) — build report
+============================================================
+
+Persons: 21,794   trips: 72,833   (from the B1 weights)
+Calibration: CONVERGED after 11 iterations; max relative constraint error 2.10e-12
+
+Weight diagnostics            B1          B2p
+  effective sample size     18,475        8,632   (of 21,794)
+  min weight                 0.276     3.23e-14
+  max weight                  4.87        40.40
+  weight share top 1%         3.5%         7.3%
+  persons with weight < 1% of their B1 weight: 3,943 (18.1%)
+
+People who cycle at least once: 8,935 (41.0% of persons)
+  their share of total weight:  B1 40.7%   B2p 1.15%
+
+Overall trip mode share (%):
+  mode                        B1     B2p  target
+  car                      37.48   58.90    58.9
+  walk                     23.68   23.00    23.0
+  public_transport_TC       4.36   15.80    15.8
+  bicycle                  31.55    0.50     0.5
+  other                     2.93    1.80     1.8
+
+Sex x age band (persons):
+  cell                        census %     B2p %
+  male / 6-9                      1.93      1.93
+  male / 10-19                    5.82      5.82
+  male / 20-29                    5.41      5.41
+  male / 30-39                    5.86      5.86
+  male / 40-49                    7.81      7.81
+  male / 50-59                    6.17      6.17
+  male / 60-69                    5.29      5.29
+  male / 70-79                    5.05      5.05
+  male / 80+                      2.73      2.73
+  female / 6-9                    1.83      1.83
+  female / 10-19                  5.41      5.41
+  female / 20-29                  5.26      5.26
+  female / 30-39                  6.30      6.30
+  female / 40-49                  9.06      9.06
+  female / 50-59                  7.61      7.61
+  female / 60-69                  7.11      7.11
+  female / 70-79                  6.78      6.78
+  female / 80+                    4.56      4.56
+
+Sex x employment (persons):
+  cell                        census %     B2p %
+  male / employed                22.03     22.03
+  male / student                 10.40     10.40
+  male / unemployed               1.79      1.79
+  male / other                   11.86     11.86
+  female / employed              24.29     24.29
+  female / student                9.73      9.73
+  female / unemployed             1.90      1.90
+  female / other                 18.01     18.01
+
+Notes:
+- Weights start from B1 and change as little as possible (minimum KL distance).
+- Same information as B2 / Full: census counts + injected IMOB AML mode share.
+- Each person keeps one weight, so every weighted diary is a whole real Dutch day.
+- This script does not read the withheld-targets file.

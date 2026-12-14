@@ -16,6 +16,13 @@ Differences from the Dutch pipeline:
   5. run_generation_pipeline_portugal writes to a separate output file and
      person IDs are prefixed syn_pt_ so results are never mixed with NL output.
 
+Points 3 and 4 (plus the "public transport -> Train" rule in
+_mode_from_return_step) are the "Portugal overrides". They are switched OFF for
+context_condition="c1" (see uses_pt_overrides in Rural_test/portugal_context.py):
+C1 uses the Dutch verb list (with "Cycle to"), the persona's top-6 Dutch modes
+only, and an ambiguous "Return home by public transport" inherits the mode of
+the outbound trip instead of being mapped to Train.
+
 Everything else (LLM calls, retry logic, atypical sampling, distance sampling,
 budget enforcement, plan parsing) is imported directly from the original module.
 """
@@ -27,12 +34,17 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from prompt_template.generation_prompt import (
     ATYPICAL_ZERO_TRIP_PLAN,
 )
-from Scripts.portugal_context import (
+from Rural_test.portugal_context import (
     PORTUGAL_CONTEXT_FULL,
     PORTUGAL_CONTEXT_SHORT,
     build_portugal_context,
+    uses_pt_overrides,
+    uses_free_reasoning,
+    free_version,
 )
 from Helpers.trajectory_generation import (
+    _DIST_MIDPOINT_KM,       # all ODiN distance classes (free condition offers every class)
+    MOVEMENT_VERBS,          # Dutch verb list (with "Cycle to"), used when pt_overrides=False
     _call_with_retry,
     _top_shares,
     _top_keys,
@@ -64,6 +76,33 @@ MOVEMENT_VERBS_PT = [
 ]
 
 # Cycling is intentionally absent — no "Cycle to" verb.
+
+
+# Free condition: every verb, neither cycling nor bus removed or forced.
+MOVEMENT_VERBS_FREE = [
+    "Travel to",
+    "Walk to",
+    "Cycle to",
+    "Drive to",
+    "Take the train to",
+    "Take the bus to",
+    "Return home by",
+]
+
+# Free condition: the same mode list for every persona (not the group's Dutch top-6).
+# Labels are ODiN labels so the evaluation mappings (MODE_IMOB / MODE_DETAIL) apply unchanged.
+FREE_MODES = [
+    "Passenger car", "On foot", "Non-electric bicycle", "Electric bike",
+    "Train", "Bus", "Subway", "Tram", "Moped", "Taxi/Taxi van",
+]
+
+
+def _movement_verbs(pt_overrides: bool = True, free: bool = False):
+    """PT verb list (bus, no cycling) when overrides are on; Dutch list otherwise;
+    full list in the free condition."""
+    if free:
+        return MOVEMENT_VERBS_FREE
+    return MOVEMENT_VERBS_PT if pt_overrides else MOVEMENT_VERBS
 
 
 #  Portugal-specific prompt templates (context baked in) 
@@ -101,7 +140,7 @@ Format each step strictly as:
 [HH:MM] Activity
 
 For any step involving physical movement, the activity MUST begin with one of these verbs:
-Travel to / Walk to / Drive to / Take the train to / Take the bus to / Return home by
+{movement_verbs}
 Examples: [08:00] Travel to work | [17:30] Return home by car | [10:00] Walk to the supermarket
 """
 )
@@ -174,19 +213,139 @@ Write in third person. Be specific to this profile. Interpret the patterns — d
 """
 
 
-def _generate_motivational_summary_pt(persona, pattern, provider, use_persona=True):
-    profile = format_persona_profile(persona, use_persona)
-    prompt = MOTIVATIONAL_SUMMARY_PROMPT_PT.format(
-        persona_profile=profile,
-        mobility_pattern=pattern,
-        day_type=persona.get("day_type", "weekday"),
+#  Free-reasoning variants (context_free only)
+# Built by exact text replacement on the templates above, so every other
+# condition keeps byte-identical prompts and the change is visible line by line.
+
+_FREE_NOTE = (
+    "The mobility patterns describe this group in the Netherlands. Keep what depends on who "
+    "this person is (obligations, trip purposes, timing, number of trips); choose what depends "
+    "on where they live (transport modes, trip distances) for the location in LOCATION CONTEXT."
+)
+
+
+# FreeNoPat (context_free with use_pattern=False): the pattern slot is empty
+# ("No mobility pattern data available"), so the note must not refer to the
+# patterns or to the Netherlands. Only the note differs from Free.
+_FREE_NOTE_NOPAT = (
+    "Choose transport modes and trip distances for the location in LOCATION CONTEXT, "
+    "based on who this person is."
+)
+
+# v2 (context_free_v2): mode/distance must fit BOTH the person (car access,
+# household, income) and the location — mode is no longer framed as purely
+# location-dependent. Same split for with / without patterns as v1.
+_FREE_NOTE_V2 = (
+    "The mobility patterns describe this group in the Netherlands. Keep what depends on who "
+    "this person is (obligations, trip purposes, timing, number of trips); choose transport "
+    "modes and trip distances that fit both this person (car access, household, income) and "
+    "the location in LOCATION CONTEXT."
+)
+_FREE_NOTE_V2_NOPAT = (
+    "Choose transport modes and trip distances that fit both this person (car access, "
+    "household, income) and the location in LOCATION CONTEXT."
+)
+
+
+def _replace_once(template, old, new):
+    assert template.count(old) == 1, f"expected exactly one occurrence of: {old!r}"
+    return template.replace(old, new)
+
+
+def _build_free_templates(note):
+    """(daily plan, recursive reasoning, motivational summary) templates for the
+    free condition, with `note` inserted in all three."""
+    daily = _replace_once(
+        DAILY_PLAN_PROMPT_PT,
+        "- Every trip must use a mode drawn from the group's known modes in the mobility patterns\n",
+        "- " + note + "\n",
     )
+    reasoning = _replace_once(
+        _replace_once(
+            RECURSIVE_REASONING_PROMPT_PT,
+            "using their profile, motivational summary, and group mobility patterns.\n",
+            "using their profile, motivational summary, and group mobility patterns. " + note + "\n",
+        ),
+        "(2) how the group's mobility patterns support this choice]",
+        "(2) how the location and this group's daily structure support this choice of mode and distance]",
+    )
+    summary = _replace_once(
+        _replace_once(
+            MOTIVATIONAL_SUMMARY_PROMPT_PT,
+            "</MOBILITY PATTERNS>\n\nWrite a motivational summary",
+            "</MOBILITY PATTERNS>\n{portugal_context}\nWrite a motivational summary",
+        ),
+        "Interpret the patterns — do not restate the statistics.\n",
+        "Interpret the patterns — do not restate the statistics. " + note + "\n",
+    )
+    return {"daily": daily, "reasoning": reasoning, "summary": summary}
+
+
+# `free` is False (every other condition), "pat" (Free), "nopat" (FreeNoPat),
+# "pat_v2" (FreeV2) or "nopat_v2" (FreeV2NoPat).
+_FREE_TEMPLATES = {
+    "pat":      _build_free_templates(_FREE_NOTE),
+    "nopat":    _build_free_templates(_FREE_NOTE_NOPAT),
+    "pat_v2":   _build_free_templates(_FREE_NOTE_V2),
+    "nopat_v2": _build_free_templates(_FREE_NOTE_V2_NOPAT),
+}
+DAILY_PLAN_PROMPT_PT_FREE           = _FREE_TEMPLATES["pat"]["daily"]
+RECURSIVE_REASONING_PROMPT_PT_FREE  = _FREE_TEMPLATES["pat"]["reasoning"]
+MOTIVATIONAL_SUMMARY_PROMPT_PT_FREE = _FREE_TEMPLATES["pat"]["summary"]
+
+_FREE_PATTERN_HEADER = "Reference behaviour of this group in the Netherlands (Dutch ODiN 2022):\n"
+
+
+def _format_persona_profile_free(persona, use_persona=True, keep_cars=False):
+    """Persona profile without the two Dutch location-dependent lines
+    (urbanisation, car ownership). Group, activity status, age, income,
+    gender, household and education are kept.
+    keep_cars=True (v2): the car-ownership line is kept, relabelled as the
+    number of household cars of this group in the Netherlands."""
+    profile = format_persona_profile(persona, use_persona)
+    out = []
+    for l in profile.split("\n"):
+        if l.startswith("  Urbanisation:"):
+            continue
+        if l.startswith("  Car ownership:"):
+            if not keep_cars:
+                continue
+            l = "  Household cars (this group in the Netherlands): " + l[len("  Car ownership:"):].strip()
+        out.append(l)
+    return "\n".join(out)
+
+
+def _profile(persona, use_persona, free):
+    if not free:
+        return format_persona_profile(persona, use_persona)
+    return _format_persona_profile_free(persona, use_persona, keep_cars=free.endswith("_v2"))
+
+
+def _generate_motivational_summary_pt(persona, pattern, provider, use_persona=True,
+                                      free=False, portugal_context_full=""):
+    profile = _profile(persona, use_persona, free)
+    if free:
+        prompt = _FREE_TEMPLATES[free]["summary"].format(
+            persona_profile=profile,
+            mobility_pattern=pattern,
+            day_type=persona.get("day_type", "weekday"),
+            portugal_context=portugal_context_full,
+        )
+    else:
+        prompt = MOTIVATIONAL_SUMMARY_PROMPT_PT.format(
+            persona_profile=profile,
+            mobility_pattern=pattern,
+            day_type=persona.get("day_type", "weekday"),
+        )
     return _call_with_retry(prompt, provider, max_tokens=350)
 
 
-def _generate_zero_trip_trajectory_pt(persona, pattern, provider, use_persona=True):
-    motivational_summary = _generate_motivational_summary_pt(persona, pattern, provider, use_persona=use_persona)
-    profile = format_persona_profile(persona, use_persona)
+def _generate_zero_trip_trajectory_pt(persona, pattern, provider, use_persona=True,
+                                      free=False, portugal_context_full=""):
+    motivational_summary = _generate_motivational_summary_pt(
+        persona, pattern, provider, use_persona=use_persona,
+        free=free, portugal_context_full=portugal_context_full)
+    profile = _profile(persona, use_persona, free)
     prompt = ATYPICAL_ZERO_TRIP_PLAN.format(
         motivational_summary=motivational_summary or "",
         persona_profile=profile,
@@ -206,11 +365,17 @@ def _generate_zero_trip_trajectory_pt(persona, pattern, provider, use_persona=Tr
 
 #  PT-aware available modes 
 
-def _available_modes_pt(persona):
+def _available_modes_pt(persona, pt_overrides=True, free=False):
     """Top-6 Dutch modes with Train and Bus appended if not already present.
     Documented intervention: personas' Dutch distributions exclude PT for most
-    groups; forced inclusion reflects AML's 15.8% PT share (IMOB 2017)."""
+    groups; forced inclusion reflects AML's 15.8% PT share (IMOB 2017).
+    With pt_overrides=False (C1) only the top-6 Dutch modes are offered.
+    Free condition: the same full list (FREE_MODES) for every persona."""
+    if free:
+        return ", ".join(FREE_MODES)
     top6 = [k for k, _ in sorted(persona["mode_share"].items(), key=lambda x: -x[1])[:6]]
+    if not pt_overrides:
+        return ", ".join(top6)
     for m in ("Train", "Bus"):
         if m not in top6:
             top6.append(m)
@@ -219,14 +384,26 @@ def _available_modes_pt(persona):
 
 #  Step helpers 
 
-def _is_travel_step_pt(activity: str) -> bool:
+def _available_distances_pt(persona, free=False):
+    """Group's top-6 Dutch distance classes with Dutch % (default);
+    free condition: every distance class, short to long, no percentages."""
+    if free:
+        return ", ".join(_DIST_MIDPOINT_KM)
+    return _top_shares(persona["distance_share"], 6)
+
+
+def _is_travel_step_pt(activity: str, pt_overrides: bool = True, free: bool = False) -> bool:
     low = activity.lower()
-    return any(low.startswith(v.lower()) for v in MOVEMENT_VERBS_PT)
+    return any(low.startswith(v.lower()) for v in _movement_verbs(pt_overrides, free))
 
 
-def _mode_from_return_step(plan_step: str):
-    """Parse mode directly from 'Return home by X' plan text — no LLM needed."""
+def _mode_from_return_step(plan_step: str, pt_overrides: bool = True):
+    """Parse mode directly from 'Return home by X' plan text — no LLM needed.
+    With pt_overrides=False the Oeiras-specific "public transport -> Train"
+    rule is skipped (returns None; the caller then inherits the outbound mode)."""
     s = plan_step.lower()
+    if not pt_overrides and "public transport" in s:
+        return None
     if "by car" in s or "by driving" in s or "by passenger car" in s:
         return "Passenger car"
     if "by walking" in s or "by foot" in s or "on foot" in s or "walk" in s:
@@ -242,7 +419,8 @@ def _mode_from_return_step(plan_step: str):
     return None
 
 
-def _parse_step_pt(raw, checkpoint, plan_step="", inherited_distance=None, inherited_purpose=None):
+def _parse_step_pt(raw, checkpoint, plan_step="", inherited_distance=None, inherited_purpose=None,
+                   inherited_mode=None, pt_overrides=True):
     is_return = _is_return_home_step(plan_step)
     result = {
         "time":                  checkpoint,
@@ -271,7 +449,15 @@ def _parse_step_pt(raw, checkpoint, plan_step="", inherited_distance=None, inher
         )
 
     result["motivation"]     = _extract("MOTIVATION") or None
-    result["mode"]           = _mode_from_return_step(plan_step) if is_return else _extract("MODE")
+    if is_return:
+        if pt_overrides:
+            result["mode"] = _mode_from_return_step(plan_step, pt_overrides)
+        else:
+            # C1: Dutch pipeline rule — return always inherits the outbound mode,
+            # never parsed from the plan text (no Portugal override).
+            result["mode"] = inherited_mode
+    else:
+        result["mode"] = _extract("MODE")
     result["purpose"]        = inherited_purpose or _extract("PURPOSE")
     result["distance_class"] = inherited_distance or _extract("DISTANCE")
     result["destination"]    = "home" if is_return else _extract("DESTINATION")
@@ -283,9 +469,13 @@ def _parse_step_pt(raw, checkpoint, plan_step="", inherited_distance=None, inher
 def _generate_daily_plan_pt(
     persona, pattern, provider, motivational_summary="", individual_trip_budget=3, use_persona=True,
     portugal_context_full=PORTUGAL_CONTEXT_FULL,
+    pt_overrides=True,
+    free=False,
 ):
-    profile = format_persona_profile(persona, use_persona)
-    prompt = DAILY_PLAN_PROMPT_PT.format(
+    profile = _profile(persona, use_persona, free)
+    template = _FREE_TEMPLATES[free]["daily"] if free else DAILY_PLAN_PROMPT_PT
+    prompt = template.format(
+        movement_verbs=" / ".join(_movement_verbs(pt_overrides, free)),
         motivational_summary=motivational_summary or "",
         individual_trip_budget=individual_trip_budget,
         persona_profile=profile,
@@ -301,10 +491,13 @@ def _run_reasoning_step_pt(
     persona, pattern, provider,
     motivational_summary="", use_persona=True,
     portugal_context_short=PORTUGAL_CONTEXT_SHORT,
+    pt_overrides=True,
+    free=False,
 ):
     earlier_text = "\n".join(earlier_steps) if earlier_steps else "None yet — day just started."
-    profile = format_persona_profile(persona, use_persona)
-    prompt = RECURSIVE_REASONING_PROMPT_PT.format(
+    profile = _profile(persona, use_persona, free)
+    template = _FREE_TEMPLATES[free]["reasoning"] if free else RECURSIVE_REASONING_PROMPT_PT
+    prompt = template.format(
         current_time=current_time,
         plan_step=plan_step,
         motivational_summary=motivational_summary or "",
@@ -312,9 +505,9 @@ def _run_reasoning_step_pt(
         earlier_schedule=earlier_text,
         persona_profile=profile,
         mobility_pattern=pattern,
-        available_modes=_available_modes_pt(persona),
+        available_modes=_available_modes_pt(persona, pt_overrides, free),
         available_purposes=_top_keys(persona["purpose_share"], 6),
-        available_distances=_top_shares(persona["distance_share"], 6),
+        available_distances=_available_distances_pt(persona, free),
         available_destinations=", ".join(DESTINATION_TYPES),
         portugal_context=portugal_context_short,
     )
@@ -329,11 +522,15 @@ def _generate_full_trajectory_pt(
     use_persona=True,
     portugal_context_full=PORTUGAL_CONTEXT_FULL,
     portugal_context_short=PORTUGAL_CONTEXT_SHORT,
+    pt_overrides=True,
+    free=False,
 ):
     if individual_trip_budget is None:
         individual_trip_budget = _sample_individual_budget(persona)
 
-    motivational_summary = _generate_motivational_summary_pt(persona, pattern, provider, use_persona=use_persona)
+    motivational_summary = _generate_motivational_summary_pt(
+        persona, pattern, provider, use_persona=use_persona,
+        free=free, portugal_context_full=portugal_context_full)
     if not motivational_summary:
         return None
 
@@ -343,6 +540,8 @@ def _generate_full_trajectory_pt(
         individual_trip_budget=individual_trip_budget,
         use_persona=use_persona,
         portugal_context_full=portugal_context_full,
+        pt_overrides=pt_overrides,
+        free=free,
     )
     if not daily_plan:
         return None
@@ -352,7 +551,7 @@ def _generate_full_trajectory_pt(
     earlier_steps   = []
 
     for checkpoint, plan_activity in _parse_plan_steps(daily_plan):
-        if _is_travel_step_pt(plan_activity):
+        if _is_travel_step_pt(plan_activity, pt_overrides, free):
             is_return = _is_return_home_step(plan_activity)
 
             if len(trips) >= individual_trip_budget and not is_return:
@@ -361,6 +560,7 @@ def _generate_full_trajectory_pt(
 
             inherited_distance = None
             inherited_purpose  = None
+            inherited_mode     = None
             if is_return and trips:
                 last_outbound = next(
                     (t for t in reversed(trips) if not _is_return_home_step(t.get("plan_step", ""))),
@@ -369,6 +569,7 @@ def _generate_full_trajectory_pt(
                 if last_outbound:
                     inherited_distance = last_outbound.get("distance_class")
                     inherited_purpose  = last_outbound.get("purpose")
+                    inherited_mode     = last_outbound.get("mode")
 
             raw  = _run_reasoning_step_pt(
                 checkpoint, plan_activity, daily_plan, earlier_steps,
@@ -376,10 +577,14 @@ def _generate_full_trajectory_pt(
                 motivational_summary=motivational_summary,
                 use_persona=use_persona,
                 portugal_context_short=portugal_context_short,
+                pt_overrides=pt_overrides,
+                free=free,
             )
             step = _parse_step_pt(raw, checkpoint, plan_activity,
                                    inherited_distance=inherited_distance,
-                                   inherited_purpose=inherited_purpose)
+                                   inherited_purpose=inherited_purpose,
+                                   inherited_mode=inherited_mode,
+                                   pt_overrides=pt_overrides)
 
             # if not is_return:
             #     step["distance_class"] = _sample_distance(persona, mode=step.get("mode"))
@@ -457,7 +662,7 @@ def run_generation_pipeline_portugal(
     use_daily_plan is always True — the ablation path is not relevant here.
 
     context_condition selects one of the four sensitivity-analysis conditions
-    (see Scripts/portugal_context.py): "full" (baseline), "no_commuting",
+    (see prompt_template/portugal_context.py): "full" (baseline), "no_commuting",
     "no_cycling", "minimal". Only the commuting-stats and cycling-note blocks
     differ between conditions — everything else in the prompt is identical.
     """
@@ -465,6 +670,15 @@ def run_generation_pipeline_portugal(
     np.random.seed(seed)
 
     portugal_context_full, portugal_context_short = build_portugal_context(context_condition)
+    pt_overrides = uses_pt_overrides(context_condition)   # False only for "c1"
+    # False for every condition except "context_free" / "context_free_v2", where it
+    # selects the prompt variant: "pat" (Free), "nopat" (FreeNoPat, no Dutch-pattern
+    # wording), plus "_v2" for context_free_v2.
+    free = False
+    if uses_free_reasoning(context_condition):
+        free = ("pat" if use_pattern else "nopat") + ("_v2" if free_version(context_condition) == 2 else "")
+    print(f"Condition: {context_condition} | Portugal overrides: {'ON' if pt_overrides else 'OFF'}"
+          f" | free reasoning: {'ON' if free else 'OFF'} | patterns: {'ON' if use_pattern else 'OFF'}")
 
     results = {}
     if os.path.exists(output_file):
@@ -493,7 +707,12 @@ def run_generation_pipeline_portugal(
             if not pattern:
                 print(f"[{idx+1}/{total}] SKIP {group_key} — no pattern found")
                 continue
-            pattern = _append_distance_table(pattern, persona)
+            if free:
+                # Free: no Dutch distance anchor (distance is left to the LLM);
+                # the pattern text is labelled as Dutch reference behaviour.
+                pattern = _FREE_PATTERN_HEADER + pattern
+            else:
+                pattern = _append_distance_table(pattern, persona)
         else:
             pattern = "No mobility pattern data available — reason from the persona profile alone."
 
@@ -516,7 +735,9 @@ def run_generation_pipeline_portugal(
             print(f"  {person_id} {tag}")
 
             if atypical_type == "zero_trip":
-                traj = _generate_zero_trip_trajectory_pt(persona, pattern, provider, use_persona=use_persona)
+                traj = _generate_zero_trip_trajectory_pt(
+                    persona, pattern, provider, use_persona=use_persona,
+                    free=free, portugal_context_full=portugal_context_full)
             else:
                 individual_budget = _sample_individual_budget(persona)
                 traj = _generate_full_trajectory_pt(
@@ -525,6 +746,8 @@ def run_generation_pipeline_portugal(
                     use_persona=use_persona,
                     portugal_context_full=portugal_context_full,
                     portugal_context_short=portugal_context_short,
+                    pt_overrides=pt_overrides,
+                    free=free,
                 )
 
             if traj is None:
@@ -538,6 +761,10 @@ def run_generation_pipeline_portugal(
                 "is_atypical":      is_atypical,
                 "atypical_type":    atypical_type,
                 "context_condition": context_condition,
+                "pt_overrides":     pt_overrides,
+                "free_reasoning":   bool(free),
+                "free_version":     free_version(context_condition),
+                "use_pattern":      use_pattern,
                 **traj,
             })
 

@@ -59,8 +59,48 @@ _CONDITION_SPECS = {
     "bare_location":     dict(include_commuting=False, cycling_mode="omit",   include_ground_truth=False,
                                include_distance_tables=False, include_mobility_narrative=False,
                                include_constraints=False),
+    # C1: same prompt text as bare_location, AND the
+    # Portugal code overrides are switched off (pt_overrides=False): Dutch verb
+    # list with "Cycle to", no forced Train/Bus, no "public transport -> Train"
+    # rule. C1 = Dutch persona + Dutch patterns + "lives in Oeiras", nothing else.
+    "c1":                dict(include_commuting=False, cycling_mode="omit",   include_ground_truth=False,
+                               include_distance_tables=False, include_mobility_narrative=False,
+                               include_constraints=False, pt_overrides=False),
+    
+    # context_only_free: describes the SETTING only
+    # (transport supply + geography), never an OUTCOME (no shares, distances, trip rates, commuting %, car ownership, cycling infrastructure) and no
+    # behavioural directive. Same code path as c1 (pt_overrides=False), so context_only vs c1 differs ONLY in the _CONTEXT_ONLY_* text below.
+    # the instruction asks for modes/distances that fit both the person (car access, household, income) and the location, instead of treating
+    # mode as purely location-dependent. Run it with use_pattern=True ("FreeV2")and use_pattern=False ("FreeV2NoPat").
+    "context_only_free":   dict(include_commuting=False, cycling_mode="omit",   include_ground_truth=False,
+                               include_distance_tables=False, include_mobility_narrative=False,
+                               include_constraints=False, pt_overrides=False, context_only=True,
+                               free_reasoning=True, free_version=2),
 }
 CONDITIONS = tuple(_CONDITION_SPECS.keys())
+
+
+def uses_pt_overrides(condition: str) -> bool:
+    """True if the Portugal code overrides apply for this condition.
+    Every condition except c1 keeps them on (unchanged behaviour)."""
+    if condition not in _CONDITION_SPECS:
+        raise ValueError(f"condition must be one of {CONDITIONS}, got {condition!r}")
+    return _CONDITION_SPECS[condition].get("pt_overrides", True)
+
+
+def uses_free_reasoning(condition: str) -> bool:
+    """True only for context_free: Dutch anchors on mode and distance are removed.
+    Every other condition is unchanged (False)."""
+    if condition not in _CONDITION_SPECS:
+        raise ValueError(f"condition must be one of {CONDITIONS}, got {condition!r}")
+    return _CONDITION_SPECS[condition].get("free_reasoning", False)
+
+
+def free_version(condition: str) -> int:
+    """1 for context_free, 2 for context_free_v2 (0 for non-free conditions)."""
+    if not uses_free_reasoning(condition):
+        return 0
+    return _CONDITION_SPECS[condition].get("free_version", 1)
 
 _MODAL_GROUND_TRUTH = """\
 Observed modal ground truth for AML (IMOB 2017 national travel survey):
@@ -121,6 +161,14 @@ _OTHER_CONSTRAINT_LINES = [
     "- For longer trips to Lisbon or along the coast, Linha de Cascais is a realistic alternative to car",
 ]
 
+# context_only: transport supply and geography only (see _CONDITION_SPECS).
+_CONTEXT_ONLY_FULL_BLOCK = """Transport supply and geography:
+- Linha de Cascais suburban rail runs along the coast through Oeiras to Lisbon
+- The A5 motorway connects Oeiras to Lisbon
+- Taguspark is a major employment hub within the municipality
+- Coastal leisure destinations (Estoril, Oeiras waterfront) lie along the coast"""
+_CONTEXT_ONLY_SHORT_LINE = "Transport: Linha de Cascais rail to Lisbon, A5 motorway."
+
 _SHORT_LOCATION = "Location: Oeiras, AML, Portugal."
 _SHORT_MODAL_STATS = (
     "Modal ground truth (IMOB 2017): "
@@ -151,6 +199,16 @@ def build_portugal_context(condition: str):
     if condition not in _CONDITION_SPECS:
         raise ValueError(f"condition must be one of {CONDITIONS}, got {condition!r}")
     spec = _CONDITION_SPECS[condition]
+    if spec.get("context_only"):
+        full = (
+            "\n<LOCATION CONTEXT>\n"
+            "This person lives in Oeiras, Área Metropolitana de Lisboa (AML), Portugal.\n\n"
+            + _CONTEXT_ONLY_FULL_BLOCK
+            + "\n</LOCATION CONTEXT>\n"
+        )
+        short = ("\n<LOCATION CONTEXT>\n" + _SHORT_LOCATION + "\n"
+                 + _CONTEXT_ONLY_SHORT_LINE + "\n</LOCATION CONTEXT>\n")
+        return full, short
     include_commuting = spec["include_commuting"]
     cycling_mode = spec["cycling_mode"]
     include_ground_truth      = spec.get("include_ground_truth", True)

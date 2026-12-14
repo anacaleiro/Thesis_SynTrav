@@ -28,10 +28,10 @@ import pandas as pd
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from smp.episode_extractor import load_config
-from smp.estimator         import load_model
-from smp.simulator         import simulate_population
-from smp.run_smp           import load_data, build_persona_list, CONFIG_PATH, MODEL_PATH, N_SYNTHETIC
+from baselines.episode_extractor import load_config
+from baselines.estimator         import load_model
+from baselines.simulator         import simulate_population
+from baselines.run_smp           import load_data, build_persona_list, CONFIG_PATH, MODEL_PATH, N_SYNTHETIC
 
 from Scripts.run_geo_big_run import _km_to_class
 from Helpers.poi_allocator import POIAllocator, allocate_trajectory

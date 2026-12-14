@@ -26,11 +26,11 @@ import pandas as pd
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from smp.episode_extractor import load_config
-from smp.estimator         import load_model
-from smp.simulator         import simulate_population
-from smp.evaluator         import evaluate_smp, prepare_real
-from smp.run_smp           import (
+from baselines.episode_extractor import load_config
+from baselines.estimator         import load_model
+from baselines.simulator         import simulate_population
+from baselines.evaluator         import evaluate_smp, prepare_real
+from baselines.run_smp           import (
     load_data, build_persona_list, zero_trip_correction,
     N_SYNTHETIC, CONFIG_PATH, MODEL_PATH, RESULTS_DIR,
     TRAIN_CSV, HOLDOUT_CSV,
