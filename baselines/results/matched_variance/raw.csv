@@ -1,0 +1,361 @@
+seed,label,condition,metric,value
+3,train_10provinces,SynTrav,SD,0.029097599091122122
+3,train_10provinces,SynTrav,SI,0.03212261650169831
+3,train_10provinces,SynTrav,DARD,0.3864694086567836
+3,train_10provinces,SynTrav,DailyLoc,0.038986969360696185
+3,holdout_utrecht,SynTrav,SD,0.02535541743478075
+3,holdout_utrecht,SynTrav,SI,0.03649988095875925
+3,holdout_utrecht,SynTrav,DARD,0.3747689315248767
+3,holdout_utrecht,SynTrav,DailyLoc,0.03873287501480297
+3,holdout_friesland,SynTrav,SD,0.05104380407834337
+3,holdout_friesland,SynTrav,SI,0.031822264247654414
+3,holdout_friesland,SynTrav,DARD,0.44781053598351805
+3,holdout_friesland,SynTrav,DailyLoc,0.03925590689713289
+3,train_10provinces,SMP (as reported),SD,0.009657401090860492
+3,train_10provinces,SMP (as reported),SI,0.04965175328069001
+3,train_10provinces,SMP (as reported),DARD,0.30732759923030145
+3,train_10provinces,SMP (as reported),DailyLoc,0.12690352031073426
+3,holdout_utrecht,SMP (as reported),SD,0.011116298569599515
+3,holdout_utrecht,SMP (as reported),SI,0.05433058366583159
+3,holdout_utrecht,SMP (as reported),DARD,0.3076863507682972
+3,holdout_utrecht,SMP (as reported),DailyLoc,0.12406048480601507
+3,holdout_friesland,SMP (as reported),SD,0.023334762836924063
+3,holdout_friesland,SMP (as reported),SI,0.04133607264764384
+3,holdout_friesland,SMP (as reported),DARD,0.3974452320038789
+3,holdout_friesland,SMP (as reported),DailyLoc,0.12435582790284534
+3,train_10provinces,SMP | same pop,SD,0.01259074933147827
+3,train_10provinces,SMP | same pop,SI,0.05822848094202634
+3,train_10provinces,SMP | same pop,DARD,0.3604816506361002
+3,train_10provinces,SMP | same pop,DailyLoc,0.03340015832297683
+3,holdout_utrecht,SMP | same pop,SD,0.014001534669355423
+3,holdout_utrecht,SMP | same pop,SI,0.06276768874466598
+3,holdout_utrecht,SMP | same pop,DARD,0.3689084781754934
+3,holdout_utrecht,SMP | same pop,DailyLoc,0.02948202536718513
+3,holdout_friesland,SMP | same pop,SD,0.025960352045605723
+3,holdout_friesland,SMP | same pop,SI,0.048833414705843466
+3,holdout_friesland,SMP | same pop,DARD,0.43833444136111066
+3,holdout_friesland,SMP | same pop,DailyLoc,0.032802652192904715
+3,train_10provinces,SMP-tour,SD,0.011880977424295624
+3,train_10provinces,SMP-tour,SI,0.07875199003342541
+3,train_10provinces,SMP-tour,DARD,0.27864166643986904
+3,train_10provinces,SMP-tour,DailyLoc,0.33145874156794647
+3,holdout_utrecht,SMP-tour,SD,0.016079393350599252
+3,holdout_utrecht,SMP-tour,SI,0.07796324414916962
+3,holdout_utrecht,SMP-tour,DARD,0.2852358399961491
+3,holdout_utrecht,SMP-tour,DailyLoc,0.3243731996137808
+3,holdout_friesland,SMP-tour,SD,0.02455808188620155
+3,holdout_friesland,SMP-tour,SI,0.07557991466528324
+3,holdout_friesland,SMP-tour,DARD,0.38388645007600564
+3,holdout_friesland,SMP-tour,DailyLoc,0.32478089348701067
+3,train_10provinces,SMP-matched,SD,0.012787681976043502
+3,train_10provinces,SMP-matched,SI,0.045534753647807805
+3,train_10provinces,SMP-matched,DARD,0.3494050116635889
+3,train_10provinces,SMP-matched,DailyLoc,0.025582984670713696
+3,holdout_utrecht,SMP-matched,SD,0.0174768229285263
+3,holdout_utrecht,SMP-matched,SI,0.04614932920232042
+3,holdout_utrecht,SMP-matched,DARD,0.36085634132924377
+3,holdout_utrecht,SMP-matched,DailyLoc,0.025635096366734306
+3,holdout_friesland,SMP-matched,SD,0.027627553306585687
+3,holdout_friesland,SMP-matched,SI,0.04032762631697041
+3,holdout_friesland,SMP-matched,DARD,0.4271085069093717
+3,holdout_friesland,SMP-matched,DailyLoc,0.024008664620634303
+3,train_10provinces,Bootstrap person-days,SD,0.00485914565751911
+3,train_10provinces,Bootstrap person-days,SI,0.01550055608489729
+3,train_10provinces,Bootstrap person-days,DARD,0.2579215747897258
+3,train_10provinces,Bootstrap person-days,DailyLoc,0.005294385144034965
+3,holdout_utrecht,Bootstrap person-days,SD,0.007649796417358885
+3,holdout_utrecht,Bootstrap person-days,SI,0.018480715219093245
+3,holdout_utrecht,Bootstrap person-days,DARD,0.2631952633074722
+3,holdout_utrecht,Bootstrap person-days,DailyLoc,0.007460339827145575
+3,holdout_friesland,Bootstrap person-days,SD,0.0079056273495054
+3,holdout_friesland,Bootstrap person-days,SI,0.01170888075936222
+3,holdout_friesland,Bootstrap person-days,DARD,0.32091412070375275
+3,holdout_friesland,Bootstrap person-days,DailyLoc,0.007045724387969404
+7,train_10provinces,SynTrav,SD,0.016880956554928984
+7,train_10provinces,SynTrav,SI,0.02798482667758916
+7,train_10provinces,SynTrav,DARD,0.3814405821546477
+7,train_10provinces,SynTrav,DailyLoc,0.05233020219221848
+7,holdout_utrecht,SynTrav,SD,0.017997401750040342
+7,holdout_utrecht,SynTrav,SI,0.03315230133239809
+7,holdout_utrecht,SynTrav,DARD,0.36724051243457373
+7,holdout_utrecht,SynTrav,DailyLoc,0.05090393756522327
+7,holdout_friesland,SynTrav,SD,0.038912094278970404
+7,holdout_friesland,SynTrav,SI,0.024851790026876954
+7,holdout_friesland,SynTrav,DARD,0.4455935433055999
+7,holdout_friesland,SynTrav,DailyLoc,0.0503472429075398
+7,train_10provinces,SMP (as reported),SD,0.009027308564455229
+7,train_10provinces,SMP (as reported),SI,0.052861057647250666
+7,train_10provinces,SMP (as reported),DARD,0.32389312871198944
+7,train_10provinces,SMP (as reported),DailyLoc,0.12612901674071864
+7,holdout_utrecht,SMP (as reported),SD,0.012074424764447304
+7,holdout_utrecht,SMP (as reported),SI,0.05755376151734782
+7,holdout_utrecht,SMP (as reported),DARD,0.326964503745039
+7,holdout_utrecht,SMP (as reported),DailyLoc,0.12301691772892308
+7,holdout_friesland,SMP (as reported),SD,0.023523650347464526
+7,holdout_friesland,SMP (as reported),SI,0.04524930620332949
+7,holdout_friesland,SMP (as reported),DARD,0.40825191871889793
+7,holdout_friesland,SMP (as reported),DailyLoc,0.12470333902132337
+7,train_10provinces,SMP | same pop,SD,0.014072742598402126
+7,train_10provinces,SMP | same pop,SI,0.04808376800019412
+7,train_10provinces,SMP | same pop,DARD,0.3595097568854267
+7,train_10provinces,SMP | same pop,DailyLoc,0.03210284958369801
+7,holdout_utrecht,SMP | same pop,SD,0.017560214616733086
+7,holdout_utrecht,SMP | same pop,SI,0.05243100540686205
+7,holdout_utrecht,SMP | same pop,DARD,0.36261569098892193
+7,holdout_utrecht,SMP | same pop,DailyLoc,0.02695423968177516
+7,holdout_friesland,SMP | same pop,SD,0.02855144232598522
+7,holdout_friesland,SMP | same pop,SI,0.04057128558870684
+7,holdout_friesland,SMP | same pop,DARD,0.44859088889834475
+7,holdout_friesland,SMP | same pop,DailyLoc,0.030890683156238906
+7,train_10provinces,SMP-tour,SD,0.011379332196642925
+7,train_10provinces,SMP-tour,SI,0.07835138411193009
+7,train_10provinces,SMP-tour,DARD,0.2992308557076056
+7,train_10provinces,SMP-tour,DailyLoc,0.36690798083690623
+7,holdout_utrecht,SMP-tour,SD,0.014343213516349396
+7,holdout_utrecht,SMP-tour,SI,0.07732378821449964
+7,holdout_utrecht,SMP-tour,DARD,0.3029683748278885
+7,holdout_utrecht,SMP-tour,DailyLoc,0.36019276347826984
+7,holdout_friesland,SMP-tour,SD,0.023121262514742526
+7,holdout_friesland,SMP-tour,SI,0.07485602939190865
+7,holdout_friesland,SMP-tour,DARD,0.4020449764737947
+7,holdout_friesland,SMP-tour,DailyLoc,0.3596928108986994
+7,train_10provinces,SMP-matched,SD,0.005899808500178709
+7,train_10provinces,SMP-matched,SI,0.04339364005690877
+7,train_10provinces,SMP-matched,DARD,0.38087470378075705
+7,train_10provinces,SMP-matched,DailyLoc,0.03823663705437368
+7,holdout_utrecht,SMP-matched,SD,0.008323893621337744
+7,holdout_utrecht,SMP-matched,SI,0.04342096776114079
+7,holdout_utrecht,SMP-matched,DARD,0.39437197825536974
+7,holdout_utrecht,SMP-matched,DailyLoc,0.038907774328841245
+7,holdout_friesland,SMP-matched,SD,0.0201923269204597
+7,holdout_friesland,SMP-matched,SI,0.039074076693455716
+7,holdout_friesland,SMP-matched,DARD,0.4615739510611982
+7,holdout_friesland,SMP-matched,DailyLoc,0.035402637287379884
+7,train_10provinces,Bootstrap person-days,SD,0.006259646954858129
+7,train_10provinces,Bootstrap person-days,SI,0.01724778883289413
+7,train_10provinces,Bootstrap person-days,DARD,0.24238046335315416
+7,train_10provinces,Bootstrap person-days,DailyLoc,0.00876415882828243
+7,holdout_utrecht,Bootstrap person-days,SD,0.014161297269028502
+7,holdout_utrecht,Bootstrap person-days,SI,0.01983115510608717
+7,holdout_utrecht,Bootstrap person-days,DARD,0.25339315791179623
+7,holdout_utrecht,Bootstrap person-days,DailyLoc,0.010048943493695565
+7,holdout_friesland,Bootstrap person-days,SD,0.0158681486317187
+7,holdout_friesland,Bootstrap person-days,SI,0.0146756463402219
+7,holdout_friesland,Bootstrap person-days,DARD,0.31333861255327883
+7,holdout_friesland,Bootstrap person-days,DailyLoc,0.007862032643748964
+13,train_10provinces,SynTrav,SD,0.020383414877270672
+13,train_10provinces,SynTrav,SI,0.02660047782450363
+13,train_10provinces,SynTrav,DARD,0.3717589993504934
+13,train_10provinces,SynTrav,DailyLoc,0.039965257161202326
+13,holdout_utrecht,SynTrav,SD,0.021142099684734312
+13,holdout_utrecht,SynTrav,SI,0.031709182274150274
+13,holdout_utrecht,SynTrav,DARD,0.3577379987456274
+13,holdout_utrecht,SynTrav,DailyLoc,0.038856211958079395
+13,holdout_friesland,SynTrav,SD,0.04071349381835057
+13,holdout_friesland,SynTrav,SI,0.02390578689152769
+13,holdout_friesland,SynTrav,DARD,0.43234220749034147
+13,holdout_friesland,SynTrav,DailyLoc,0.03866860978635579
+13,train_10provinces,SMP (as reported),SD,0.009739977678129175
+13,train_10provinces,SMP (as reported),SI,0.046915683529155525
+13,train_10provinces,SMP (as reported),DARD,0.3138098441896786
+13,train_10provinces,SMP (as reported),DailyLoc,0.13489163124484307
+13,holdout_utrecht,SMP (as reported),SD,0.012020818229665454
+13,holdout_utrecht,SMP (as reported),SI,0.05028550446548487
+13,holdout_utrecht,SMP (as reported),DARD,0.32011561748218614
+13,holdout_utrecht,SMP (as reported),DailyLoc,0.13139177154161336
+13,holdout_friesland,SMP (as reported),SD,0.02538988624651022
+13,holdout_friesland,SMP (as reported),SI,0.040566206442785364
+13,holdout_friesland,SMP (as reported),DARD,0.40583542808387
+13,holdout_friesland,SMP (as reported),DailyLoc,0.13280049750467804
+13,train_10provinces,SMP | same pop,SD,0.012926860339462548
+13,train_10provinces,SMP | same pop,SI,0.048214243383555594
+13,train_10provinces,SMP | same pop,DARD,0.35462481306077787
+13,train_10provinces,SMP | same pop,DailyLoc,0.039024336882579135
+13,holdout_utrecht,SMP | same pop,SD,0.017101489356157042
+13,holdout_utrecht,SMP | same pop,SI,0.051569484328814516
+13,holdout_utrecht,SMP | same pop,DARD,0.36150960235543156
+13,holdout_utrecht,SMP | same pop,DailyLoc,0.03579045426807391
+13,holdout_friesland,SMP | same pop,SD,0.027827707088901265
+13,holdout_friesland,SMP | same pop,SI,0.04104307078514167
+13,holdout_friesland,SMP | same pop,DARD,0.4434296525481675
+13,holdout_friesland,SMP | same pop,DailyLoc,0.03521842808455998
+13,train_10provinces,SMP-tour,SD,0.007431554700006855
+13,train_10provinces,SMP-tour,SI,0.07179849056821978
+13,train_10provinces,SMP-tour,DARD,0.286713385078785
+13,train_10provinces,SMP-tour,DailyLoc,0.3448712778160005
+13,holdout_utrecht,SMP-tour,SD,0.009899395158295493
+13,holdout_utrecht,SMP-tour,SI,0.07173963801329489
+13,holdout_utrecht,SMP-tour,DARD,0.29501734979683847
+13,holdout_utrecht,SMP-tour,DailyLoc,0.33788952381705767
+13,holdout_friesland,SMP-tour,SD,0.02031340995536762
+13,holdout_friesland,SMP-tour,SI,0.06690102140279974
+13,holdout_friesland,SMP-tour,DARD,0.3819302260407587
+13,holdout_friesland,SMP-tour,DailyLoc,0.3375775628544695
+13,train_10provinces,SMP-matched,SD,0.011573344017000397
+13,train_10provinces,SMP-matched,SI,0.04434437333635074
+13,train_10provinces,SMP-matched,DARD,0.35167810677586403
+13,train_10provinces,SMP-matched,DailyLoc,0.032372200871953825
+13,holdout_utrecht,SMP-matched,SD,0.0125738139238264
+13,holdout_utrecht,SMP-matched,SI,0.04372378989532526
+13,holdout_utrecht,SMP-matched,DARD,0.3641751844956193
+13,holdout_utrecht,SMP-matched,DailyLoc,0.03426004741089793
+13,holdout_friesland,SMP-matched,SD,0.023735982941374377
+13,holdout_friesland,SMP-matched,SI,0.04175217356104949
+13,holdout_friesland,SMP-matched,DARD,0.43496769708129784
+13,holdout_friesland,SMP-matched,DailyLoc,0.03018599110686744
+13,train_10provinces,Bootstrap person-days,SD,0.004752130835899587
+13,train_10provinces,Bootstrap person-days,SI,0.020105708350250207
+13,train_10provinces,Bootstrap person-days,DARD,0.23727725513347886
+13,train_10provinces,Bootstrap person-days,DailyLoc,0.007527849609438179
+13,holdout_utrecht,Bootstrap person-days,SD,0.00655812476596788
+13,holdout_utrecht,Bootstrap person-days,SI,0.022593384450573344
+13,holdout_utrecht,Bootstrap person-days,DARD,0.24477948684378215
+13,holdout_utrecht,Bootstrap person-days,DailyLoc,0.009221577681737458
+13,holdout_friesland,Bootstrap person-days,SD,0.011673259687299656
+13,holdout_friesland,Bootstrap person-days,SI,0.017055468893578837
+13,holdout_friesland,Bootstrap person-days,DARD,0.29231548159714066
+13,holdout_friesland,Bootstrap person-days,DailyLoc,0.010399988469562162
+27,train_10provinces,SynTrav,SD,0.023072327685836884
+27,train_10provinces,SynTrav,SI,0.020440618468032714
+27,train_10provinces,SynTrav,DARD,0.37890864628777304
+27,train_10provinces,SynTrav,DailyLoc,0.04050637792726454
+27,holdout_utrecht,SynTrav,SD,0.023716354082029243
+27,holdout_utrecht,SynTrav,SI,0.02379721242717024
+27,holdout_utrecht,SynTrav,DARD,0.3680731423247091
+27,holdout_utrecht,SynTrav,DailyLoc,0.03859423079834262
+27,holdout_friesland,SynTrav,SD,0.04613018105905404
+27,holdout_friesland,SynTrav,SI,0.018788966918474023
+27,holdout_friesland,SynTrav,DARD,0.44735419214910244
+27,holdout_friesland,SynTrav,DailyLoc,0.039016364710881275
+27,train_10provinces,SMP (as reported),SD,0.00902899611567149
+27,train_10provinces,SMP (as reported),SI,0.05152858384897584
+27,train_10provinces,SMP (as reported),DARD,0.32482099957574095
+27,train_10provinces,SMP (as reported),DailyLoc,0.13155325030720338
+27,holdout_utrecht,SMP (as reported),SD,0.00998770547829519
+27,holdout_utrecht,SMP (as reported),SI,0.055840302939255876
+27,holdout_utrecht,SMP (as reported),DARD,0.32499125210028684
+27,holdout_utrecht,SMP (as reported),DailyLoc,0.12914387392327914
+27,holdout_friesland,SMP (as reported),SD,0.021493406705144342
+27,holdout_friesland,SMP (as reported),SI,0.04319379139872307
+27,holdout_friesland,SMP (as reported),DARD,0.41753706640161176
+27,holdout_friesland,SMP (as reported),DailyLoc,0.13088883312663963
+27,train_10provinces,SMP | same pop,SD,0.006824626085377602
+27,train_10provinces,SMP | same pop,SI,0.048999180988305316
+27,train_10provinces,SMP | same pop,DARD,0.3596130771543062
+27,train_10provinces,SMP | same pop,DailyLoc,0.039050535493785024
+27,holdout_utrecht,SMP | same pop,SD,0.00973876945731208
+27,holdout_utrecht,SMP | same pop,SI,0.05307347485803071
+27,holdout_utrecht,SMP | same pop,DARD,0.36662762536178367
+27,holdout_utrecht,SMP | same pop,DailyLoc,0.034434138954458855
+27,holdout_friesland,SMP | same pop,SD,0.020930407919797746
+27,holdout_friesland,SMP | same pop,SI,0.041998215757783654
+27,holdout_friesland,SMP | same pop,DARD,0.44902789188906067
+27,holdout_friesland,SMP | same pop,DailyLoc,0.03524619839306651
+27,train_10provinces,SMP-tour,SD,0.007699201671090968
+27,train_10provinces,SMP-tour,SI,0.0750129751571283
+27,train_10provinces,SMP-tour,DARD,0.28792710474335387
+27,train_10provinces,SMP-tour,DailyLoc,0.3818666552483983
+27,holdout_utrecht,SMP-tour,SD,0.009562592262057705
+27,holdout_utrecht,SMP-tour,SI,0.07372599684464828
+27,holdout_utrecht,SMP-tour,DARD,0.2954747959859302
+27,holdout_utrecht,SMP-tour,DailyLoc,0.374320129466363
+27,holdout_friesland,SMP-tour,SD,0.019200046388302434
+27,holdout_friesland,SMP-tour,SI,0.07105983278146571
+27,holdout_friesland,SMP-tour,DARD,0.39260599601180424
+27,holdout_friesland,SMP-tour,DailyLoc,0.37417529121523435
+27,train_10provinces,SMP-matched,SD,0.00847487475210969
+27,train_10provinces,SMP-matched,SI,0.045454686065730776
+27,train_10provinces,SMP-matched,DARD,0.3689784612790779
+27,train_10provinces,SMP-matched,DailyLoc,0.032664781998528396
+27,holdout_utrecht,SMP-matched,SD,0.011826198234028806
+27,holdout_utrecht,SMP-matched,SI,0.04551355302608646
+27,holdout_utrecht,SMP-matched,DARD,0.3769340089074191
+27,holdout_utrecht,SMP-matched,DailyLoc,0.03312026489502793
+27,holdout_friesland,SMP-matched,SD,0.020653959160709136
+27,holdout_friesland,SMP-matched,SI,0.0414814086724204
+27,holdout_friesland,SMP-matched,DARD,0.44188501858879803
+27,holdout_friesland,SMP-matched,DailyLoc,0.03024550088166385
+27,train_10provinces,Bootstrap person-days,SD,0.007307546274429138
+27,train_10provinces,Bootstrap person-days,SI,0.011592720652927217
+27,train_10provinces,Bootstrap person-days,DARD,0.24704042400375975
+27,train_10provinces,Bootstrap person-days,DailyLoc,0.0054891893870268075
+27,holdout_utrecht,Bootstrap person-days,SD,0.013357157216681707
+27,holdout_utrecht,Bootstrap person-days,SI,0.01257039224113818
+27,holdout_utrecht,Bootstrap person-days,DARD,0.2578222155576264
+27,holdout_utrecht,Bootstrap person-days,DailyLoc,0.0077798424528607475
+27,holdout_friesland,Bootstrap person-days,SD,0.017815463460378794
+27,holdout_friesland,Bootstrap person-days,SI,0.008678381839816288
+27,holdout_friesland,Bootstrap person-days,DARD,0.31376182131130087
+27,holdout_friesland,Bootstrap person-days,DailyLoc,0.006618374596331334
+42,train_10provinces,SynTrav,SD,0.019031558740948463
+42,train_10provinces,SynTrav,SI,0.023175766364992568
+42,train_10provinces,SynTrav,DARD,0.38130456297118964
+42,train_10provinces,SynTrav,DailyLoc,0.03854805450802543
+42,holdout_utrecht,SynTrav,SD,0.016967768664700393
+42,holdout_utrecht,SynTrav,SI,0.027606836519932534
+42,holdout_utrecht,SynTrav,DARD,0.3690542231114693
+42,holdout_utrecht,SynTrav,DailyLoc,0.03802699811185001
+42,holdout_friesland,SynTrav,SD,0.03659023721561043
+42,holdout_friesland,SynTrav,SI,0.021777881780441783
+42,holdout_friesland,SynTrav,DARD,0.4326984921068649
+42,holdout_friesland,SynTrav,DailyLoc,0.036857131500788835
+42,train_10provinces,SMP (as reported),SD,0.015448426800490725
+42,train_10provinces,SMP (as reported),SI,0.04514272039319075
+42,train_10provinces,SMP (as reported),DARD,0.332935771809415
+42,train_10provinces,SMP (as reported),DailyLoc,0.13936796679887944
+42,holdout_utrecht,SMP (as reported),SD,0.01937607832063561
+42,holdout_utrecht,SMP (as reported),SI,0.04988778187704098
+42,holdout_utrecht,SMP (as reported),DARD,0.3396593830024925
+42,holdout_utrecht,SMP (as reported),DailyLoc,0.13703285114269204
+42,holdout_friesland,SMP (as reported),SD,0.030007409174375468
+42,holdout_friesland,SMP (as reported),SI,0.036793661675212676
+42,holdout_friesland,SMP (as reported),DARD,0.4249980044133911
+42,holdout_friesland,SMP (as reported),DailyLoc,0.13688776963362922
+42,train_10provinces,SMP | same pop,SD,0.009191930729079983
+42,train_10provinces,SMP | same pop,SI,0.061963359379220165
+42,train_10provinces,SMP | same pop,DARD,0.3518342886075724
+42,train_10provinces,SMP | same pop,DailyLoc,0.027607836940014212
+42,holdout_utrecht,SMP | same pop,SD,0.011352088714914091
+42,holdout_utrecht,SMP | same pop,SI,0.0668185444246958
+42,holdout_utrecht,SMP | same pop,DARD,0.3621240714152154
+42,holdout_utrecht,SMP | same pop,DailyLoc,0.02459882824876477
+42,holdout_friesland,SMP | same pop,SD,0.020230387175322145
+42,holdout_friesland,SMP | same pop,SI,0.05386964995471786
+42,holdout_friesland,SMP | same pop,DARD,0.4372909656585325
+42,holdout_friesland,SMP | same pop,DailyLoc,0.024649263253086175
+42,train_10provinces,SMP-tour,SD,0.010228122206401033
+42,train_10provinces,SMP-tour,SI,0.07160633146274449
+42,train_10provinces,SMP-tour,DARD,0.29508418204620984
+42,train_10provinces,SMP-tour,DailyLoc,0.34998865271840496
+42,holdout_utrecht,SMP-tour,SD,0.012877737077276777
+42,holdout_utrecht,SMP-tour,SI,0.07109879446086292
+42,holdout_utrecht,SMP-tour,DARD,0.3037053037752962
+42,holdout_utrecht,SMP-tour,DailyLoc,0.34282366696957095
+42,holdout_friesland,SMP-tour,SD,0.023861348732773097
+42,holdout_friesland,SMP-tour,SI,0.06745643988210269
+42,holdout_friesland,SMP-tour,DARD,0.40441362136447295
+42,holdout_friesland,SMP-tour,DailyLoc,0.3422964111719563
+42,train_10provinces,SMP-matched,SD,0.012943023835179998
+42,train_10provinces,SMP-matched,SI,0.04743328416479307
+42,train_10provinces,SMP-matched,DARD,0.36858694941613646
+42,train_10provinces,SMP-matched,DailyLoc,0.028784700846286787
+42,holdout_utrecht,SMP-matched,SD,0.015290823104072343
+42,holdout_utrecht,SMP-matched,SI,0.04701997241950407
+42,holdout_utrecht,SMP-matched,DARD,0.3849943954042675
+42,holdout_utrecht,SMP-matched,DailyLoc,0.030763603129618313
+42,holdout_friesland,SMP-matched,SD,0.023591800775815484
+42,holdout_friesland,SMP-matched,SI,0.042779854993259085
+42,holdout_friesland,SMP-matched,DARD,0.4389210358347763
+42,holdout_friesland,SMP-matched,DailyLoc,0.026899293736392476
+42,train_10provinces,Bootstrap person-days,SD,0.0049083525321383424
+42,train_10provinces,Bootstrap person-days,SI,0.02393673977649518
+42,train_10provinces,Bootstrap person-days,DARD,0.24498891114435514
+42,train_10provinces,Bootstrap person-days,DailyLoc,0.006101935759560294
+42,holdout_utrecht,Bootstrap person-days,SD,0.004158931241784957
+42,holdout_utrecht,Bootstrap person-days,SI,0.02687559599801269
+42,holdout_utrecht,Bootstrap person-days,DARD,0.249057411901454
+42,holdout_utrecht,Bootstrap person-days,DailyLoc,0.007545259713734892
+42,holdout_friesland,Bootstrap person-days,SD,0.014861512028088147
+42,holdout_friesland,Bootstrap person-days,SI,0.0192959934149784
+42,holdout_friesland,Bootstrap person-days,DARD,0.31822083503326926
+42,holdout_friesland,Bootstrap person-days,DailyLoc,0.005247504376577282

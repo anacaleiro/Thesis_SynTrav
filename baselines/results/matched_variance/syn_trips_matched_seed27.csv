@@ -1,0 +1,1440 @@
+person_id,persona_group,day_of_week,purpose_state,departure_min,arrival_min,duration_min,distance_km
+p00000,homemaker | 65+ | weekday,weekday,Visitors/staying over,501,,,1.6049585320877522
+p00000,homemaker | 65+ | weekday,weekday,Return home,732,,,1.6049585320877522
+p00001,homemaker | 65+ | weekday,weekday,Visitors/staying over,732,,,3.425907828619759
+p00001,homemaker | 65+ | weekday,weekday,Return home,872,,,3.425907828619759
+p00001,homemaker | 65+ | weekday,weekday,Other leisure activities,950,,,0.1030830681819256
+p00002,homemaker | 65+ | weekday,weekday,Visitors/staying over,558,,,8.601688062948455
+p00003,homemaker | 65+ | weekday,weekday,Other leisure activities,554,,,2.6224357596544174
+p00004,homemaker | 65+ | weekday,weekday,Sports/hobbies,677,,,7.207183882876016
+p00004,homemaker | 65+ | weekday,weekday,Visitors/staying over,799,,,6.881991587816481
+p00004,homemaker | 65+ | weekday,weekday,Return home,879,,,6.881991587816481
+p00004,homemaker | 65+ | weekday,weekday,Other leisure activities,1188,,,1.2729506578923384
+p00005,employed | 51-66 | weekday | Income=Above median,weekday,To and from work,299,,,16.7483044117508
+p00005,employed | 51-66 | weekday | Income=Above median,weekday,Return home,821,,,16.7483044117508
+p00005,employed | 51-66 | weekday | Income=Above median,weekday,Pick up/drop off people,967,,,0.7272105108490329
+p00006,employed | 51-66 | weekday | Income=Above median,weekday,Other leisure activities,741,,,8.507904573639577
+p00006,employed | 51-66 | weekday | Income=Above median,weekday,Visitors/staying over,904,,,50.57436286586317
+p00006,employed | 51-66 | weekday | Income=Above median,weekday,Return home,1189,,,50.57436286586317
+p00006,employed | 51-66 | weekday | Income=Above median,weekday,Pick up/drop off people,1259,,,0.8557392204176337
+p00006,employed | 51-66 | weekday | Income=Above median,weekday,Return home,1266,,,0.8557392204176337
+p00006,employed | 51-66 | weekday | Income=Above median,weekday,Touring/hiking,1308,,,1.2825814219742822
+p00007,employed | 51-66 | weekday | Income=Above median,weekday,Shopping/grocery shopping,288,,,4.319430102681155
+p00007,employed | 51-66 | weekday | Income=Above median,weekday,Taking education/course,326,,,1.4653525276044845
+p00007,employed | 51-66 | weekday | Income=Above median,weekday,Other leisure activities,681,,,2.085431084685759
+p00007,employed | 51-66 | weekday | Income=Above median,weekday,Return home,821,,,2.085431084685759
+p00007,employed | 51-66 | weekday | Income=Above median,weekday,Visitors/staying over,886,,,1.6416297398396762
+p00008,employed | 51-66 | weekday | Income=Above median,weekday,Sports/hobbies,531,,,3.385654156579742
+p00009,employed | 51-66 | weekday | Income=Above median,weekday,Touring/hiking,423,,,4.927364056297624
+p00009,employed | 51-66 | weekday | Income=Above median,weekday,To and from work,742,,,14.114747547122384
+p00009,employed | 51-66 | weekday | Income=Above median,weekday,Return home,1294,,,14.114747547122384
+p00010,employed | 51-66 | weekday | Income=Below median,weekday,Shopping/grocery shopping,291,,,6.666019026177776
+p00010,employed | 51-66 | weekday | Income=Below median,weekday,Return home,334,,,6.666019026177776
+p00010,employed | 51-66 | weekday | Income=Below median,weekday,Sports/hobbies,367,,,1.3754397209602556
+p00012,employed | 51-66 | weekday | Income=Below median,weekday,Touring/hiking,518,,,1.5043855227720555
+p00013,employed | 51-66 | weekday | Income=Below median,weekday,Visitors/staying over,489,,,66.1405232193638
+p00013,employed | 51-66 | weekday | Income=Below median,weekday,Return home,798,,,66.1405232193638
+p00013,employed | 51-66 | weekday | Income=Below median,weekday,Pick up/drop off people,1105,,,8.732018175472348
+p00013,employed | 51-66 | weekday | Income=Below median,weekday,Return home,1112,,,8.732018175472348
+p00013,employed | 51-66 | weekday | Income=Below median,weekday,Business visit in a working atmosphere,1243,,,8.738245801981302
+p00015,employed | 51-66 | weekday | Income=Median,weekday,To and from work,652,,,17.25667839248576
+p00015,employed | 51-66 | weekday | Income=Median,weekday,Return home,1221,,,17.25667839248576
+p00016,employed | 51-66 | weekday | Income=Median,weekday,Pick up/drop off people,475,,,1.5013629555696415
+p00016,employed | 51-66 | weekday | Income=Median,weekday,Return home,542,,,1.5013629555696415
+p00016,employed | 51-66 | weekday | Income=Median,weekday,Touring/hiking,663,,,3.0935177795873314
+p00016,employed | 51-66 | weekday | Income=Median,weekday,Return home,851,,,3.0935177795873314
+p00017,employed | 51-66 | weekday | Income=Median,weekday,Touring/hiking,490,,,4.341654325454636
+p00018,employed | 51-66 | weekday | Income=Median,weekday,Visitors/staying over,686,,,2.0913102383684046
+p00018,employed | 51-66 | weekday | Income=Median,weekday,Return home,919,,,2.0913102383684046
+p00018,employed | 51-66 | weekday | Income=Median,weekday,Collect/deliver goods,975,,,3.9334769516224086
+p00018,employed | 51-66 | weekday | Income=Median,weekday,Return home,976,,,3.9334769516224086
+p00020,inactive | 51-66 | weekday | Income=Below median,weekday,Different motive,517,,,3.481159220982626
+p00020,inactive | 51-66 | weekday | Income=Below median,weekday,Collect/deliver goods,628,,,2.8064207788147177
+p00020,inactive | 51-66 | weekday | Income=Below median,weekday,Return home,682,,,2.8064207788147177
+p00022,inactive | 51-66 | weekday | Income=Below median,weekday,Other leisure activities,802,,,17.221665378098006
+p00022,inactive | 51-66 | weekday | Income=Below median,weekday,Return home,1008,,,17.221665378098006
+p00022,inactive | 51-66 | weekday | Income=Below median,weekday,Touring/hiking,1302,,,2.1750955243923547
+p00022,inactive | 51-66 | weekday | Income=Below median,weekday,Services/personal care,1393,,,5.077307799841898
+p00023,inactive | 51-66 | weekday | Income=Below median,weekday,Sports/hobbies,669,,,2.5119944129361444
+p00024,inactive | 51-66 | weekday | Income=Below median,weekday,Services/personal care,728,,,1.507338821515216
+p00024,inactive | 51-66 | weekday | Income=Below median,weekday,Return home,771,,,1.507338821515216
+p00024,inactive | 51-66 | weekday | Income=Below median,weekday,Touring/hiking,1002,,,1.8399675998975884
+p00025,employed | 36-40 | weekday | Income=Above median,weekday,Collect/deliver goods,363,,,2.719818533733048
+p00025,employed | 36-40 | weekday | Income=Above median,weekday,Return home,388,,,2.719818533733048
+p00025,employed | 36-40 | weekday | Income=Above median,weekday,Touring/hiking,551,,,4.149817486822674
+p00025,employed | 36-40 | weekday | Income=Above median,weekday,Touring/hiking,697,,,7.058722207581458
+p00025,employed | 36-40 | weekday | Income=Above median,weekday,Touring/hiking,851,,,0.1674638004694654
+p00025,employed | 36-40 | weekday | Income=Above median,weekday,Return home,1068,,,0.1674638004694654
+p00026,employed | 36-40 | weekday | Income=Above median,weekday,Sports/hobbies,1016,,,2.879053439191832
+p00026,employed | 36-40 | weekday | Income=Above median,weekday,Return home,1139,,,2.879053439191832
+p00027,employed | 36-40 | weekday | Income=Above median,weekday,Pick up/drop off people,677,,,0.9476159897553341
+p00028,employed | 36-40 | weekday | Income=Above median,weekday,To and from work,410,,,0.40009464506556364
+p00028,employed | 36-40 | weekday | Income=Above median,weekday,Return home,929,,,0.40009464506556364
+p00030,employed | 36-40 | weekday | Income=Below median,weekday,Pick up/drop off people,599,,,7.933856997626101
+p00030,employed | 36-40 | weekday | Income=Below median,weekday,Return home,617,,,7.933856997626101
+p00032,employed | 36-40 | weekday | Income=Below median,weekday,Sports/hobbies,461,,,2.8140877283321015
+p00032,employed | 36-40 | weekday | Income=Below median,weekday,Pick up/drop off people,586,,,4.180198191513975
+p00032,employed | 36-40 | weekday | Income=Below median,weekday,Sports/hobbies,633,,,3.993866904134031
+p00032,employed | 36-40 | weekday | Income=Below median,weekday,Return home,680,,,3.993866904134031
+p00033,employed | 36-40 | weekday | Income=Below median,weekday,To and from work,321,,,12.027000780322856
+p00033,employed | 36-40 | weekday | Income=Below median,weekday,To and from work,585,,,33.9914290814341
+p00033,employed | 36-40 | weekday | Income=Below median,weekday,Return home,1041,,,33.9914290814341
+p00033,employed | 36-40 | weekday | Income=Below median,weekday,Pick up/drop off people,1119,,,4.9039383577530575
+p00033,employed | 36-40 | weekday | Income=Below median,weekday,Return home,1130,,,4.9039383577530575
+p00034,employed | 36-40 | weekday | Income=Below median,weekday,Sports/hobbies,485,,,0.9382515813426047
+p00034,employed | 36-40 | weekday | Income=Below median,weekday,Return home,710,,,0.9382515813426047
+p00034,employed | 36-40 | weekday | Income=Below median,weekday,Shopping/grocery shopping,777,,,2.448676564416599
+p00034,employed | 36-40 | weekday | Income=Below median,weekday,Return home,810,,,2.448676564416599
+p00035,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,562,,,9.026929659942931
+p00035,employed | 36-40 | weekday | Income=Low income,weekday,Return home,565,,,9.026929659942931
+p00035,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,671,,,6.243748279620399
+p00035,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,679,,,3.176809225880546
+p00035,employed | 36-40 | weekday | Income=Low income,weekday,Return home,682,,,3.176809225880546
+p00035,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,847,,,5.152361994609126
+p00035,employed | 36-40 | weekday | Income=Low income,weekday,Return home,850,,,5.152361994609126
+p00036,employed | 36-40 | weekday | Income=Low income,weekday,Taking education/course,571,,,3.758741725556078
+p00036,employed | 36-40 | weekday | Income=Low income,weekday,Return home,801,,,3.758741725556078
+p00037,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,539,,,1.1680442030445788
+p00037,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,544,,,3.063967547196683
+p00037,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,569,,,0.4080699184169164
+p00037,employed | 36-40 | weekday | Income=Low income,weekday,Return home,575,,,0.4080699184169164
+p00037,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,852,,,22.871916414536987
+p00037,employed | 36-40 | weekday | Income=Low income,weekday,Return home,856,,,22.871916414536987
+p00037,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,938,,,0.355140895373055
+p00037,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,949,,,0.9963473102323485
+p00037,employed | 36-40 | weekday | Income=Low income,weekday,Return home,956,,,0.9963473102323485
+p00037,employed | 36-40 | weekday | Income=Low income,weekday,Other leisure activities,1086,,,0.21770696984604235
+p00038,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,535,,,2.066998236979844
+p00038,employed | 36-40 | weekday | Income=Low income,weekday,Return home,541,,,2.066998236979844
+p00038,employed | 36-40 | weekday | Income=Low income,weekday,Sports/hobbies,1009,,,1.2417738234674476
+p00039,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,457,,,7.733857592979799
+p00039,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,463,,,7.0727920837382054
+p00039,employed | 36-40 | weekday | Income=Low income,weekday,Pick up/drop off people,466,,,1.6530289663761653
+p00039,employed | 36-40 | weekday | Income=Low income,weekday,Return home,469,,,1.6530289663761653
+p00040,employed | 36-40 | weekday | Income=Median,weekday,Touring/hiking,544,,,0.7611123927800825
+p00040,employed | 36-40 | weekday | Income=Median,weekday,Pick up/drop off people,632,,,0.5704123293566175
+p00040,employed | 36-40 | weekday | Income=Median,weekday,Return home,641,,,0.5704123293566175
+p00041,employed | 36-40 | weekday | Income=Median,weekday,To and from work,319,,,12.98750294485164
+p00041,employed | 36-40 | weekday | Income=Median,weekday,Return home,447,,,12.98750294485164
+p00041,employed | 36-40 | weekday | Income=Median,weekday,Pick up/drop off people,521,,,2.3835243528979
+p00041,employed | 36-40 | weekday | Income=Median,weekday,Return home,524,,,2.3835243528979
+p00042,employed | 36-40 | weekday | Income=Median,weekday,Sports/hobbies,568,,,0.30469452742007913
+p00042,employed | 36-40 | weekday | Income=Median,weekday,Return home,669,,,0.30469452742007913
+p00042,employed | 36-40 | weekday | Income=Median,weekday,Touring/hiking,716,,,3.0857771232341027
+p00042,employed | 36-40 | weekday | Income=Median,weekday,Return home,835,,,3.0857771232341027
+p00043,employed | 36-40 | weekday | Income=Median,weekday,Other leisure activities,547,,,6.35264067275882
+p00043,employed | 36-40 | weekday | Income=Median,weekday,Return home,675,,,6.35264067275882
+p00044,employed | 36-40 | weekday | Income=Median,weekday,Pick up/drop off people,588,,,0.29316840889928814
+p00044,employed | 36-40 | weekday | Income=Median,weekday,Return home,611,,,0.29316840889928814
+p00044,employed | 36-40 | weekday | Income=Median,weekday,Touring/hiking,1002,,,0.927004263016418
+p00044,employed | 36-40 | weekday | Income=Median,weekday,Sports/hobbies,1027,,,10.067669304115377
+p00044,employed | 36-40 | weekday | Income=Median,weekday,Other leisure activities,1165,,,3.544844405563256
+p00044,employed | 36-40 | weekday | Income=Median,weekday,Return home,1337,,,3.544844405563256
+p00044,employed | 36-40 | weekday | Income=Median,weekday,Visitors/staying over,1350,,,2.830776332858926
+p00045,retired | 51-66 | weekday | Income=Above median,weekday,Shopping/grocery shopping,909,,,5.520851550582617
+p00045,retired | 51-66 | weekday | Income=Above median,weekday,Return home,930,,,5.520851550582617
+p00045,retired | 51-66 | weekday | Income=Above median,weekday,Visitors/staying over,949,,,0.30635383733335103
+p00045,retired | 51-66 | weekday | Income=Above median,weekday,To and from work,1027,,,3.053522395682932
+p00045,retired | 51-66 | weekday | Income=Above median,weekday,Business visit in a working atmosphere,1037,,,28.670013741733975
+p00045,retired | 51-66 | weekday | Income=Above median,weekday,Return home,1211,,,28.670013741733975
+p00047,retired | 51-66 | weekday | Income=Above median,weekday,Shopping/grocery shopping,906,,,0.23914032352134415
+p00047,retired | 51-66 | weekday | Income=Above median,weekday,Return home,916,,,0.23914032352134415
+p00048,retired | 51-66 | weekday | Income=Above median,weekday,Shopping/grocery shopping,767,,,26.792671352688537
+p00048,retired | 51-66 | weekday | Income=Above median,weekday,Return home,810,,,26.792671352688537
+p00048,retired | 51-66 | weekday | Income=Above median,weekday,Services/personal care,821,,,1.831049938392916
+p00048,retired | 51-66 | weekday | Income=Above median,weekday,Return home,841,,,1.831049938392916
+p00048,retired | 51-66 | weekday | Income=Above median,weekday,Other leisure activities,929,,,1.6769919569291185
+p00049,retired | 51-66 | weekday | Income=Above median,weekday,Services/personal care,599,,,0.48382273579933066
+p00049,retired | 51-66 | weekday | Income=Above median,weekday,Return home,1042,,,0.48382273579933066
+p00049,retired | 51-66 | weekday | Income=Above median,weekday,Pick up/drop off people,1146,,,0.8374231397893891
+p00050,retired | 51-66 | weekday | Income=Below median,weekday,Sports/hobbies,454,,,4.246736156514523
+p00052,retired | 51-66 | weekday | Income=Below median,weekday,Touring/hiking,401,,,8.60123675409289
+p00052,retired | 51-66 | weekday | Income=Below median,weekday,Shopping/grocery shopping,428,,,2.1022482008572707
+p00052,retired | 51-66 | weekday | Income=Below median,weekday,Return home,443,,,2.1022482008572707
+p00053,retired | 51-66 | weekday | Income=Below median,weekday,Other leisure activities,474,,,12.506210607977538
+p00053,retired | 51-66 | weekday | Income=Below median,weekday,Different motive,477,,,5.6240788989335
+p00053,retired | 51-66 | weekday | Income=Below median,weekday,Sports/hobbies,525,,,0.8103563850851946
+p00053,retired | 51-66 | weekday | Income=Below median,weekday,Return home,679,,,0.8103563850851946
+p00055,retired | 51-66 | weekday | Income=High income,weekday,Other leisure activities,1021,,,0.6291070186508275
+p00057,retired | 51-66 | weekday | Income=High income,weekday,Touring/hiking,674,,,1.8323330381872007
+p00057,retired | 51-66 | weekday | Income=High income,weekday,Shopping/grocery shopping,677,,,3.2298972663869243
+p00057,retired | 51-66 | weekday | Income=High income,weekday,Return home,689,,,3.2298972663869243
+p00057,retired | 51-66 | weekday | Income=High income,weekday,Shopping/grocery shopping,843,,,8.27770990905179
+p00057,retired | 51-66 | weekday | Income=High income,weekday,Return home,889,,,8.27770990905179
+p00057,retired | 51-66 | weekday | Income=High income,weekday,To and from work,1086,,,4.341033296294089
+p00057,retired | 51-66 | weekday | Income=High income,weekday,Pick up/drop off people,1341,,,0.7290450409090267
+p00057,retired | 51-66 | weekday | Income=High income,weekday,Return home,1345,,,0.7290450409090267
+p00059,retired | 51-66 | weekday | Income=High income,weekday,Other leisure activities,760,,,3.3149974152381176
+p00059,retired | 51-66 | weekday | Income=High income,weekday,Other leisure activities,881,,,2.6714560725714502
+p00059,retired | 51-66 | weekday | Income=High income,weekday,Visitors/staying over,916,,,7.20342852573757
+p00059,retired | 51-66 | weekday | Income=High income,weekday,Taking education/course,948,,,2.057857299570629
+p00059,retired | 51-66 | weekday | Income=High income,weekday,Return home,1279,,,2.057857299570629
+p00060,retired | 51-66 | weekday | Income=Low income,weekday,Shopping/grocery shopping,628,,,1.5951838771612783
+p00060,retired | 51-66 | weekday | Income=Low income,weekday,Return home,638,,,1.5951838771612783
+p00060,retired | 51-66 | weekday | Income=Low income,weekday,Shopping/grocery shopping,715,,,0.9112080570602094
+p00060,retired | 51-66 | weekday | Income=Low income,weekday,Return home,781,,,0.9112080570602094
+p00061,retired | 51-66 | weekday | Income=Low income,weekday,Different motive,531,,,13.088956322098069
+p00061,retired | 51-66 | weekday | Income=Low income,weekday,To and from work,611,,,35.47775940021237
+p00061,retired | 51-66 | weekday | Income=Low income,weekday,Return home,1004,,,35.47775940021237
+p00062,retired | 51-66 | weekday | Income=Low income,weekday,Other leisure activities,631,,,2.7091975959612196
+p00062,retired | 51-66 | weekday | Income=Low income,weekday,Taking education/course,810,,,3.190477545444912
+p00062,retired | 51-66 | weekday | Income=Low income,weekday,Return home,984,,,3.190477545444912
+p00063,retired | 51-66 | weekday | Income=Low income,weekday,Touring/hiking,603,,,8.889488595014189
+p00063,retired | 51-66 | weekday | Income=Low income,weekday,Shopping/grocery shopping,618,,,3.208419694690395
+p00063,retired | 51-66 | weekday | Income=Low income,weekday,Return home,635,,,3.208419694690395
+p00067,homemaker | 41-45 | weekday,weekday,Sports/hobbies,681,,,1.5139305983940505
+p00067,homemaker | 41-45 | weekday,weekday,Return home,809,,,1.5139305983940505
+p00068,homemaker | 41-45 | weekday,weekday,Pick up/drop off people,678,,,2.1314008723131086
+p00068,homemaker | 41-45 | weekday,weekday,Return home,1005,,,2.1314008723131086
+p00069,homemaker | 41-45 | weekday,weekday,Shopping/grocery shopping,511,,,12.78821510107601
+p00069,homemaker | 41-45 | weekday,weekday,Collect/deliver goods,515,,,2.714276469986807
+p00069,homemaker | 41-45 | weekday,weekday,Return home,665,,,2.714276469986807
+p00069,homemaker | 41-45 | weekday,weekday,Shopping/grocery shopping,742,,,0.38554902760057425
+p00069,homemaker | 41-45 | weekday,weekday,Return home,746,,,0.38554902760057425
+p00070,student | 31-35 | weekday,weekday,Pick up/drop off people,651,,,27.2200139952694
+p00070,student | 31-35 | weekday,weekday,Return home,669,,,27.2200139952694
+p00070,student | 31-35 | weekday,weekday,Taking education/course,716,,,48.1886634343221
+p00070,student | 31-35 | weekday,weekday,Business visit in a working atmosphere,899,,,23.60287041440708
+p00070,student | 31-35 | weekday,weekday,Return home,913,,,23.60287041440708
+p00071,student | 31-35 | weekday,weekday,Sports/hobbies,1006,,,5.2831973732495525
+p00071,student | 31-35 | weekday,weekday,Touring/hiking,1175,,,1.7204522770057618
+p00073,student | 31-35 | weekday,weekday,Pick up/drop off people,588,,,4.03637763138301
+p00073,student | 31-35 | weekday,weekday,Business visit in a working atmosphere,589,,,17.062702459989154
+p00073,student | 31-35 | weekday,weekday,Taking education/course,689,,,1.1160198755232371
+p00073,student | 31-35 | weekday,weekday,Return home,1130,,,1.1160198755232371
+p00074,student | 31-35 | weekday,weekday,Shopping/grocery shopping,840,,,9.610832841023402
+p00075,employed | 31-35 | weekday | Income=Above median,weekday,To and from work,255,,,61.052652153870405
+p00075,employed | 31-35 | weekday | Income=Above median,weekday,Return home,460,,,61.052652153870405
+p00076,employed | 31-35 | weekday | Income=Above median,weekday,Other leisure activities,883,,,4.69364172009759
+p00076,employed | 31-35 | weekday | Income=Above median,weekday,Collect/deliver goods,1099,,,0.05631341590100161
+p00076,employed | 31-35 | weekday | Income=Above median,weekday,Collect/deliver goods,1104,,,0.5081468847894385
+p00076,employed | 31-35 | weekday | Income=Above median,weekday,Return home,1114,,,0.5081468847894385
+p00078,employed | 31-35 | weekday | Income=Above median,weekday,Pick up/drop off people,478,,,2.5880889135459015
+p00078,employed | 31-35 | weekday | Income=Above median,weekday,Return home,492,,,2.5880889135459015
+p00078,employed | 31-35 | weekday | Income=Above median,weekday,Other leisure activities,637,,,8.644094937998702
+p00079,employed | 31-35 | weekday | Income=Above median,weekday,Pick up/drop off people,361,,,14.935550594191852
+p00079,employed | 31-35 | weekday | Income=Above median,weekday,Touring/hiking,376,,,14.864538974667223
+p00079,employed | 31-35 | weekday | Income=Above median,weekday,Return home,557,,,14.864538974667223
+p00079,employed | 31-35 | weekday | Income=Above median,weekday,Pick up/drop off people,743,,,0.3625338136927239
+p00079,employed | 31-35 | weekday | Income=Above median,weekday,Return home,761,,,0.3625338136927239
+p00080,employed | 31-35 | weekday | Income=Below median,weekday,Taking education/course,992,,,0.30085180978791753
+p00080,employed | 31-35 | weekday | Income=Below median,weekday,Collect/deliver goods,1235,,,5.937101224674144
+p00080,employed | 31-35 | weekday | Income=Below median,weekday,Shopping/grocery shopping,1250,,,2.218223438770926
+p00080,employed | 31-35 | weekday | Income=Below median,weekday,Services/personal care,1259,,,2.3851967190883707
+p00080,employed | 31-35 | weekday | Income=Below median,weekday,Return home,1276,,,2.3851967190883707
+p00081,employed | 31-35 | weekday | Income=Below median,weekday,To and from work,476,,,6.897021683232449
+p00081,employed | 31-35 | weekday | Income=Below median,weekday,Return home,778,,,6.897021683232449
+p00082,employed | 31-35 | weekday | Income=Below median,weekday,Pick up/drop off people,425,,,10.409669914146605
+p00082,employed | 31-35 | weekday | Income=Below median,weekday,Return home,428,,,10.409669914146605
+p00083,employed | 31-35 | weekday | Income=Below median,weekday,Pick up/drop off people,379,,,1.3261978003999118
+p00083,employed | 31-35 | weekday | Income=Below median,weekday,Return home,381,,,1.3261978003999118
+p00083,employed | 31-35 | weekday | Income=Below median,weekday,To and from work,384,,,11.21888812698345
+p00083,employed | 31-35 | weekday | Income=Below median,weekday,Return home,589,,,11.21888812698345
+p00083,employed | 31-35 | weekday | Income=Below median,weekday,Pick up/drop off people,942,,,1.8993311176250713
+p00084,employed | 31-35 | weekday | Income=Below median,weekday,Shopping/grocery shopping,380,,,13.192404069676783
+p00084,employed | 31-35 | weekday | Income=Below median,weekday,To and from work,411,,,7.710594273372788
+p00084,employed | 31-35 | weekday | Income=Below median,weekday,To and from work,573,,,107.45011426355029
+p00084,employed | 31-35 | weekday | Income=Below median,weekday,Return home,687,,,107.45011426355029
+p00085,employed | 31-35 | weekday | Income=Low income,weekday,Pick up/drop off people,473,,,0.5900305850296382
+p00086,employed | 31-35 | weekday | Income=Low income,weekday,Other leisure activities,481,,,5.2615061302523225
+p00086,employed | 31-35 | weekday | Income=Low income,weekday,Different motive,555,,,4.296771486501257
+p00086,employed | 31-35 | weekday | Income=Low income,weekday,Different motive,586,,,2.6211753123734765
+p00086,employed | 31-35 | weekday | Income=Low income,weekday,Return home,626,,,2.6211753123734765
+p00087,employed | 31-35 | weekday | Income=Low income,weekday,Pick up/drop off people,393,,,2.988332692422529
+p00087,employed | 31-35 | weekday | Income=Low income,weekday,Return home,405,,,2.988332692422529
+p00087,employed | 31-35 | weekday | Income=Low income,weekday,Collect/deliver goods,700,,,10.546397187835652
+p00087,employed | 31-35 | weekday | Income=Low income,weekday,Collect/deliver goods,798,,,6.196986560361668
+p00087,employed | 31-35 | weekday | Income=Low income,weekday,Touring/hiking,853,,,2.2807516048925147
+p00087,employed | 31-35 | weekday | Income=Low income,weekday,Return home,1090,,,2.2807516048925147
+p00088,employed | 31-35 | weekday | Income=Low income,weekday,To and from work,497,,,0.3236984239572595
+p00088,employed | 31-35 | weekday | Income=Low income,weekday,Shopping/grocery shopping,747,,,3.1900800427838143
+p00088,employed | 31-35 | weekday | Income=Low income,weekday,Return home,772,,,3.1900800427838143
+p00090,employed | 41-45 | weekday | Income=Below median,weekday,Sports/hobbies,1087,,,11.224197175836295
+p00090,employed | 41-45 | weekday | Income=Below median,weekday,Return home,1175,,,11.224197175836295
+p00091,employed | 41-45 | weekday | Income=Below median,weekday,Pick up/drop off people,444,,,0.6684058343139425
+p00091,employed | 41-45 | weekday | Income=Below median,weekday,Return home,452,,,0.6684058343139425
+p00092,employed | 41-45 | weekday | Income=Below median,weekday,Other leisure activities,386,,,8.156761556129155
+p00092,employed | 41-45 | weekday | Income=Below median,weekday,Business visit in a working atmosphere,550,,,58.904944179081575
+p00092,employed | 41-45 | weekday | Income=Below median,weekday,Return home,660,,,58.904944179081575
+p00093,employed | 41-45 | weekday | Income=Below median,weekday,Shopping/grocery shopping,618,,,0.8704841958513977
+p00094,employed | 41-45 | weekday | Income=Below median,weekday,Touring/hiking,592,,,24.102276058285373
+p00095,employed | 41-45 | weekday | Income=Low income,weekday,Sports/hobbies,580,,,4.205520023122828
+p00095,employed | 41-45 | weekday | Income=Low income,weekday,Shopping/grocery shopping,712,,,2.4119572920972314
+p00095,employed | 41-45 | weekday | Income=Low income,weekday,Touring/hiking,721,,,2.8607746978383615
+p00095,employed | 41-45 | weekday | Income=Low income,weekday,Return home,747,,,2.8607746978383615
+p00096,employed | 41-45 | weekday | Income=Low income,weekday,To and from work,533,,,158.02172164752076
+p00096,employed | 41-45 | weekday | Income=Low income,weekday,Collect/deliver goods,1103,,,13.374622564120331
+p00096,employed | 41-45 | weekday | Income=Low income,weekday,Return home,1119,,,13.374622564120331
+p00097,employed | 41-45 | weekday | Income=Low income,weekday,Other leisure activities,972,,,0.4979693182892022
+p00097,employed | 41-45 | weekday | Income=Low income,weekday,Services/personal care,1192,,,3.71189864282206
+p00097,employed | 41-45 | weekday | Income=Low income,weekday,Other leisure activities,1360,,,5.108106467964498
+p00097,employed | 41-45 | weekday | Income=Low income,weekday,Return home,1387,,,5.108106467964498
+p00098,employed | 41-45 | weekday | Income=Low income,weekday,To and from work,531,,,12.70490896436546
+p00098,employed | 41-45 | weekday | Income=Low income,weekday,Touring/hiking,1261,,,35.92674847657843
+p00098,employed | 41-45 | weekday | Income=Low income,weekday,Return home,1310,,,35.92674847657843
+p00099,employed | 41-45 | weekday | Income=Low income,weekday,Pick up/drop off people,511,,,7.974088522058323
+p00099,employed | 41-45 | weekday | Income=Low income,weekday,To and from work,521,,,1.2735658749368315
+p00099,employed | 41-45 | weekday | Income=Low income,weekday,Return home,1271,,,1.2735658749368315
+p00100,employed | 41-45 | weekday | Income=Median,weekday,Pick up/drop off people,394,,,2.691948233465954
+p00100,employed | 41-45 | weekday | Income=Median,weekday,Return home,398,,,2.691948233465954
+p00100,employed | 41-45 | weekday | Income=Median,weekday,Sports/hobbies,646,,,2.276378523893057
+p00100,employed | 41-45 | weekday | Income=Median,weekday,Pick up/drop off people,706,,,0.7095586817254913
+p00100,employed | 41-45 | weekday | Income=Median,weekday,Return home,708,,,0.7095586817254913
+p00100,employed | 41-45 | weekday | Income=Median,weekday,Shopping/grocery shopping,837,,,2.8086768078629984
+p00100,employed | 41-45 | weekday | Income=Median,weekday,Pick up/drop off people,862,,,1.9640631206042931
+p00100,employed | 41-45 | weekday | Income=Median,weekday,Return home,871,,,1.9640631206042931
+p00101,employed | 41-45 | weekday | Income=Median,weekday,To and from work,418,,,2.3975426536458238
+p00101,employed | 41-45 | weekday | Income=Median,weekday,To and from work,670,,,7.960454868553757
+p00101,employed | 41-45 | weekday | Income=Median,weekday,Return home,1148,,,7.960454868553757
+p00102,employed | 41-45 | weekday | Income=Median,weekday,Touring/hiking,300,,,1.131645995247303
+p00102,employed | 41-45 | weekday | Income=Median,weekday,To and from work,305,,,154.22429994161337
+p00102,employed | 41-45 | weekday | Income=Median,weekday,Return home,897,,,154.22429994161337
+p00103,employed | 41-45 | weekday | Income=Median,weekday,Pick up/drop off people,497,,,2.4297200631887086
+p00103,employed | 41-45 | weekday | Income=Median,weekday,Return home,564,,,2.4297200631887086
+p00103,employed | 41-45 | weekday | Income=Median,weekday,Pick up/drop off people,673,,,2.4013329043912943
+p00103,employed | 41-45 | weekday | Income=Median,weekday,Return home,680,,,2.4013329043912943
+p00103,employed | 41-45 | weekday | Income=Median,weekday,Other leisure activities,835,,,1.5148479181687609
+p00103,employed | 41-45 | weekday | Income=Median,weekday,Return home,975,,,1.5148479181687609
+p00103,employed | 41-45 | weekday | Income=Median,weekday,Visitors/staying over,1278,,,72.61493224039863
+p00103,employed | 41-45 | weekday | Income=Median,weekday,Return home,1434,,,72.61493224039863
+p00104,employed | 41-45 | weekday | Income=Median,weekday,Shopping/grocery shopping,489,,,0.6410156806330036
+p00105,student | <18 | weekday | Income=Below median,weekday,Taking education/course,517,,,0.5468351111879991
+p00106,student | <18 | weekday | Income=Below median,weekday,Business visit in a working atmosphere,458,,,114.38126414971032
+p00106,student | <18 | weekday | Income=Below median,weekday,Return home,477,,,114.38126414971032
+p00107,student | <18 | weekday | Income=Below median,weekday,Sports/hobbies,780,,,0.9447834757251359
+p00107,student | <18 | weekday | Income=Below median,weekday,Return home,898,,,0.9447834757251359
+p00107,student | <18 | weekday | Income=Below median,weekday,Sports/hobbies,900,,,0.45951158320853536
+p00108,student | <18 | weekday | Income=Below median,weekday,Pick up/drop off people,491,,,3.4494298895209465
+p00108,student | <18 | weekday | Income=Below median,weekday,Return home,506,,,3.4494298895209465
+p00109,student | <18 | weekday | Income=Below median,weekday,Pick up/drop off people,514,,,6.7526029182158815
+p00109,student | <18 | weekday | Income=Below median,weekday,Taking education/course,527,,,0.08777197629274122
+p00109,student | <18 | weekday | Income=Below median,weekday,Return home,698,,,0.08777197629274122
+p00109,student | <18 | weekday | Income=Below median,weekday,Sports/hobbies,778,,,1.6282333158376932
+p00109,student | <18 | weekday | Income=Below median,weekday,Return home,848,,,1.6282333158376932
+p00109,student | <18 | weekday | Income=Below median,weekday,Visitors/staying over,872,,,0.48322381968372624
+p00109,student | <18 | weekday | Income=Below median,weekday,Return home,913,,,0.48322381968372624
+p00110,student | <18 | weekday | Income=Low income,weekday,Shopping/grocery shopping,503,,,5.420160081817124
+p00110,student | <18 | weekday | Income=Low income,weekday,Return home,530,,,5.420160081817124
+p00110,student | <18 | weekday | Income=Low income,weekday,Shopping/grocery shopping,576,,,0.17661259848018007
+p00110,student | <18 | weekday | Income=Low income,weekday,Return home,606,,,0.17661259848018007
+p00111,student | <18 | weekday | Income=Low income,weekday,Sports/hobbies,492,,,2.339373026082586
+p00111,student | <18 | weekday | Income=Low income,weekday,Return home,577,,,2.339373026082586
+p00112,student | <18 | weekday | Income=Low income,weekday,Sports/hobbies,693,,,0.9863337214810457
+p00112,student | <18 | weekday | Income=Low income,weekday,Return home,958,,,0.9863337214810457
+p00112,student | <18 | weekday | Income=Low income,weekday,Business visit in a working atmosphere,981,,,34.083302827198324
+p00113,student | <18 | weekday | Income=Low income,weekday,Sports/hobbies,625,,,2.8523135758320626
+p00113,student | <18 | weekday | Income=Low income,weekday,Return home,675,,,2.8523135758320626
+p00113,student | <18 | weekday | Income=Low income,weekday,Other leisure activities,868,,,4.9841577445263825
+p00113,student | <18 | weekday | Income=Low income,weekday,Return home,880,,,4.9841577445263825
+p00115,student | <18 | weekday | Income=Median,weekday,Visitors/staying over,663,,,1.5076034085468266
+p00115,student | <18 | weekday | Income=Median,weekday,Return home,721,,,1.5076034085468266
+p00115,student | <18 | weekday | Income=Median,weekday,Sports/hobbies,809,,,0.6250225165067669
+p00115,student | <18 | weekday | Income=Median,weekday,Return home,920,,,0.6250225165067669
+p00115,student | <18 | weekday | Income=Median,weekday,Collect/deliver goods,1344,,,1.8638987417116055
+p00116,student | <18 | weekday | Income=Median,weekday,Taking education/course,415,,,21.47657279919901
+p00116,student | <18 | weekday | Income=Median,weekday,Return home,718,,,21.47657279919901
+p00116,student | <18 | weekday | Income=Median,weekday,Sports/hobbies,787,,,1.6545469877160022
+p00116,student | <18 | weekday | Income=Median,weekday,Return home,919,,,1.6545469877160022
+p00116,student | <18 | weekday | Income=Median,weekday,Pick up/drop off people,1137,,,1.325770290161169
+p00117,student | <18 | weekday | Income=Median,weekday,Sports/hobbies,643,,,2.6671146933499923
+p00117,student | <18 | weekday | Income=Median,weekday,Return home,761,,,2.6671146933499923
+p00117,student | <18 | weekday | Income=Median,weekday,Shopping/grocery shopping,977,,,3.158108517757171
+p00117,student | <18 | weekday | Income=Median,weekday,Visitors/staying over,1074,,,2.937424673080138
+p00117,student | <18 | weekday | Income=Median,weekday,Return home,1119,,,2.937424673080138
+p00118,student | <18 | weekday | Income=Median,weekday,Sports/hobbies,780,,,1.595675878635748
+p00118,student | <18 | weekday | Income=Median,weekday,Return home,916,,,1.595675878635748
+p00118,student | <18 | weekday | Income=Median,weekday,Sports/hobbies,972,,,9.036064376413805
+p00118,student | <18 | weekday | Income=Median,weekday,Return home,1023,,,9.036064376413805
+p00119,student | <18 | weekday | Income=Median,weekday,Business visit in a working atmosphere,649,,,29.830997970121615
+p00120,employed | <18 | weekday | Income=Above median,weekday,To and from work,860,,,1.0293544146741727
+p00120,employed | <18 | weekday | Income=Above median,weekday,Services/personal care,1235,,,29.09509182768505
+p00120,employed | <18 | weekday | Income=Above median,weekday,Services/personal care,1258,,,18.113252705375167
+p00120,employed | <18 | weekday | Income=Above median,weekday,Other leisure activities,1333,,,5.0852841616544335
+p00121,employed | <18 | weekday | Income=Above median,weekday,Sports/hobbies,637,,,2.326163437951111
+p00121,employed | <18 | weekday | Income=Above median,weekday,Return home,751,,,2.326163437951111
+p00121,employed | <18 | weekday | Income=Above median,weekday,Sports/hobbies,792,,,0.38337008141218615
+p00121,employed | <18 | weekday | Income=Above median,weekday,Return home,858,,,0.38337008141218615
+p00122,employed | <18 | weekday | Income=Above median,weekday,Collect/deliver goods,679,,,2.3558853759070524
+p00123,employed | <18 | weekday | Income=Above median,weekday,Business visit in a working atmosphere,566,,,29.400042328838925
+p00123,employed | <18 | weekday | Income=Above median,weekday,Return home,775,,,29.400042328838925
+p00124,employed | <18 | weekday | Income=Above median,weekday,Pick up/drop off people,670,,,2.594202547821242
+p00124,employed | <18 | weekday | Income=Above median,weekday,Return home,673,,,2.594202547821242
+p00125,employed | <18 | weekday | Income=Below median,weekday,To and from work,577,,,3.303619673588982
+p00125,employed | <18 | weekday | Income=Below median,weekday,Return home,739,,,3.303619673588982
+p00125,employed | <18 | weekday | Income=Below median,weekday,To and from work,820,,,10.968274043302003
+p00126,employed | <18 | weekday | Income=Below median,weekday,Visitors/staying over,662,,,1.8324666919275256
+p00126,employed | <18 | weekday | Income=Below median,weekday,Return home,752,,,1.8324666919275256
+p00126,employed | <18 | weekday | Income=Below median,weekday,Other leisure activities,859,,,7.485922174570985
+p00126,employed | <18 | weekday | Income=Below median,weekday,Pick up/drop off people,1022,,,0.6012332844624327
+p00126,employed | <18 | weekday | Income=Below median,weekday,Services/personal care,1117,,,54.46000438409884
+p00126,employed | <18 | weekday | Income=Below median,weekday,Return home,1142,,,54.46000438409884
+p00127,employed | <18 | weekday | Income=Below median,weekday,Sports/hobbies,854,,,3.1342258039473423
+p00127,employed | <18 | weekday | Income=Below median,weekday,Collect/deliver goods,939,,,2.339940741115493
+p00127,employed | <18 | weekday | Income=Below median,weekday,Touring/hiking,958,,,1.3120452665787614
+p00127,employed | <18 | weekday | Income=Below median,weekday,Taking education/course,1196,,,0.5451000925499389
+p00128,employed | <18 | weekday | Income=Below median,weekday,Shopping/grocery shopping,1112,,,0.8318705955723934
+p00128,employed | <18 | weekday | Income=Below median,weekday,Return home,1136,,,0.8318705955723934
+p00128,employed | <18 | weekday | Income=Below median,weekday,Other leisure activities,1307,,,3.738686955039527
+p00129,employed | <18 | weekday | Income=Below median,weekday,To and from work,580,,,20.68630219624312
+p00129,employed | <18 | weekday | Income=Below median,weekday,Return home,983,,,20.68630219624312
+p00129,employed | <18 | weekday | Income=Below median,weekday,Shopping/grocery shopping,988,,,6.945601710770526
+p00130,employed | <18 | weekday | Income=High income,weekday,Pick up/drop off people,424,,,13.339158371721256
+p00130,employed | <18 | weekday | Income=High income,weekday,To and from work,518,,,1.6788929868524238
+p00130,employed | <18 | weekday | Income=High income,weekday,Return home,793,,,1.6788929868524238
+p00131,employed | <18 | weekday | Income=High income,weekday,Other leisure activities,680,,,10.748736858767332
+p00131,employed | <18 | weekday | Income=High income,weekday,Return home,794,,,10.748736858767332
+p00131,employed | <18 | weekday | Income=High income,weekday,Sports/hobbies,853,,,4.707097215390814
+p00131,employed | <18 | weekday | Income=High income,weekday,Return home,985,,,4.707097215390814
+p00132,employed | <18 | weekday | Income=High income,weekday,Services/personal care,495,,,2.580222006871516
+p00132,employed | <18 | weekday | Income=High income,weekday,Shopping/grocery shopping,608,,,10.127618127512365
+p00132,employed | <18 | weekday | Income=High income,weekday,Return home,624,,,10.127618127512365
+p00133,employed | <18 | weekday | Income=High income,weekday,Sports/hobbies,601,,,11.071245025655822
+p00133,employed | <18 | weekday | Income=High income,weekday,Other leisure activities,756,,,0.7249801303011872
+p00133,employed | <18 | weekday | Income=High income,weekday,Collect/deliver goods,870,,,11.808318932707351
+p00133,employed | <18 | weekday | Income=High income,weekday,Return home,1059,,,11.808318932707351
+p00133,employed | <18 | weekday | Income=High income,weekday,Other leisure activities,1174,,,0.9568732509770348
+p00134,employed | <18 | weekday | Income=High income,weekday,Sports/hobbies,778,,,4.275887725327022
+p00134,employed | <18 | weekday | Income=High income,weekday,Sports/hobbies,820,,,3.016933290408587
+p00134,employed | <18 | weekday | Income=High income,weekday,Return home,934,,,3.016933290408587
+p00134,employed | <18 | weekday | Income=High income,weekday,To and from work,1421,,,5.590210018762353
+p00135,employed | <18 | weekday | Income=Low income,weekday,Taking education/course,355,,,3.3523955369143863
+p00135,employed | <18 | weekday | Income=Low income,weekday,Return home,705,,,3.3523955369143863
+p00136,employed | <18 | weekday | Income=Low income,weekday,Shopping/grocery shopping,528,,,19.33752780018598
+p00136,employed | <18 | weekday | Income=Low income,weekday,Return home,556,,,19.33752780018598
+p00136,employed | <18 | weekday | Income=Low income,weekday,Sports/hobbies,563,,,5.042496786965955
+p00137,employed | <18 | weekday | Income=Low income,weekday,Sports/hobbies,545,,,2.768323399885057
+p00137,employed | <18 | weekday | Income=Low income,weekday,Return home,656,,,2.768323399885057
+p00138,employed | <18 | weekday | Income=Low income,weekday,Shopping/grocery shopping,567,,,0.6863480211352713
+p00138,employed | <18 | weekday | Income=Low income,weekday,Return home,592,,,0.6863480211352713
+p00138,employed | <18 | weekday | Income=Low income,weekday,To and from work,749,,,43.690634769885044
+p00139,employed | <18 | weekday | Income=Low income,weekday,To and from work,534,,,41.36170725094835
+p00139,employed | <18 | weekday | Income=Low income,weekday,Return home,908,,,41.36170725094835
+p00141,unemployed | 51-66 | weekday,weekday,Collect/deliver goods,739,,,3.4096019336074437
+p00141,unemployed | 51-66 | weekday,weekday,Collect/deliver goods,752,,,4.059833863908156
+p00141,unemployed | 51-66 | weekday,weekday,Return home,795,,,4.059833863908156
+p00142,unemployed | 51-66 | weekday,weekday,Sports/hobbies,991,,,9.16090212430283
+p00142,unemployed | 51-66 | weekday,weekday,Shopping/grocery shopping,1017,,,8.700454581215833
+p00142,unemployed | 51-66 | weekday,weekday,Return home,1043,,,8.700454581215833
+p00142,unemployed | 51-66 | weekday,weekday,Collect/deliver goods,1151,,,0.2729590067167759
+p00142,unemployed | 51-66 | weekday,weekday,Return home,1160,,,0.2729590067167759
+p00143,unemployed | 51-66 | weekday,weekday,Shopping/grocery shopping,679,,,3.6119012594107223
+p00144,unemployed | 51-66 | weekday,weekday,Services/personal care,838,,,9.222123745207561
+p00144,unemployed | 51-66 | weekday,weekday,Return home,852,,,9.222123745207561
+p00144,unemployed | 51-66 | weekday,weekday,Other leisure activities,970,,,94.42064392526774
+p00144,unemployed | 51-66 | weekday,weekday,Return home,1051,,,94.42064392526774
+p00145,employed | 26-30 | weekday | Income=Low income,weekday,Visitors/staying over,568,,,51.251118146154454
+p00145,employed | 26-30 | weekday | Income=Low income,weekday,Return home,953,,,51.251118146154454
+p00145,employed | 26-30 | weekday | Income=Low income,weekday,Collect/deliver goods,1006,,,10.11440935260205
+p00146,employed | 26-30 | weekday | Income=Low income,weekday,Shopping/grocery shopping,445,,,3.8090379687347884
+p00147,employed | 26-30 | weekday | Income=Low income,weekday,Shopping/grocery shopping,396,,,3.8209936197161354
+p00147,employed | 26-30 | weekday | Income=Low income,weekday,Taking education/course,425,,,20.478663182581133
+p00147,employed | 26-30 | weekday | Income=Low income,weekday,Return home,468,,,20.478663182581133
+p00148,employed | 26-30 | weekday | Income=Low income,weekday,To and from work,661,,,20.668801769346725
+p00148,employed | 26-30 | weekday | Income=Low income,weekday,Return home,1102,,,20.668801769346725
+p00149,employed | 26-30 | weekday | Income=Low income,weekday,Shopping/grocery shopping,376,,,1.5090285277933593
+p00149,employed | 26-30 | weekday | Income=Low income,weekday,Taking education/course,390,,,3.6876521150246426
+p00149,employed | 26-30 | weekday | Income=Low income,weekday,Return home,603,,,3.6876521150246426
+p00149,employed | 26-30 | weekday | Income=Low income,weekday,Visitors/staying over,854,,,0.5342688144025336
+p00150,student | 18-25 | weekday | Income=Below median,weekday,Collect/deliver goods,914,,,5.027856698229078
+p00150,student | 18-25 | weekday | Income=Below median,weekday,Return home,918,,,5.027856698229078
+p00151,student | 18-25 | weekday | Income=Below median,weekday,Taking education/course,199,,,6.865943891169013
+p00151,student | 18-25 | weekday | Income=Below median,weekday,Return home,488,,,6.865943891169013
+p00151,student | 18-25 | weekday | Income=Below median,weekday,Taking education/course,561,,,2.783287727217037
+p00151,student | 18-25 | weekday | Income=Below median,weekday,Taking education/course,692,,,1.2503442383936785
+p00151,student | 18-25 | weekday | Income=Below median,weekday,Return home,813,,,1.2503442383936785
+p00152,student | 18-25 | weekday | Income=Below median,weekday,Sports/hobbies,618,,,1.197955811600543
+p00152,student | 18-25 | weekday | Income=Below median,weekday,Return home,673,,,1.197955811600543
+p00153,student | 18-25 | weekday | Income=Below median,weekday,Sports/hobbies,273,,,10.995574714887816
+p00153,student | 18-25 | weekday | Income=Below median,weekday,Return home,421,,,10.995574714887816
+p00153,student | 18-25 | weekday | Income=Below median,weekday,Touring/hiking,543,,,7.179770842627093
+p00153,student | 18-25 | weekday | Income=Below median,weekday,Return home,634,,,7.179770842627093
+p00154,student | 18-25 | weekday | Income=Below median,weekday,Shopping/grocery shopping,672,,,0.6639410803941576
+p00154,student | 18-25 | weekday | Income=Below median,weekday,Return home,679,,,0.6639410803941576
+p00155,student | 18-25 | weekday | Income=High income,weekday,To and from work,506,,,6.554742831933283
+p00155,student | 18-25 | weekday | Income=High income,weekday,Return home,895,,,6.554742831933283
+p00156,student | 18-25 | weekday | Income=High income,weekday,Taking education/course,369,,,37.81543626682943
+p00156,student | 18-25 | weekday | Income=High income,weekday,Return home,669,,,37.81543626682943
+p00157,student | 18-25 | weekday | Income=High income,weekday,To and from work,378,,,0.2538445736875806
+p00157,student | 18-25 | weekday | Income=High income,weekday,Return home,642,,,0.2538445736875806
+p00157,student | 18-25 | weekday | Income=High income,weekday,To and from work,667,,,2.5276781092138196
+p00158,student | 18-25 | weekday | Income=High income,weekday,Shopping/grocery shopping,576,,,4.476347575573472
+p00159,student | 18-25 | weekday | Income=High income,weekday,Sports/hobbies,841,,,5.833092003272589
+p00159,student | 18-25 | weekday | Income=High income,weekday,Return home,879,,,5.833092003272589
+p00159,student | 18-25 | weekday | Income=High income,weekday,Touring/hiking,883,,,23.01567042750551
+p00159,student | 18-25 | weekday | Income=High income,weekday,Return home,979,,,23.01567042750551
+p00160,student | 18-25 | weekday | Income=Low income,weekday,Sports/hobbies,793,,,2.3079102404590173
+p00161,student | 18-25 | weekday | Income=Low income,weekday,Sports/hobbies,183,,,2.4843351106787366
+p00162,student | 18-25 | weekday | Income=Low income,weekday,Taking education/course,532,,,0.7465473873739816
+p00163,student | 18-25 | weekday | Income=Low income,weekday,Other leisure activities,1007,,,3.4707985309943417
+p00163,student | 18-25 | weekday | Income=Low income,weekday,Return home,1050,,,3.4707985309943417
+p00164,student | 18-25 | weekday | Income=Low income,weekday,To and from work,742,,,1.1796860667441045
+p00164,student | 18-25 | weekday | Income=Low income,weekday,To and from work,1041,,,10.1174980095086
+p00164,student | 18-25 | weekday | Income=Low income,weekday,Services/personal care,1228,,,7.310442329803114
+p00164,student | 18-25 | weekday | Income=Low income,weekday,Return home,1265,,,7.310442329803114
+p00165,student | 18-25 | weekday | Income=Median,weekday,Shopping/grocery shopping,550,,,0.787023030923201
+p00165,student | 18-25 | weekday | Income=Median,weekday,Return home,600,,,0.787023030923201
+p00165,student | 18-25 | weekday | Income=Median,weekday,Visitors/staying over,649,,,0.07056042360867087
+p00165,student | 18-25 | weekday | Income=Median,weekday,Return home,810,,,0.07056042360867087
+p00165,student | 18-25 | weekday | Income=Median,weekday,Taking education/course,889,,,40.58015044088997
+p00166,student | 18-25 | weekday | Income=Median,weekday,Pick up/drop off people,460,,,7.520853690085103
+p00167,student | 18-25 | weekday | Income=Median,weekday,Sports/hobbies,591,,,1.3853727414932728
+p00168,student | 18-25 | weekday | Income=Median,weekday,Pick up/drop off people,518,,,1.7374843119139225
+p00168,student | 18-25 | weekday | Income=Median,weekday,Different motive,534,,,3.278781366870945
+p00168,student | 18-25 | weekday | Income=Median,weekday,Visitors/staying over,549,,,0.6536742074622947
+p00168,student | 18-25 | weekday | Income=Median,weekday,Return home,686,,,0.6536742074622947
+p00170,homemaker | 51-66 | weekday | Income=Above median,weekday,Collect/deliver goods,1126,,,1.6073063808574162
+p00170,homemaker | 51-66 | weekday | Income=Above median,weekday,Return home,1212,,,1.6073063808574162
+p00171,homemaker | 51-66 | weekday | Income=Above median,weekday,Collect/deliver goods,969,,,29.287095717127137
+p00176,homemaker | 51-66 | weekday | Income=Below median,weekday,Shopping/grocery shopping,383,,,1.5187432319165428
+p00177,homemaker | 51-66 | weekday | Income=Below median,weekday,Touring/hiking,428,,,1.97785402245399
+p00179,homemaker | 51-66 | weekday | Income=Below median,weekday,Collect/deliver goods,377,,,0.5842429060792057
+p00179,homemaker | 51-66 | weekday | Income=Below median,weekday,Return home,379,,,0.5842429060792057
+p00180,homemaker | 51-66 | weekday | Income=High income,weekday,To and from work,775,,,48.74619177855778
+p00180,homemaker | 51-66 | weekday | Income=High income,weekday,Collect/deliver goods,1154,,,2.48131499440584
+p00180,homemaker | 51-66 | weekday | Income=High income,weekday,Return home,1185,,,2.48131499440584
+p00181,homemaker | 51-66 | weekday | Income=High income,weekday,Different motive,495,,,2.1065066887673414
+p00181,homemaker | 51-66 | weekday | Income=High income,weekday,Return home,695,,,2.1065066887673414
+p00183,homemaker | 51-66 | weekday | Income=High income,weekday,Shopping/grocery shopping,744,,,0.06064071983689241
+p00183,homemaker | 51-66 | weekday | Income=High income,weekday,Return home,772,,,0.06064071983689241
+p00183,homemaker | 51-66 | weekday | Income=High income,weekday,Other leisure activities,1330,,,6.777817863054479
+p00184,homemaker | 51-66 | weekday | Income=High income,weekday,Shopping/grocery shopping,649,,,6.643789355664866
+p00186,homemaker | 51-66 | weekday | Income=Low income,weekday,Touring/hiking,776,,,35.7395445976463
+p00186,homemaker | 51-66 | weekday | Income=Low income,weekday,Return home,909,,,35.7395445976463
+p00187,homemaker | 51-66 | weekday | Income=Low income,weekday,Visitors/staying over,705,,,18.877800944653504
+p00187,homemaker | 51-66 | weekday | Income=Low income,weekday,Return home,897,,,18.877800944653504
+p00189,homemaker | 51-66 | weekday | Income=Low income,weekday,To and from work,436,,,0.7871209666065521
+p00189,homemaker | 51-66 | weekday | Income=Low income,weekday,Visitors/staying over,917,,,0.5481704555848524
+p00189,homemaker | 51-66 | weekday | Income=Low income,weekday,Return home,972,,,0.5481704555848524
+p00190,homemaker | 51-66 | weekday | Income=Median,weekday,Business visit in a working atmosphere,699,,,48.24946614398503
+p00190,homemaker | 51-66 | weekday | Income=Median,weekday,Return home,712,,,48.24946614398503
+p00191,homemaker | 51-66 | weekday | Income=Median,weekday,Other leisure activities,412,,,29.00766981932162
+p00191,homemaker | 51-66 | weekday | Income=Median,weekday,Business visit in a working atmosphere,424,,,6.626554947795651
+p00191,homemaker | 51-66 | weekday | Income=Median,weekday,Collect/deliver goods,536,,,1.0058480808688248
+p00191,homemaker | 51-66 | weekday | Income=Median,weekday,Return home,551,,,1.0058480808688248
+p00192,homemaker | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,671,,,1.6128559824536368
+p00192,homemaker | 51-66 | weekday | Income=Median,weekday,Return home,729,,,1.6128559824536368
+p00192,homemaker | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,789,,,9.668135138501457
+p00192,homemaker | 51-66 | weekday | Income=Median,weekday,Return home,870,,,9.668135138501457
+p00192,homemaker | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,1063,,,0.9234594408662855
+p00192,homemaker | 51-66 | weekday | Income=Median,weekday,Return home,1140,,,0.9234594408662855
+p00195,employed | 18-25 | weekday | Income=Above median,weekday,Collect/deliver goods,399,,,12.434147006768924
+p00195,employed | 18-25 | weekday | Income=Above median,weekday,Different motive,510,,,0.7108297187464926
+p00195,employed | 18-25 | weekday | Income=Above median,weekday,Return home,549,,,0.7108297187464926
+p00196,employed | 18-25 | weekday | Income=Above median,weekday,Collect/deliver goods,638,,,0.3079106076050438
+p00196,employed | 18-25 | weekday | Income=Above median,weekday,Return home,640,,,0.3079106076050438
+p00197,employed | 18-25 | weekday | Income=Above median,weekday,Visitors/staying over,590,,,3.7932216347163377
+p00197,employed | 18-25 | weekday | Income=Above median,weekday,Shopping/grocery shopping,736,,,3.0738185529225297
+p00197,employed | 18-25 | weekday | Income=Above median,weekday,Visitors/staying over,769,,,7.667639025642339
+p00197,employed | 18-25 | weekday | Income=Above median,weekday,Return home,876,,,7.667639025642339
+p00197,employed | 18-25 | weekday | Income=Above median,weekday,Other leisure activities,891,,,1.5930015536492756
+p00197,employed | 18-25 | weekday | Income=Above median,weekday,Return home,920,,,1.5930015536492756
+p00199,employed | 18-25 | weekday | Income=Above median,weekday,Collect/deliver goods,621,,,8.978465586422137
+p00199,employed | 18-25 | weekday | Income=Above median,weekday,Collect/deliver goods,631,,,1.4305230766799517
+p00199,employed | 18-25 | weekday | Income=Above median,weekday,Return home,637,,,1.4305230766799517
+p00199,employed | 18-25 | weekday | Income=Above median,weekday,To and from work,686,,,9.227862492209239
+p00201,employed | 18-25 | weekday | Income=Low income,weekday,To and from work,263,,,27.66835298130717
+p00201,employed | 18-25 | weekday | Income=Low income,weekday,Return home,868,,,27.66835298130717
+p00203,employed | 18-25 | weekday | Income=Low income,weekday,Pick up/drop off people,435,,,2.9287362725178796
+p00203,employed | 18-25 | weekday | Income=Low income,weekday,Return home,439,,,2.9287362725178796
+p00204,employed | 18-25 | weekday | Income=Low income,weekday,Other leisure activities,775,,,6.95299931123156
+p00204,employed | 18-25 | weekday | Income=Low income,weekday,Return home,853,,,6.95299931123156
+p00204,employed | 18-25 | weekday | Income=Low income,weekday,To and from work,859,,,18.284293801873726
+p00204,employed | 18-25 | weekday | Income=Low income,weekday,Return home,1219,,,18.284293801873726
+p00205,employed | 46-50 | weekday | Income=High income,weekday,Pick up/drop off people,413,,,3.101468265354397
+p00205,employed | 46-50 | weekday | Income=High income,weekday,Return home,494,,,3.101468265354397
+p00206,employed | 46-50 | weekday | Income=High income,weekday,Shopping/grocery shopping,720,,,0.8900424224449817
+p00206,employed | 46-50 | weekday | Income=High income,weekday,Return home,734,,,0.8900424224449817
+p00206,employed | 46-50 | weekday | Income=High income,weekday,Pick up/drop off people,772,,,14.994261926018252
+p00206,employed | 46-50 | weekday | Income=High income,weekday,Return home,823,,,14.994261926018252
+p00206,employed | 46-50 | weekday | Income=High income,weekday,Collect/deliver goods,829,,,0.3809186993265331
+p00206,employed | 46-50 | weekday | Income=High income,weekday,Return home,855,,,0.3809186993265331
+p00206,employed | 46-50 | weekday | Income=High income,weekday,Collect/deliver goods,1086,,,0.372148073175338
+p00207,employed | 46-50 | weekday | Income=High income,weekday,Pick up/drop off people,686,,,11.435246556013624
+p00207,employed | 46-50 | weekday | Income=High income,weekday,Return home,836,,,11.435246556013624
+p00207,employed | 46-50 | weekday | Income=High income,weekday,Shopping/grocery shopping,852,,,1.0586716578546063
+p00207,employed | 46-50 | weekday | Income=High income,weekday,Return home,855,,,1.0586716578546063
+p00208,employed | 46-50 | weekday | Income=High income,weekday,Pick up/drop off people,411,,,16.544402165412254
+p00208,employed | 46-50 | weekday | Income=High income,weekday,Return home,423,,,16.544402165412254
+p00208,employed | 46-50 | weekday | Income=High income,weekday,Pick up/drop off people,604,,,9.047756052031195
+p00208,employed | 46-50 | weekday | Income=High income,weekday,Return home,610,,,9.047756052031195
+p00210,inactive | 65+ | weekday | Income=Below median,weekday,Touring/hiking,545,,,3.937112696046796
+p00210,inactive | 65+ | weekday | Income=Below median,weekday,Return home,707,,,3.937112696046796
+p00211,inactive | 65+ | weekday | Income=Below median,weekday,To and from work,786,,,2.438531664095995
+p00211,inactive | 65+ | weekday | Income=Below median,weekday,Return home,1103,,,2.438531664095995
+p00211,inactive | 65+ | weekday | Income=Below median,weekday,Visitors/staying over,1380,,,2.2481589926006884
+p00213,inactive | 65+ | weekday | Income=Below median,weekday,To and from work,282,,,3.6791472979671
+p00213,inactive | 65+ | weekday | Income=Below median,weekday,Return home,917,,,3.6791472979671
+p00213,inactive | 65+ | weekday | Income=Below median,weekday,Business visit in a working atmosphere,1157,,,62.062870366170124
+p00213,inactive | 65+ | weekday | Income=Below median,weekday,Services/personal care,1239,,,3.0978320647412247
+p00213,inactive | 65+ | weekday | Income=Below median,weekday,Return home,1279,,,3.0978320647412247
+p00214,inactive | 65+ | weekday | Income=Below median,weekday,Shopping/grocery shopping,1022,,,6.255914068044837
+p00214,inactive | 65+ | weekday | Income=Below median,weekday,Return home,1085,,,6.255914068044837
+p00215,inactive | 65+ | weekday | Income=Median,weekday,Sports/hobbies,692,,,2.283910081627638
+p00217,inactive | 65+ | weekday | Income=Median,weekday,Touring/hiking,608,,,1.1224142209391608
+p00217,inactive | 65+ | weekday | Income=Median,weekday,Return home,618,,,1.1224142209391608
+p00221,incapacitated | 51-66 | weekday,weekday,Touring/hiking,659,,,2.852727604386173
+p00221,incapacitated | 51-66 | weekday,weekday,Return home,887,,,2.852727604386173
+p00222,incapacitated | 51-66 | weekday,weekday,Visitors/staying over,688,,,0.3640273757456816
+p00222,incapacitated | 51-66 | weekday,weekday,Return home,747,,,0.3640273757456816
+p00224,incapacitated | 51-66 | weekday,weekday,Shopping/grocery shopping,730,,,0.5263259422260951
+p00224,incapacitated | 51-66 | weekday,weekday,Return home,755,,,0.5263259422260951
+p00225,unemployed | 18-25 | weekday,weekday,Services/personal care,581,,,0.4105660587440194
+p00225,unemployed | 18-25 | weekday,weekday,Return home,643,,,0.4105660587440194
+p00228,unemployed | 18-25 | weekday,weekday,Business visit in a working atmosphere,733,,,9.203639118016351
+p00230,employed | 65+ | weekday | Income=Above median,weekday,Touring/hiking,664,,,7.152144693839799
+p00230,employed | 65+ | weekday | Income=Above median,weekday,Touring/hiking,755,,,9.791075842943222
+p00230,employed | 65+ | weekday | Income=Above median,weekday,Shopping/grocery shopping,872,,,1.4556641340666614
+p00230,employed | 65+ | weekday | Income=Above median,weekday,Return home,932,,,1.4556641340666614
+p00232,employed | 65+ | weekday | Income=Above median,weekday,To and from work,611,,,2.0195139733903185
+p00232,employed | 65+ | weekday | Income=Above median,weekday,Taking education/course,1306,,,5.129116041866513
+p00232,employed | 65+ | weekday | Income=Above median,weekday,Collect/deliver goods,1391,,,1.2882018500846149
+p00232,employed | 65+ | weekday | Income=Above median,weekday,Return home,1410,,,1.2882018500846149
+p00233,employed | 65+ | weekday | Income=Above median,weekday,Shopping/grocery shopping,536,,,1.2798594914228085
+p00233,employed | 65+ | weekday | Income=Above median,weekday,Return home,549,,,1.2798594914228085
+p00233,employed | 65+ | weekday | Income=Above median,weekday,Touring/hiking,729,,,7.860392005846852
+p00234,employed | 65+ | weekday | Income=Above median,weekday,Other leisure activities,409,,,2.399108315561194
+p00234,employed | 65+ | weekday | Income=Above median,weekday,Return home,750,,,2.399108315561194
+p00235,employed | 65+ | weekday | Income=Below median,weekday,Taking education/course,519,,,1.3618678495296068
+p00235,employed | 65+ | weekday | Income=Below median,weekday,Visitors/staying over,1054,,,3.106662040385103
+p00235,employed | 65+ | weekday | Income=Below median,weekday,Return home,1114,,,3.106662040385103
+p00236,employed | 65+ | weekday | Income=Below median,weekday,Visitors/staying over,400,,,3.117562080917133
+p00236,employed | 65+ | weekday | Income=Below median,weekday,Return home,1145,,,3.117562080917133
+p00237,employed | 65+ | weekday | Income=Below median,weekday,Visitors/staying over,385,,,4.5205695117681985
+p00237,employed | 65+ | weekday | Income=Below median,weekday,Return home,448,,,4.5205695117681985
+p00239,employed | 65+ | weekday | Income=Below median,weekday,To and from work,529,,,4.436634463963439
+p00239,employed | 65+ | weekday | Income=Below median,weekday,To and from work,951,,,6.985038265747691
+p00240,employed | 65+ | weekday | Income=High income,weekday,Different motive,483,,,4.559039495223841
+p00240,employed | 65+ | weekday | Income=High income,weekday,Pick up/drop off people,528,,,4.288400744457854
+p00240,employed | 65+ | weekday | Income=High income,weekday,Return home,550,,,4.288400744457854
+p00240,employed | 65+ | weekday | Income=High income,weekday,Touring/hiking,606,,,3.9782085065672774
+p00240,employed | 65+ | weekday | Income=High income,weekday,Return home,654,,,3.9782085065672774
+p00241,employed | 65+ | weekday | Income=High income,weekday,Touring/hiking,940,,,0.7957528247400069
+p00241,employed | 65+ | weekday | Income=High income,weekday,Return home,1013,,,0.7957528247400069
+p00243,employed | 65+ | weekday | Income=High income,weekday,Different motive,434,,,4.126176004105491
+p00243,employed | 65+ | weekday | Income=High income,weekday,Return home,475,,,4.126176004105491
+p00245,employed | 65+ | weekday | Income=Low income,weekday,Pick up/drop off people,556,,,8.337077687074261
+p00245,employed | 65+ | weekday | Income=Low income,weekday,Pick up/drop off people,585,,,0.4694283447425073
+p00245,employed | 65+ | weekday | Income=Low income,weekday,Sports/hobbies,596,,,0.8406990145374474
+p00245,employed | 65+ | weekday | Income=Low income,weekday,Sports/hobbies,635,,,8.376669085431608
+p00245,employed | 65+ | weekday | Income=Low income,weekday,Other leisure activities,636,,,1.111035011385322
+p00245,employed | 65+ | weekday | Income=Low income,weekday,Return home,727,,,1.111035011385322
+p00246,employed | 65+ | weekday | Income=Low income,weekday,Different motive,374,,,36.24766617708969
+p00246,employed | 65+ | weekday | Income=Low income,weekday,Other leisure activities,385,,,5.342600529538752
+p00246,employed | 65+ | weekday | Income=Low income,weekday,Return home,397,,,5.342600529538752
+p00247,employed | 65+ | weekday | Income=Low income,weekday,Services/personal care,342,,,1.541463207774027
+p00247,employed | 65+ | weekday | Income=Low income,weekday,Return home,389,,,1.541463207774027
+p00248,employed | 65+ | weekday | Income=Low income,weekday,Other leisure activities,452,,,0.6687346977506174
+p00248,employed | 65+ | weekday | Income=Low income,weekday,Other leisure activities,532,,,19.171665299882513
+p00248,employed | 65+ | weekday | Income=Low income,weekday,Return home,595,,,19.171665299882513
+p00248,employed | 65+ | weekday | Income=Low income,weekday,Pick up/drop off people,673,,,3.2612704145705114
+p00250,inactive | 36-40 | weekday,weekday,Taking education/course,513,,,5.514516267210078
+p00250,inactive | 36-40 | weekday,weekday,Visitors/staying over,778,,,0.9416399422905554
+p00250,inactive | 36-40 | weekday,weekday,Taking education/course,898,,,2.7640106698669045
+p00250,inactive | 36-40 | weekday,weekday,Return home,1139,,,2.7640106698669045
+p00252,inactive | 36-40 | weekday,weekday,Shopping/grocery shopping,790,,,0.30613554434835455
+p00252,inactive | 36-40 | weekday,weekday,Return home,812,,,0.30613554434835455
+p00252,inactive | 36-40 | weekday,weekday,Pick up/drop off people,928,,,6.176655248264429
+p00252,inactive | 36-40 | weekday,weekday,Return home,956,,,6.176655248264429
+p00252,inactive | 36-40 | weekday,weekday,Pick up/drop off people,1365,,,14.554624813594941
+p00252,inactive | 36-40 | weekday,weekday,To and from work,1381,,,5.598069275339244
+p00254,inactive | 36-40 | weekday,weekday,To and from work,629,,,3.5716252474643913
+p00255,working_retired | 65+ | weekday,weekday,To and from work,846,,,25.83157678350414
+p00256,working_retired | 65+ | weekday,weekday,Collect/deliver goods,527,,,0.4773249991703971
+p00257,working_retired | 65+ | weekday,weekday,Business visit in a working atmosphere,574,,,1.9458357235719965
+p00257,working_retired | 65+ | weekday,weekday,Return home,974,,,1.9458357235719965
+p00257,working_retired | 65+ | weekday,weekday,Collect/deliver goods,1135,,,10.037645153883222
+p00257,working_retired | 65+ | weekday,weekday,Shopping/grocery shopping,1323,,,12.145657387659865
+p00257,working_retired | 65+ | weekday,weekday,Return home,1394,,,12.145657387659865
+p00259,working_retired | 65+ | weekday,weekday,To and from work,486,,,1.9978094092124983
+p00259,working_retired | 65+ | weekday,weekday,Shopping/grocery shopping,786,,,2.5265126797165944
+p00259,working_retired | 65+ | weekday,weekday,Shopping/grocery shopping,843,,,0.15775720088375353
+p00259,working_retired | 65+ | weekday,weekday,Return home,852,,,0.15775720088375353
+p00259,working_retired | 65+ | weekday,weekday,Different motive,858,,,4.570143974962955
+p00260,homemaker | 26-30 | weekday,weekday,Touring/hiking,659,,,0.5891714586748723
+p00260,homemaker | 26-30 | weekday,weekday,Sports/hobbies,731,,,1.3083295980214138
+p00260,homemaker | 26-30 | weekday,weekday,Return home,828,,,1.3083295980214138
+p00261,homemaker | 26-30 | weekday,weekday,Shopping/grocery shopping,367,,,0.29773334213701075
+p00261,homemaker | 26-30 | weekday,weekday,Pick up/drop off people,370,,,28.44385902756939
+p00261,homemaker | 26-30 | weekday,weekday,Return home,381,,,28.44385902756939
+p00262,homemaker | 26-30 | weekday,weekday,Touring/hiking,578,,,5.8151621152985635
+p00262,homemaker | 26-30 | weekday,weekday,Return home,657,,,5.8151621152985635
+p00262,homemaker | 26-30 | weekday,weekday,Touring/hiking,943,,,0.3058128569028226
+p00262,homemaker | 26-30 | weekday,weekday,Return home,1075,,,0.3058128569028226
+p00263,homemaker | 26-30 | weekday,weekday,Pick up/drop off people,558,,,0.9454040824709571
+p00263,homemaker | 26-30 | weekday,weekday,Shopping/grocery shopping,560,,,4.176603255127905
+p00263,homemaker | 26-30 | weekday,weekday,Other leisure activities,609,,,0.36520389897766387
+p00263,homemaker | 26-30 | weekday,weekday,Shopping/grocery shopping,797,,,0.030308387560183454
+p00263,homemaker | 26-30 | weekday,weekday,Return home,939,,,0.030308387560183454
+p00263,homemaker | 26-30 | weekday,weekday,Shopping/grocery shopping,1098,,,2.048575599907258
+p00264,homemaker | 26-30 | weekday,weekday,Taking education/course,454,,,8.489119777852842
+p00264,homemaker | 26-30 | weekday,weekday,Business visit in a working atmosphere,455,,,13.145494363121035
+p00265,homemaker | 36-40 | weekday,weekday,Sports/hobbies,474,,,3.522513122241167
+p00265,homemaker | 36-40 | weekday,weekday,Return home,644,,,3.522513122241167
+p00265,homemaker | 36-40 | weekday,weekday,Pick up/drop off people,906,,,0.20908071429860806
+p00265,homemaker | 36-40 | weekday,weekday,Return home,937,,,0.20908071429860806
+p00267,homemaker | 36-40 | weekday,weekday,Pick up/drop off people,529,,,4.978482891011319
+p00267,homemaker | 36-40 | weekday,weekday,Return home,578,,,4.978482891011319
+p00267,homemaker | 36-40 | weekday,weekday,To and from work,725,,,3.7184238823827047
+p00267,homemaker | 36-40 | weekday,weekday,Pick up/drop off people,1127,,,0.3901732740878999
+p00267,homemaker | 36-40 | weekday,weekday,Pick up/drop off people,1142,,,4.283695368656764
+p00267,homemaker | 36-40 | weekday,weekday,Other leisure activities,1145,,,0.9732386972165942
+p00267,homemaker | 36-40 | weekday,weekday,Services/personal care,1355,,,1.9962849717070472
+p00267,homemaker | 36-40 | weekday,weekday,Return home,1385,,,1.9962849717070472
+p00268,homemaker | 36-40 | weekday,weekday,Shopping/grocery shopping,387,,,0.9357247312394246
+p00268,homemaker | 36-40 | weekday,weekday,Return home,420,,,0.9357247312394246
+p00268,homemaker | 36-40 | weekday,weekday,Visitors/staying over,624,,,2.8633847847360157
+p00268,homemaker | 36-40 | weekday,weekday,Collect/deliver goods,664,,,14.922376434714758
+p00268,homemaker | 36-40 | weekday,weekday,Return home,666,,,14.922376434714758
+p00271,homemaker | 31-35 | weekday,weekday,Shopping/grocery shopping,694,,,1.3052818504099029
+p00271,homemaker | 31-35 | weekday,weekday,Pick up/drop off people,729,,,0.3727060747035493
+p00271,homemaker | 31-35 | weekday,weekday,Return home,736,,,0.3727060747035493
+p00272,homemaker | 31-35 | weekday,weekday,Pick up/drop off people,479,,,0.5260491126182529
+p00272,homemaker | 31-35 | weekday,weekday,Return home,617,,,0.5260491126182529
+p00272,homemaker | 31-35 | weekday,weekday,Pick up/drop off people,683,,,0.6829185899549302
+p00272,homemaker | 31-35 | weekday,weekday,Return home,688,,,0.6829185899549302
+p00272,homemaker | 31-35 | weekday,weekday,Pick up/drop off people,773,,,3.641696126374653
+p00273,homemaker | 31-35 | weekday,weekday,Pick up/drop off people,321,,,1.1819118723600028
+p00274,homemaker | 31-35 | weekday,weekday,Visitors/staying over,331,,,10.325815856538545
+p00274,homemaker | 31-35 | weekday,weekday,To and from work,453,,,5.158048456781024
+p00274,homemaker | 31-35 | weekday,weekday,Return home,697,,,5.158048456781024
+p00275,inactive | 46-50 | weekday,weekday,Sports/hobbies,654,,,3.1398843663632188
+p00277,inactive | 46-50 | weekday,weekday,Shopping/grocery shopping,704,,,2.013277223062476
+p00279,inactive | 46-50 | weekday,weekday,Sports/hobbies,780,,,1.3737937746181688
+p00279,inactive | 46-50 | weekday,weekday,Different motive,891,,,2.9963888145226307
+p00279,inactive | 46-50 | weekday,weekday,Return home,925,,,2.9963888145226307
+p00280,unemployed | 26-30 | weekday,weekday,Touring/hiking,854,,,3.806130062873733
+p00281,unemployed | 26-30 | weekday,weekday,Different motive,741,,,5.746328425052422
+p00282,unemployed | 26-30 | weekday,weekday,Visitors/staying over,692,,,2.693120655828107
+p00283,unemployed | 26-30 | weekday,weekday,Other leisure activities,632,,,5.130951779817029
+p00283,unemployed | 26-30 | weekday,weekday,Return home,742,,,5.130951779817029
+p00284,unemployed | 26-30 | weekday,weekday,Sports/hobbies,586,,,1.5268397146823702
+p00284,unemployed | 26-30 | weekday,weekday,Return home,613,,,1.5268397146823702
+p00285,student | 26-30 | weekday,weekday,Shopping/grocery shopping,724,,,7.14202681621248
+p00286,student | 26-30 | weekday,weekday,Taking education/course,921,,,6.398205000520557
+p00286,student | 26-30 | weekday,weekday,Other leisure activities,1104,,,3.6423546446496338
+p00286,student | 26-30 | weekday,weekday,Collect/deliver goods,1144,,,0.22504422061337856
+p00286,student | 26-30 | weekday,weekday,Return home,1175,,,0.22504422061337856
+p00287,student | 26-30 | weekday,weekday,Touring/hiking,524,,,0.936822539970605
+p00287,student | 26-30 | weekday,weekday,Return home,529,,,0.936822539970605
+p00287,student | 26-30 | weekday,weekday,Services/personal care,582,,,9.992801295355637
+p00287,student | 26-30 | weekday,weekday,Return home,619,,,9.992801295355637
+p00287,student | 26-30 | weekday,weekday,Shopping/grocery shopping,643,,,0.4104755751994354
+p00287,student | 26-30 | weekday,weekday,Shopping/grocery shopping,708,,,2.7780268850805596
+p00287,student | 26-30 | weekday,weekday,Return home,747,,,2.7780268850805596
+p00288,student | 26-30 | weekday,weekday,Shopping/grocery shopping,800,,,0.14961637662781468
+p00288,student | 26-30 | weekday,weekday,Shopping/grocery shopping,822,,,9.566793340013938
+p00288,student | 26-30 | weekday,weekday,Return home,827,,,9.566793340013938
+p00289,student | 26-30 | weekday,weekday,Sports/hobbies,962,,,3.847586874173525
+p00289,student | 26-30 | weekday,weekday,Return home,995,,,3.847586874173525
+p00290,inactive | 18-25 | weekday,weekday,Shopping/grocery shopping,796,,,0.3316337082883243
+p00290,inactive | 18-25 | weekday,weekday,Return home,800,,,0.3316337082883243
+p00290,inactive | 18-25 | weekday,weekday,Sports/hobbies,1060,,,2.503437204922523
+p00290,inactive | 18-25 | weekday,weekday,Return home,1136,,,2.503437204922523
+p00291,inactive | 18-25 | weekday,weekday,Touring/hiking,522,,,2.5271437153347893
+p00291,inactive | 18-25 | weekday,weekday,To and from work,577,,,28.4310315854591
+p00291,inactive | 18-25 | weekday,weekday,Return home,885,,,28.4310315854591
+p00293,inactive | 18-25 | weekday,weekday,Pick up/drop off people,535,,,1.1289045529317834
+p00293,inactive | 18-25 | weekday,weekday,Business visit in a working atmosphere,633,,,7.053872723282938
+p00293,inactive | 18-25 | weekday,weekday,Return home,855,,,7.053872723282938
+p00294,inactive | 18-25 | weekday,weekday,Taking education/course,418,,,28.12381090603292
+p00294,inactive | 18-25 | weekday,weekday,Business visit in a working atmosphere,663,,,3.3045409808353807
+p00294,inactive | 18-25 | weekday,weekday,Return home,728,,,3.3045409808353807
+p00295,homemaker | 46-50 | weekday,weekday,Pick up/drop off people,656,,,41.40155659061103
+p00295,homemaker | 46-50 | weekday,weekday,Visitors/staying over,665,,,7.2351046916388935
+p00295,homemaker | 46-50 | weekday,weekday,Return home,886,,,7.2351046916388935
+p00295,homemaker | 46-50 | weekday,weekday,Touring/hiking,910,,,11.50164908181153
+p00295,homemaker | 46-50 | weekday,weekday,Pick up/drop off people,1011,,,1.4411531746731323
+p00295,homemaker | 46-50 | weekday,weekday,Return home,1052,,,1.4411531746731323
+p00295,homemaker | 46-50 | weekday,weekday,Touring/hiking,1183,,,0.9462618879134747
+p00296,homemaker | 46-50 | weekday,weekday,Shopping/grocery shopping,568,,,6.411614622489374
+p00297,homemaker | 46-50 | weekday,weekday,Shopping/grocery shopping,768,,,3.7441657756422466
+p00297,homemaker | 46-50 | weekday,weekday,Return home,823,,,3.7441657756422466
+p00297,homemaker | 46-50 | weekday,weekday,Sports/hobbies,1127,,,2.4888466663003124
+p00297,homemaker | 46-50 | weekday,weekday,Collect/deliver goods,1230,,,5.284621152843092
+p00297,homemaker | 46-50 | weekday,weekday,Services/personal care,1251,,,2.528916847174598
+p00297,homemaker | 46-50 | weekday,weekday,Shopping/grocery shopping,1271,,,1.457664898757364
+p00297,homemaker | 46-50 | weekday,weekday,Visitors/staying over,1277,,,7.920388623302053
+p00297,homemaker | 46-50 | weekday,weekday,Business visit in a working atmosphere,1402,,,4.828865474002161
+p00298,homemaker | 46-50 | weekday,weekday,Pick up/drop off people,798,,,7.7202595194132515
+p00298,homemaker | 46-50 | weekday,weekday,Return home,802,,,7.7202595194132515
+p00298,homemaker | 46-50 | weekday,weekday,Shopping/grocery shopping,927,,,0.8355683843396301
+p00298,homemaker | 46-50 | weekday,weekday,Collect/deliver goods,936,,,0.996689436211562
+p00298,homemaker | 46-50 | weekday,weekday,Return home,941,,,0.996689436211562
+p00299,homemaker | 46-50 | weekday,weekday,Pick up/drop off people,497,,,4.947154581579223
+p00302,incapacitated | 26-30 | weekday,weekday,Other leisure activities,748,,,5.48167216605498
+p00302,incapacitated | 26-30 | weekday,weekday,Pick up/drop off people,883,,,1.5846301967490761
+p00302,incapacitated | 26-30 | weekday,weekday,Return home,892,,,1.5846301967490761
+p00303,incapacitated | 26-30 | weekday,weekday,Touring/hiking,782,,,6.979758208292419
+p00304,incapacitated | 26-30 | weekday,weekday,Touring/hiking,571,,,6.285714550242977
+p00304,incapacitated | 26-30 | weekday,weekday,Touring/hiking,698,,,5.19160428830247
+p00304,incapacitated | 26-30 | weekday,weekday,Collect/deliver goods,816,,,2.256843605603705
+p00304,incapacitated | 26-30 | weekday,weekday,Return home,855,,,2.256843605603705
+p00305,student | 36-40 | weekday,weekday,Collect/deliver goods,473,,,0.8353544541418271
+p00305,student | 36-40 | weekday,weekday,Services/personal care,521,,,2.847354292225082
+p00305,student | 36-40 | weekday,weekday,Return home,719,,,2.847354292225082
+p00307,student | 36-40 | weekday,weekday,Pick up/drop off people,703,,,0.14649802741818482
+p00307,student | 36-40 | weekday,weekday,Return home,807,,,0.14649802741818482
+p00308,student | 36-40 | weekday,weekday,Shopping/grocery shopping,664,,,0.6995733736336535
+p00308,student | 36-40 | weekday,weekday,Taking education/course,689,,,1.0323998604693847
+p00308,student | 36-40 | weekday,weekday,Pick up/drop off people,800,,,1.3263897547340446
+p00308,student | 36-40 | weekday,weekday,Return home,862,,,1.3263897547340446
+p00308,student | 36-40 | weekday,weekday,Shopping/grocery shopping,1005,,,6.120405715052383
+p00308,student | 36-40 | weekday,weekday,Return home,1022,,,6.120405715052383
+p00309,student | 36-40 | weekday,weekday,To and from work,517,,,38.17509573330109
+p00309,student | 36-40 | weekday,weekday,Touring/hiking,560,,,1.0449102865947055
+p00309,student | 36-40 | weekday,weekday,Touring/hiking,567,,,2.8264660638340344
+p00309,student | 36-40 | weekday,weekday,Return home,739,,,2.8264660638340344
+p00311,unemployed | 46-50 | weekday,weekday,Shopping/grocery shopping,752,,,0.4886612869767794
+p00311,unemployed | 46-50 | weekday,weekday,Business visit in a working atmosphere,797,,,0.1364414503929
+p00311,unemployed | 46-50 | weekday,weekday,Return home,799,,,0.1364414503929
+p00311,unemployed | 46-50 | weekday,weekday,Pick up/drop off people,877,,,0.7802108665834026
+p00312,unemployed | 46-50 | weekday,weekday,Pick up/drop off people,643,,,4.436016569189784
+p00312,unemployed | 46-50 | weekday,weekday,Return home,651,,,4.436016569189784
+p00312,unemployed | 46-50 | weekday,weekday,Pick up/drop off people,900,,,16.07143757184069
+p00312,unemployed | 46-50 | weekday,weekday,Visitors/staying over,932,,,3.9433983559527084
+p00312,unemployed | 46-50 | weekday,weekday,Return home,986,,,3.9433983559527084
+p00313,unemployed | 46-50 | weekday,weekday,Shopping/grocery shopping,685,,,0.12986603933264182
+p00313,unemployed | 46-50 | weekday,weekday,Return home,695,,,0.12986603933264182
+p00313,unemployed | 46-50 | weekday,weekday,Shopping/grocery shopping,728,,,1.0684184335334639
+p00314,unemployed | 46-50 | weekday,weekday,Different motive,599,,,2.0560506594151575
+p00314,unemployed | 46-50 | weekday,weekday,Sports/hobbies,600,,,14.832610690205854
+p00314,unemployed | 46-50 | weekday,weekday,Pick up/drop off people,673,,,6.976880467197258
+p00314,unemployed | 46-50 | weekday,weekday,Return home,710,,,6.976880467197258
+p00316,incapacitated | 41-45 | weekday,weekday,Pick up/drop off people,517,,,2.552484507066974
+p00316,incapacitated | 41-45 | weekday,weekday,Return home,530,,,2.552484507066974
+p00317,incapacitated | 41-45 | weekday,weekday,Shopping/grocery shopping,340,,,1.1108532755341984
+p00317,incapacitated | 41-45 | weekday,weekday,Shopping/grocery shopping,388,,,2.433526262579811
+p00317,incapacitated | 41-45 | weekday,weekday,Different motive,442,,,1.3593873786985504
+p00317,incapacitated | 41-45 | weekday,weekday,Return home,653,,,1.3593873786985504
+p00318,incapacitated | 41-45 | weekday,weekday,Other leisure activities,613,,,1.7945326145416265
+p00318,incapacitated | 41-45 | weekday,weekday,Different motive,631,,,3.0868036455896517
+p00318,incapacitated | 41-45 | weekday,weekday,Pick up/drop off people,701,,,2.461653234379027
+p00318,incapacitated | 41-45 | weekday,weekday,Return home,703,,,2.461653234379027
+p00319,incapacitated | 41-45 | weekday,weekday,Other leisure activities,905,,,1.059585297177557
+p00319,incapacitated | 41-45 | weekday,weekday,Return home,929,,,1.059585297177557
+p00319,incapacitated | 41-45 | weekday,weekday,Visitors/staying over,1083,,,0.9857353528442095
+p00319,incapacitated | 41-45 | weekday,weekday,Return home,1163,,,0.9857353528442095
+p00320,unemployed | 65+ | weekday,weekday,Sports/hobbies,675,,,31.938877523618476
+p00320,unemployed | 65+ | weekday,weekday,Touring/hiking,727,,,3.466479624725183
+p00320,unemployed | 65+ | weekday,weekday,Return home,911,,,3.466479624725183
+p00322,unemployed | 65+ | weekday,weekday,Sports/hobbies,541,,,5.799094175993453
+p00322,unemployed | 65+ | weekday,weekday,Different motive,693,,,8.106783202770085
+p00322,unemployed | 65+ | weekday,weekday,Return home,731,,,8.106783202770085
+p00323,unemployed | 65+ | weekday,weekday,Other leisure activities,478,,,1.909777691356765
+p00323,unemployed | 65+ | weekday,weekday,Touring/hiking,530,,,1.037394685765616
+p00323,unemployed | 65+ | weekday,weekday,Collect/deliver goods,744,,,12.208283753394488
+p00323,unemployed | 65+ | weekday,weekday,Return home,747,,,12.208283753394488
+p00324,unemployed | 65+ | weekday,weekday,Sports/hobbies,810,,,19.806377722841273
+p00324,unemployed | 65+ | weekday,weekday,Visitors/staying over,917,,,3.9186766895668605
+p00324,unemployed | 65+ | weekday,weekday,Return home,1000,,,3.9186766895668605
+p00325,employed | 51-66 | weekday | Income=High income,weekday,Visitors/staying over,665,,,7.651715266244766
+p00325,employed | 51-66 | weekday | Income=High income,weekday,Return home,706,,,7.651715266244766
+p00326,employed | 51-66 | weekday | Income=High income,weekday,Taking education/course,580,,,1.0894799883525912
+p00326,employed | 51-66 | weekday | Income=High income,weekday,Return home,1030,,,1.0894799883525912
+p00327,employed | 51-66 | weekday | Income=High income,weekday,Shopping/grocery shopping,499,,,1.4561783417614185
+p00328,employed | 51-66 | weekday | Income=High income,weekday,Shopping/grocery shopping,332,,,0.7127831036468797
+p00328,employed | 51-66 | weekday | Income=High income,weekday,Return home,392,,,0.7127831036468797
+p00328,employed | 51-66 | weekday | Income=High income,weekday,Shopping/grocery shopping,488,,,2.64874888781253
+p00328,employed | 51-66 | weekday | Income=High income,weekday,Return home,505,,,2.64874888781253
+p00329,employed | 51-66 | weekday | Income=High income,weekday,Services/personal care,481,,,26.849608079777784
+p00330,employed | 51-66 | weekday | Income=Low income,weekday,Shopping/grocery shopping,493,,,3.3931058450198224
+p00330,employed | 51-66 | weekday | Income=Low income,weekday,Return home,510,,,3.3931058450198224
+p00330,employed | 51-66 | weekday | Income=Low income,weekday,Sports/hobbies,564,,,9.65609838550562
+p00330,employed | 51-66 | weekday | Income=Low income,weekday,Return home,690,,,9.65609838550562
+p00332,employed | 51-66 | weekday | Income=Low income,weekday,Taking education/course,763,,,5.461811070888267
+p00332,employed | 51-66 | weekday | Income=Low income,weekday,Business visit in a working atmosphere,952,,,23.437586603989626
+p00332,employed | 51-66 | weekday | Income=Low income,weekday,Return home,1397,,,23.437586603989626
+p00333,employed | 51-66 | weekday | Income=Low income,weekday,Different motive,499,,,0.776218900824223
+p00333,employed | 51-66 | weekday | Income=Low income,weekday,Return home,585,,,0.776218900824223
+p00335,inactive | 51-66 | weekday | Income=Above median,weekday,Visitors/staying over,800,,,9.855342492977497
+p00335,inactive | 51-66 | weekday | Income=Above median,weekday,Pick up/drop off people,1302,,,2.540880141933571
+p00335,inactive | 51-66 | weekday | Income=Above median,weekday,Return home,1309,,,2.540880141933571
+p00336,inactive | 51-66 | weekday | Income=Above median,weekday,Shopping/grocery shopping,727,,,0.5651601797595971
+p00336,inactive | 51-66 | weekday | Income=Above median,weekday,Return home,761,,,0.5651601797595971
+p00336,inactive | 51-66 | weekday | Income=Above median,weekday,Pick up/drop off people,981,,,0.08713051815530344
+p00338,inactive | 51-66 | weekday | Income=Above median,weekday,Collect/deliver goods,897,,,17.769243854614174
+p00338,inactive | 51-66 | weekday | Income=Above median,weekday,Return home,901,,,17.769243854614174
+p00338,inactive | 51-66 | weekday | Income=Above median,weekday,Pick up/drop off people,1063,,,7.948473765764908
+p00339,inactive | 51-66 | weekday | Income=Above median,weekday,Pick up/drop off people,1125,,,10.218692053193159
+p00339,inactive | 51-66 | weekday | Income=Above median,weekday,Return home,1131,,,10.218692053193159
+p00339,inactive | 51-66 | weekday | Income=Above median,weekday,Touring/hiking,1261,,,4.901606938125556
+p00340,inactive | 51-66 | weekday | Income=High income,weekday,Sports/hobbies,782,,,10.8139816909779
+p00341,inactive | 51-66 | weekday | Income=High income,weekday,Business visit in a working atmosphere,389,,,1.171591551270901
+p00341,inactive | 51-66 | weekday | Income=High income,weekday,Business visit in a working atmosphere,471,,,28.87614200657637
+p00341,inactive | 51-66 | weekday | Income=High income,weekday,Return home,748,,,28.87614200657637
+p00344,inactive | 51-66 | weekday | Income=High income,weekday,Business visit in a working atmosphere,423,,,1.5358808157325514
+p00344,inactive | 51-66 | weekday | Income=High income,weekday,Return home,654,,,1.5358808157325514
+p00345,inactive | 51-66 | weekday | Income=Low income,weekday,Touring/hiking,929,,,7.188685518089207
+p00345,inactive | 51-66 | weekday | Income=Low income,weekday,Other leisure activities,971,,,1.015360454268732
+p00345,inactive | 51-66 | weekday | Income=Low income,weekday,Return home,999,,,1.015360454268732
+p00345,inactive | 51-66 | weekday | Income=Low income,weekday,Shopping/grocery shopping,1078,,,19.03576104174429
+p00345,inactive | 51-66 | weekday | Income=Low income,weekday,Return home,1083,,,19.03576104174429
+p00347,inactive | 51-66 | weekday | Income=Low income,weekday,Touring/hiking,590,,,34.76982620751952
+p00347,inactive | 51-66 | weekday | Income=Low income,weekday,Shopping/grocery shopping,835,,,2.519294904990491
+p00347,inactive | 51-66 | weekday | Income=Low income,weekday,Return home,841,,,2.519294904990491
+p00348,inactive | 51-66 | weekday | Income=Low income,weekday,Collect/deliver goods,889,,,2.8573011750029886
+p00348,inactive | 51-66 | weekday | Income=Low income,weekday,Services/personal care,904,,,19.942844741125622
+p00348,inactive | 51-66 | weekday | Income=Low income,weekday,Different motive,908,,,13.69496453423801
+p00348,inactive | 51-66 | weekday | Income=Low income,weekday,Visitors/staying over,915,,,2.74524612799281
+p00348,inactive | 51-66 | weekday | Income=Low income,weekday,Return home,1026,,,2.74524612799281
+p00349,inactive | 51-66 | weekday | Income=Low income,weekday,Visitors/staying over,694,,,5.832964537785572
+p00349,inactive | 51-66 | weekday | Income=Low income,weekday,Return home,741,,,5.832964537785572
+p00351,inactive | 51-66 | weekday | Income=Median,weekday,To and from work,768,,,0.7814311622395049
+p00351,inactive | 51-66 | weekday | Income=Median,weekday,Return home,982,,,0.7814311622395049
+p00351,inactive | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,1233,,,17.77899735442863
+p00351,inactive | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,1251,,,0.8924575465692781
+p00351,inactive | 51-66 | weekday | Income=Median,weekday,Return home,1282,,,0.8924575465692781
+p00352,inactive | 51-66 | weekday | Income=Median,weekday,To and from work,477,,,3.7457514565951104
+p00352,inactive | 51-66 | weekday | Income=Median,weekday,Business visit in a working atmosphere,1089,,,67.53310498925549
+p00352,inactive | 51-66 | weekday | Income=Median,weekday,To and from work,1103,,,16.656885699550692
+p00353,inactive | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,540,,,1.5883147032903913
+p00353,inactive | 51-66 | weekday | Income=Median,weekday,Return home,553,,,1.5883147032903913
+p00353,inactive | 51-66 | weekday | Income=Median,weekday,To and from work,562,,,5.917357231552392
+p00353,inactive | 51-66 | weekday | Income=Median,weekday,Return home,975,,,5.917357231552392
+p00354,inactive | 51-66 | weekday | Income=Median,weekday,To and from work,451,,,6.5371349404309536
+p00354,inactive | 51-66 | weekday | Income=Median,weekday,Return home,987,,,6.5371349404309536
+p00354,inactive | 51-66 | weekday | Income=Median,weekday,To and from work,1259,,,50.74610447134538
+p00355,employed | 36-40 | weekday | Income=High income,weekday,Pick up/drop off people,789,,,1.4612328829250376
+p00355,employed | 36-40 | weekday | Income=High income,weekday,Return home,799,,,1.4612328829250376
+p00355,employed | 36-40 | weekday | Income=High income,weekday,Visitors/staying over,933,,,0.3265258255786886
+p00355,employed | 36-40 | weekday | Income=High income,weekday,Touring/hiking,988,,,3.9716209581891784
+p00355,employed | 36-40 | weekday | Income=High income,weekday,Return home,1125,,,3.9716209581891784
+p00355,employed | 36-40 | weekday | Income=High income,weekday,Pick up/drop off people,1153,,,5.401005186892619
+p00355,employed | 36-40 | weekday | Income=High income,weekday,Sports/hobbies,1188,,,15.251991993293329
+p00355,employed | 36-40 | weekday | Income=High income,weekday,Return home,1286,,,15.251991993293329
+p00357,employed | 36-40 | weekday | Income=High income,weekday,Sports/hobbies,633,,,9.382912209609033
+p00357,employed | 36-40 | weekday | Income=High income,weekday,Return home,739,,,9.382912209609033
+p00357,employed | 36-40 | weekday | Income=High income,weekday,To and from work,762,,,14.754871079727291
+p00358,employed | 36-40 | weekday | Income=High income,weekday,Touring/hiking,456,,,6.928358265656652
+p00359,employed | 36-40 | weekday | Income=High income,weekday,Other leisure activities,936,,,1.939849637167755
+p00359,employed | 36-40 | weekday | Income=High income,weekday,Services/personal care,965,,,1.3767342143850327
+p00359,employed | 36-40 | weekday | Income=High income,weekday,To and from work,1062,,,13.199444587366848
+p00359,employed | 36-40 | weekday | Income=High income,weekday,Visitors/staying over,1187,,,9.251769453385485
+p00359,employed | 36-40 | weekday | Income=High income,weekday,Return home,1256,,,9.251769453385485
+p00360,retired | 65+ | weekday | Income=Above median,weekday,Taking education/course,1030,,,7.181178508974226
+p00362,retired | 65+ | weekday | Income=Above median,weekday,Sports/hobbies,347,,,1.5460398832069038
+p00362,retired | 65+ | weekday | Income=Above median,weekday,Return home,445,,,1.5460398832069038
+p00362,retired | 65+ | weekday | Income=Above median,weekday,Pick up/drop off people,739,,,54.7154079452903
+p00364,retired | 65+ | weekday | Income=Above median,weekday,Shopping/grocery shopping,911,,,0.9491111538819023
+p00364,retired | 65+ | weekday | Income=Above median,weekday,Return home,1030,,,0.9491111538819023
+p00364,retired | 65+ | weekday | Income=Above median,weekday,Touring/hiking,1123,,,2.83602200582111
+p00366,retired | 65+ | weekday | Income=Below median,weekday,Services/personal care,1001,,,1.53861518375901
+p00367,retired | 65+ | weekday | Income=Below median,weekday,Shopping/grocery shopping,737,,,10.487057067978185
+p00367,retired | 65+ | weekday | Income=Below median,weekday,Return home,1037,,,10.487057067978185
+p00367,retired | 65+ | weekday | Income=Below median,weekday,Collect/deliver goods,1336,,,13.439684125837294
+p00368,retired | 65+ | weekday | Income=Below median,weekday,Services/personal care,525,,,2.505459869490199
+p00368,retired | 65+ | weekday | Income=Below median,weekday,Other leisure activities,554,,,58.55160609313139
+p00368,retired | 65+ | weekday | Income=Below median,weekday,Return home,565,,,58.55160609313139
+p00369,retired | 65+ | weekday | Income=Below median,weekday,Shopping/grocery shopping,529,,,0.8085341658171225
+p00369,retired | 65+ | weekday | Income=Below median,weekday,Return home,557,,,0.8085341658171225
+p00369,retired | 65+ | weekday | Income=Below median,weekday,Shopping/grocery shopping,638,,,3.5470002054343794
+p00369,retired | 65+ | weekday | Income=Below median,weekday,Return home,644,,,3.5470002054343794
+p00370,retired | 65+ | weekday | Income=High income,weekday,Other leisure activities,629,,,1.18908227980511
+p00370,retired | 65+ | weekday | Income=High income,weekday,Return home,684,,,1.18908227980511
+p00370,retired | 65+ | weekday | Income=High income,weekday,To and from work,821,,,25.04104982276673
+p00370,retired | 65+ | weekday | Income=High income,weekday,Return home,890,,,25.04104982276673
+p00370,retired | 65+ | weekday | Income=High income,weekday,Other leisure activities,928,,,46.021184154090335
+p00371,retired | 65+ | weekday | Income=High income,weekday,Pick up/drop off people,800,,,7.415462008878948
+p00371,retired | 65+ | weekday | Income=High income,weekday,Pick up/drop off people,819,,,0.21843004214202305
+p00371,retired | 65+ | weekday | Income=High income,weekday,Return home,844,,,0.21843004214202305
+p00372,retired | 65+ | weekday | Income=High income,weekday,Collect/deliver goods,482,,,1.85833662582152
+p00372,retired | 65+ | weekday | Income=High income,weekday,Return home,505,,,1.85833662582152
+p00372,retired | 65+ | weekday | Income=High income,weekday,Pick up/drop off people,598,,,4.7293192426564366
+p00372,retired | 65+ | weekday | Income=High income,weekday,Return home,599,,,4.7293192426564366
+p00372,retired | 65+ | weekday | Income=High income,weekday,Services/personal care,619,,,6.9026823239656565
+p00374,retired | 65+ | weekday | Income=High income,weekday,Other leisure activities,757,,,2.136793320185588
+p00374,retired | 65+ | weekday | Income=High income,weekday,Return home,914,,,2.136793320185588
+p00376,retired | 65+ | weekday | Income=Low income,weekday,Sports/hobbies,617,,,2.4087027616501917
+p00377,retired | 65+ | weekday | Income=Low income,weekday,Sports/hobbies,677,,,3.526788394729695
+p00378,retired | 65+ | weekday | Income=Low income,weekday,Touring/hiking,529,,,1.5156710679040384
+p00380,retired | 65+ | weekday | Income=Median,weekday,To and from work,621,,,5.774609657408363
+p00380,retired | 65+ | weekday | Income=Median,weekday,Return home,756,,,5.774609657408363
+p00381,retired | 65+ | weekday | Income=Median,weekday,Other leisure activities,864,,,1.0488724489961108
+p00381,retired | 65+ | weekday | Income=Median,weekday,Return home,1005,,,1.0488724489961108
+p00381,retired | 65+ | weekday | Income=Median,weekday,To and from work,1082,,,5.542132365909368
+p00381,retired | 65+ | weekday | Income=Median,weekday,Return home,1234,,,5.542132365909368
+p00382,retired | 65+ | weekday | Income=Median,weekday,Shopping/grocery shopping,602,,,1.0773130068526848
+p00382,retired | 65+ | weekday | Income=Median,weekday,Return home,632,,,1.0773130068526848
+p00382,retired | 65+ | weekday | Income=Median,weekday,Other leisure activities,738,,,11.81710877714084
+p00382,retired | 65+ | weekday | Income=Median,weekday,Return home,917,,,11.81710877714084
+p00383,retired | 65+ | weekday | Income=Median,weekday,Pick up/drop off people,542,,,0.6890058128619785
+p00383,retired | 65+ | weekday | Income=Median,weekday,Return home,626,,,0.6890058128619785
+p00383,retired | 65+ | weekday | Income=Median,weekday,Pick up/drop off people,799,,,0.8856081831853009
+p00383,retired | 65+ | weekday | Income=Median,weekday,Pick up/drop off people,806,,,0.8184575855984887
+p00383,retired | 65+ | weekday | Income=Median,weekday,Return home,813,,,0.8184575855984887
+p00383,retired | 65+ | weekday | Income=Median,weekday,To and from work,821,,,2.5434019380627486
+p00383,retired | 65+ | weekday | Income=Median,weekday,Return home,1034,,,2.5434019380627486
+p00384,retired | 65+ | weekday | Income=Median,weekday,Shopping/grocery shopping,738,,,4.283166829583228
+p00385,incapacitated | 31-35 | weekday,weekday,Taking education/course,532,,,15.791327752199585
+p00386,incapacitated | 31-35 | weekday,weekday,Different motive,449,,,2.1486031590228336
+p00386,incapacitated | 31-35 | weekday,weekday,Return home,541,,,2.1486031590228336
+p00387,incapacitated | 31-35 | weekday,weekday,Other leisure activities,550,,,4.53610865620318
+p00388,incapacitated | 31-35 | weekday,weekday,Shopping/grocery shopping,679,,,0.1861326502736971
+p00388,incapacitated | 31-35 | weekday,weekday,Return home,691,,,0.1861326502736971
+p00388,incapacitated | 31-35 | weekday,weekday,Other leisure activities,814,,,2.790526229378819
+p00389,incapacitated | 31-35 | weekday,weekday,Other leisure activities,544,,,0.32197637110349214
+p00389,incapacitated | 31-35 | weekday,weekday,Return home,580,,,0.32197637110349214
+p00389,incapacitated | 31-35 | weekday,weekday,Pick up/drop off people,739,,,26.29802384127267
+p00390,retired | 51-66 | weekday | Income=Median,weekday,To and from work,587,,,25.15701708803998
+p00391,retired | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,572,,,9.215472886119562
+p00391,retired | 51-66 | weekday | Income=Median,weekday,Return home,631,,,9.215472886119562
+p00391,retired | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,909,,,1.451071034246326
+p00391,retired | 51-66 | weekday | Income=Median,weekday,Return home,951,,,1.451071034246326
+p00391,retired | 51-66 | weekday | Income=Median,weekday,Collect/deliver goods,1139,,,1.108495733930641
+p00392,retired | 51-66 | weekday | Income=Median,weekday,Sports/hobbies,589,,,1.0011932883006271
+p00392,retired | 51-66 | weekday | Income=Median,weekday,Sports/hobbies,656,,,20.754712109806437
+p00392,retired | 51-66 | weekday | Income=Median,weekday,Sports/hobbies,797,,,5.651116758173333
+p00392,retired | 51-66 | weekday | Income=Median,weekday,Services/personal care,1009,,,2.7448322314427838
+p00392,retired | 51-66 | weekday | Income=Median,weekday,Return home,1045,,,2.7448322314427838
+p00393,retired | 51-66 | weekday | Income=Median,weekday,Different motive,473,,,5.5804800334860385
+p00393,retired | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,474,,,0.8493209429551396
+p00393,retired | 51-66 | weekday | Income=Median,weekday,Services/personal care,488,,,20.597848640781216
+p00393,retired | 51-66 | weekday | Income=Median,weekday,Return home,514,,,20.597848640781216
+p00393,retired | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,618,,,2.901866433027234
+p00394,retired | 51-66 | weekday | Income=Median,weekday,Shopping/grocery shopping,591,,,1.9152297175046762
+p00394,retired | 51-66 | weekday | Income=Median,weekday,Return home,598,,,1.9152297175046762
+p00394,retired | 51-66 | weekday | Income=Median,weekday,Services/personal care,724,,,0.7649677799578855
+p00394,retired | 51-66 | weekday | Income=Median,weekday,Collect/deliver goods,754,,,4.051059291859571
+p00394,retired | 51-66 | weekday | Income=Median,weekday,Collect/deliver goods,765,,,3.775071418243066
+p00394,retired | 51-66 | weekday | Income=Median,weekday,Return home,772,,,3.775071418243066
+p00395,employed | 31-35 | weekday | Income=High income,weekday,Touring/hiking,405,,,3.033941759819721
+p00395,employed | 31-35 | weekday | Income=High income,weekday,Return home,549,,,3.033941759819721
+p00396,employed | 31-35 | weekday | Income=High income,weekday,Shopping/grocery shopping,513,,,1.025921413043021
+p00396,employed | 31-35 | weekday | Income=High income,weekday,Touring/hiking,528,,,1.4453480237150105
+p00396,employed | 31-35 | weekday | Income=High income,weekday,Shopping/grocery shopping,663,,,2.2016670062806987
+p00396,employed | 31-35 | weekday | Income=High income,weekday,Return home,674,,,2.2016670062806987
+p00396,employed | 31-35 | weekday | Income=High income,weekday,Touring/hiking,832,,,1.7826103068426133
+p00397,employed | 31-35 | weekday | Income=High income,weekday,Pick up/drop off people,333,,,6.816579325014494
+p00397,employed | 31-35 | weekday | Income=High income,weekday,Different motive,357,,,0.7001964178158175
+p00397,employed | 31-35 | weekday | Income=High income,weekday,Return home,536,,,0.7001964178158175
+p00398,employed | 31-35 | weekday | Income=High income,weekday,Touring/hiking,540,,,12.583500236219486
+p00398,employed | 31-35 | weekday | Income=High income,weekday,Touring/hiking,820,,,3.68659717078939
+p00398,employed | 31-35 | weekday | Income=High income,weekday,Different motive,1015,,,13.713308125124396
+p00398,employed | 31-35 | weekday | Income=High income,weekday,To and from work,1042,,,15.114243891348604
+p00399,employed | 31-35 | weekday | Income=High income,weekday,Touring/hiking,456,,,3.8458826710182774
+p00399,employed | 31-35 | weekday | Income=High income,weekday,Return home,580,,,3.8458826710182774
+p00399,employed | 31-35 | weekday | Income=High income,weekday,Business visit in a working atmosphere,620,,,5.542902056427786
+p00399,employed | 31-35 | weekday | Income=High income,weekday,Return home,641,,,5.542902056427786
+p00399,employed | 31-35 | weekday | Income=High income,weekday,Shopping/grocery shopping,668,,,5.167710931178363
+p00400,employed | 31-35 | weekday | Income=Median,weekday,Different motive,801,,,0.5974188230796804
+p00400,employed | 31-35 | weekday | Income=Median,weekday,To and from work,909,,,4.995376699632386
+p00400,employed | 31-35 | weekday | Income=Median,weekday,Return home,1343,,,4.995376699632386
+p00401,employed | 31-35 | weekday | Income=Median,weekday,Shopping/grocery shopping,907,,,2.668766936668018
+p00401,employed | 31-35 | weekday | Income=Median,weekday,Return home,912,,,2.668766936668018
+p00401,employed | 31-35 | weekday | Income=Median,weekday,Pick up/drop off people,1002,,,0.49853898703696775
+p00401,employed | 31-35 | weekday | Income=Median,weekday,Return home,1023,,,0.49853898703696775
+p00402,employed | 31-35 | weekday | Income=Median,weekday,Pick up/drop off people,528,,,1.7757582946469206
+p00402,employed | 31-35 | weekday | Income=Median,weekday,To and from work,534,,,45.9552369422027
+p00402,employed | 31-35 | weekday | Income=Median,weekday,Sports/hobbies,1216,,,4.108583787447314
+p00402,employed | 31-35 | weekday | Income=Median,weekday,Return home,1276,,,4.108583787447314
+p00402,employed | 31-35 | weekday | Income=Median,weekday,Sports/hobbies,1306,,,5.588433290644014
+p00402,employed | 31-35 | weekday | Income=Median,weekday,Return home,1369,,,5.588433290644014
+p00403,employed | 31-35 | weekday | Income=Median,weekday,Visitors/staying over,461,,,0.09557875632025836
+p00404,employed | 31-35 | weekday | Income=Median,weekday,Sports/hobbies,485,,,5.442995036950821
+p00404,employed | 31-35 | weekday | Income=Median,weekday,Return home,577,,,5.442995036950821
+p00404,employed | 31-35 | weekday | Income=Median,weekday,Visitors/staying over,927,,,3.875807909871995
+p00405,employed | 41-45 | weekday | Income=Above median,weekday,To and from work,503,,,19.435538034383235
+p00405,employed | 41-45 | weekday | Income=Above median,weekday,Return home,975,,,19.435538034383235
+p00405,employed | 41-45 | weekday | Income=Above median,weekday,Taking education/course,1313,,,0.43211970884303885
+p00406,employed | 41-45 | weekday | Income=Above median,weekday,To and from work,559,,,18.436891604341163
+p00406,employed | 41-45 | weekday | Income=Above median,weekday,To and from work,663,,,15.692992233998446
+p00406,employed | 41-45 | weekday | Income=Above median,weekday,Other leisure activities,1131,,,0.18143700974064983
+p00406,employed | 41-45 | weekday | Income=Above median,weekday,Visitors/staying over,1144,,,22.666436617331687
+p00406,employed | 41-45 | weekday | Income=Above median,weekday,Return home,1268,,,22.666436617331687
+p00406,employed | 41-45 | weekday | Income=Above median,weekday,Shopping/grocery shopping,1369,,,5.468363186346147
+p00407,employed | 41-45 | weekday | Income=Above median,weekday,Pick up/drop off people,632,,,2.2593295139293397
+p00407,employed | 41-45 | weekday | Income=Above median,weekday,Return home,636,,,2.2593295139293397
+p00407,employed | 41-45 | weekday | Income=Above median,weekday,Touring/hiking,663,,,0.9392187688082118
+p00407,employed | 41-45 | weekday | Income=Above median,weekday,Return home,777,,,0.9392187688082118
+p00408,employed | 41-45 | weekday | Income=Above median,weekday,Sports/hobbies,685,,,2.8081303949285576
+p00408,employed | 41-45 | weekday | Income=Above median,weekday,Return home,816,,,2.8081303949285576
+p00408,employed | 41-45 | weekday | Income=Above median,weekday,Collect/deliver goods,868,,,2.1016079742923206
+p00408,employed | 41-45 | weekday | Income=Above median,weekday,Return home,881,,,2.1016079742923206
+p00408,employed | 41-45 | weekday | Income=Above median,weekday,Shopping/grocery shopping,1262,,,0.5058606410740915
+p00408,employed | 41-45 | weekday | Income=Above median,weekday,Return home,1294,,,0.5058606410740915
+p00409,employed | 41-45 | weekday | Income=Above median,weekday,Pick up/drop off people,394,,,0.27599862055808105
+p00409,employed | 41-45 | weekday | Income=Above median,weekday,Return home,396,,,0.27599862055808105
+p00409,employed | 41-45 | weekday | Income=Above median,weekday,Sports/hobbies,535,,,0.9472733638883475
+p00409,employed | 41-45 | weekday | Income=Above median,weekday,Return home,695,,,0.9472733638883475
+p00409,employed | 41-45 | weekday | Income=Above median,weekday,Sports/hobbies,955,,,2.4294320957988096
+p00410,employed | 41-45 | weekday | Income=High income,weekday,Pick up/drop off people,574,,,1.5965386244486213
+p00410,employed | 41-45 | weekday | Income=High income,weekday,Return home,582,,,1.5965386244486213
+p00410,employed | 41-45 | weekday | Income=High income,weekday,Shopping/grocery shopping,597,,,2.1362836005749406
+p00410,employed | 41-45 | weekday | Income=High income,weekday,Return home,606,,,2.1362836005749406
+p00412,employed | 41-45 | weekday | Income=High income,weekday,Shopping/grocery shopping,613,,,0.571717731567694
+p00412,employed | 41-45 | weekday | Income=High income,weekday,Return home,690,,,0.571717731567694
+p00412,employed | 41-45 | weekday | Income=High income,weekday,Collect/deliver goods,775,,,0.5545634183672332
+p00413,employed | 41-45 | weekday | Income=High income,weekday,Shopping/grocery shopping,464,,,0.3923920318359597
+p00413,employed | 41-45 | weekday | Income=High income,weekday,Return home,471,,,0.3923920318359597
+p00414,employed | 41-45 | weekday | Income=High income,weekday,Sports/hobbies,417,,,6.407801440190371
+p00414,employed | 41-45 | weekday | Income=High income,weekday,Sports/hobbies,475,,,5.322341277820314
+p00414,employed | 41-45 | weekday | Income=High income,weekday,Services/personal care,527,,,4.6179032892953025
+p00414,employed | 41-45 | weekday | Income=High income,weekday,Visitors/staying over,538,,,1.2069423519272835
+p00414,employed | 41-45 | weekday | Income=High income,weekday,Return home,610,,,1.2069423519272835
+p00415,student | <18 | weekday | Income=Above median,weekday,Other leisure activities,597,,,2.44588442436165
+p00415,student | <18 | weekday | Income=Above median,weekday,Return home,693,,,2.44588442436165
+p00415,student | <18 | weekday | Income=Above median,weekday,To and from work,939,,,11.699794042867211
+p00417,student | <18 | weekday | Income=Above median,weekday,Sports/hobbies,571,,,1.2139064741694359
+p00417,student | <18 | weekday | Income=Above median,weekday,Shopping/grocery shopping,698,,,3.8429762452187437
+p00417,student | <18 | weekday | Income=Above median,weekday,Return home,702,,,3.8429762452187437
+p00418,student | <18 | weekday | Income=Above median,weekday,Taking education/course,454,,,0.29587143413064565
+p00418,student | <18 | weekday | Income=Above median,weekday,Return home,922,,,0.29587143413064565
+p00418,student | <18 | weekday | Income=Above median,weekday,Sports/hobbies,977,,,1.8167409783083768
+p00419,student | <18 | weekday | Income=Above median,weekday,Taking education/course,769,,,1.210715148288661
+p00419,student | <18 | weekday | Income=Above median,weekday,Return home,985,,,1.210715148288661
+p00420,student | <18 | weekday | Income=High income,weekday,Collect/deliver goods,466,,,2.276534746019527
+p00420,student | <18 | weekday | Income=High income,weekday,Business visit in a working atmosphere,499,,,127.88859254021122
+p00420,student | <18 | weekday | Income=High income,weekday,Other leisure activities,518,,,0.9492711304759707
+p00420,student | <18 | weekday | Income=High income,weekday,Return home,634,,,0.9492711304759707
+p00421,student | <18 | weekday | Income=High income,weekday,Taking education/course,460,,,2.4328328238877415
+p00421,student | <18 | weekday | Income=High income,weekday,Return home,876,,,2.4328328238877415
+p00422,student | <18 | weekday | Income=High income,weekday,Sports/hobbies,609,,,4.577109844767178
+p00422,student | <18 | weekday | Income=High income,weekday,Return home,685,,,4.577109844767178
+p00422,student | <18 | weekday | Income=High income,weekday,Taking education/course,923,,,0.9017884540603351
+p00422,student | <18 | weekday | Income=High income,weekday,Return home,1308,,,0.9017884540603351
+p00423,student | <18 | weekday | Income=High income,weekday,Shopping/grocery shopping,469,,,0.08640380523441664
+p00423,student | <18 | weekday | Income=High income,weekday,Taking education/course,494,,,3.0668611590182624
+p00423,student | <18 | weekday | Income=High income,weekday,Taking education/course,605,,,3.1988563964652186
+p00423,student | <18 | weekday | Income=High income,weekday,Return home,901,,,3.1988563964652186
+p00424,student | <18 | weekday | Income=High income,weekday,Other leisure activities,558,,,10.185951474596797
+p00424,student | <18 | weekday | Income=High income,weekday,Return home,615,,,10.185951474596797
+p00424,student | <18 | weekday | Income=High income,weekday,Taking education/course,736,,,0.7183112876031988
+p00424,student | <18 | weekday | Income=High income,weekday,Return home,1199,,,0.7183112876031988
+p00425,employed | <18 | weekday | Income=Median,weekday,Sports/hobbies,673,,,32.78020724278301
+p00425,employed | <18 | weekday | Income=Median,weekday,Return home,800,,,32.78020724278301
+p00425,employed | <18 | weekday | Income=Median,weekday,Taking education/course,815,,,2.9499203585776868
+p00426,employed | <18 | weekday | Income=Median,weekday,Shopping/grocery shopping,799,,,0.6712755598838326
+p00426,employed | <18 | weekday | Income=Median,weekday,Return home,828,,,0.6712755598838326
+p00429,employed | <18 | weekday | Income=Median,weekday,Sports/hobbies,678,,,4.802938406581831
+p00429,employed | <18 | weekday | Income=Median,weekday,Return home,783,,,4.802938406581831
+p00429,employed | <18 | weekday | Income=Median,weekday,Shopping/grocery shopping,804,,,4.220634483569497
+p00429,employed | <18 | weekday | Income=Median,weekday,Return home,848,,,4.220634483569497
+p00432,employed | 26-30 | weekday | Income=Above median,weekday,Sports/hobbies,557,,,3.3547539872753998
+p00432,employed | 26-30 | weekday | Income=Above median,weekday,Return home,636,,,3.3547539872753998
+p00432,employed | 26-30 | weekday | Income=Above median,weekday,Sports/hobbies,812,,,17.59716499293433
+p00433,employed | 26-30 | weekday | Income=Above median,weekday,Services/personal care,230,,,1.4230471309907422
+p00433,employed | 26-30 | weekday | Income=Above median,weekday,Touring/hiking,256,,,7.762101734338069
+p00433,employed | 26-30 | weekday | Income=Above median,weekday,Return home,437,,,7.762101734338069
+p00434,employed | 26-30 | weekday | Income=Above median,weekday,Sports/hobbies,633,,,0.9705557025486012
+p00434,employed | 26-30 | weekday | Income=Above median,weekday,Return home,731,,,0.9705557025486012
+p00434,employed | 26-30 | weekday | Income=Above median,weekday,Visitors/staying over,871,,,0.4184069328635222
+p00434,employed | 26-30 | weekday | Income=Above median,weekday,Return home,1028,,,0.4184069328635222
+p00435,employed | 26-30 | weekday | Income=Below median,weekday,To and from work,432,,,9.418890230309795
+p00435,employed | 26-30 | weekday | Income=Below median,weekday,Return home,1098,,,9.418890230309795
+p00435,employed | 26-30 | weekday | Income=Below median,weekday,Other leisure activities,1256,,,1.92829579511415
+p00435,employed | 26-30 | weekday | Income=Below median,weekday,Return home,1321,,,1.92829579511415
+p00436,employed | 26-30 | weekday | Income=Below median,weekday,Shopping/grocery shopping,1439,,,0.9053029146133376
+p00438,employed | 26-30 | weekday | Income=Below median,weekday,To and from work,674,,,1.7651309452660355
+p00438,employed | 26-30 | weekday | Income=Below median,weekday,Sports/hobbies,1223,,,3.7746857444177624
+p00438,employed | 26-30 | weekday | Income=Below median,weekday,Return home,1267,,,3.7746857444177624
+p00439,employed | 26-30 | weekday | Income=Below median,weekday,Sports/hobbies,687,,,7.715533828143726
+p00439,employed | 26-30 | weekday | Income=Below median,weekday,Return home,776,,,7.715533828143726
+p00440,employed | 26-30 | weekday | Income=High income,weekday,Visitors/staying over,594,,,7.08822827358228
+p00440,employed | 26-30 | weekday | Income=High income,weekday,Return home,713,,,7.08822827358228
+p00440,employed | 26-30 | weekday | Income=High income,weekday,Shopping/grocery shopping,801,,,1.3850987767595286
+p00440,employed | 26-30 | weekday | Income=High income,weekday,Return home,822,,,1.3850987767595286
+p00440,employed | 26-30 | weekday | Income=High income,weekday,Sports/hobbies,1052,,,2.244339647980362
+p00440,employed | 26-30 | weekday | Income=High income,weekday,Return home,1187,,,2.244339647980362
+p00440,employed | 26-30 | weekday | Income=High income,weekday,Taking education/course,1399,,,0.16706116198158819
+p00442,employed | 26-30 | weekday | Income=High income,weekday,Collect/deliver goods,625,,,35.60676864419132
+p00442,employed | 26-30 | weekday | Income=High income,weekday,Return home,765,,,35.60676864419132
+p00442,employed | 26-30 | weekday | Income=High income,weekday,Shopping/grocery shopping,1113,,,0.7517727239770601
+p00442,employed | 26-30 | weekday | Income=High income,weekday,Business visit in a working atmosphere,1170,,,1.3821046126043117
+p00443,employed | 26-30 | weekday | Income=High income,weekday,Taking education/course,1142,,,3.7380144390602768
+p00443,employed | 26-30 | weekday | Income=High income,weekday,Return home,1413,,,3.7380144390602768
+p00444,employed | 26-30 | weekday | Income=High income,weekday,To and from work,254,,,170.86341382053058
+p00444,employed | 26-30 | weekday | Income=High income,weekday,Return home,866,,,170.86341382053058
+p00445,employed | 26-30 | weekday | Income=Median,weekday,Visitors/staying over,932,,,5.835758458101382
+p00445,employed | 26-30 | weekday | Income=Median,weekday,Return home,975,,,5.835758458101382
+p00445,employed | 26-30 | weekday | Income=Median,weekday,Visitors/staying over,1106,,,0.05523473481119536
+p00445,employed | 26-30 | weekday | Income=Median,weekday,Return home,1174,,,0.05523473481119536
+p00446,employed | 26-30 | weekday | Income=Median,weekday,Sports/hobbies,646,,,1.1140351202273273
+p00446,employed | 26-30 | weekday | Income=Median,weekday,Return home,685,,,1.1140351202273273
+p00447,employed | 26-30 | weekday | Income=Median,weekday,Taking education/course,512,,,6.442088995163887
+p00449,employed | 26-30 | weekday | Income=Median,weekday,Other leisure activities,760,,,3.066833500757491
+p00449,employed | 26-30 | weekday | Income=Median,weekday,Return home,785,,,3.066833500757491
+p00449,employed | 26-30 | weekday | Income=Median,weekday,Other leisure activities,790,,,1.5519619807193006
+p00449,employed | 26-30 | weekday | Income=Median,weekday,Return home,1064,,,1.5519619807193006
+p00450,student | 18-25 | weekday | Income=Above median,weekday,Taking education/course,213,,,17.762358350709285
+p00450,student | 18-25 | weekday | Income=Above median,weekday,Return home,633,,,17.762358350709285
+p00451,student | 18-25 | weekday | Income=Above median,weekday,Taking education/course,438,,,48.464617067551174
+p00451,student | 18-25 | weekday | Income=Above median,weekday,Return home,695,,,48.464617067551174
+p00451,student | 18-25 | weekday | Income=Above median,weekday,Shopping/grocery shopping,706,,,0.3244979326763205
+p00451,student | 18-25 | weekday | Income=Above median,weekday,Return home,729,,,0.3244979326763205
+p00451,student | 18-25 | weekday | Income=Above median,weekday,Collect/deliver goods,1232,,,19.550149818969263
+p00452,student | 18-25 | weekday | Income=Above median,weekday,Collect/deliver goods,1331,,,0.5200463572328662
+p00452,student | 18-25 | weekday | Income=Above median,weekday,Return home,1353,,,0.5200463572328662
+p00453,student | 18-25 | weekday | Income=Above median,weekday,Pick up/drop off people,771,,,2.585209642436571
+p00453,student | 18-25 | weekday | Income=Above median,weekday,Return home,781,,,2.585209642436571
+p00453,student | 18-25 | weekday | Income=Above median,weekday,Visitors/staying over,1018,,,12.257473692249627
+p00453,student | 18-25 | weekday | Income=Above median,weekday,Return home,1073,,,12.257473692249627
+p00454,student | 18-25 | weekday | Income=Above median,weekday,Services/personal care,460,,,1.3831408507606116
+p00454,student | 18-25 | weekday | Income=Above median,weekday,Collect/deliver goods,498,,,2.564616275237614
+p00454,student | 18-25 | weekday | Income=Above median,weekday,Sports/hobbies,546,,,3.0419802807530676
+p00454,student | 18-25 | weekday | Income=Above median,weekday,Taking education/course,615,,,27.849115604673223
+p00454,student | 18-25 | weekday | Income=Above median,weekday,Return home,822,,,27.849115604673223
+p00454,student | 18-25 | weekday | Income=Above median,weekday,Other leisure activities,1059,,,11.726785852173652
+p00454,student | 18-25 | weekday | Income=Above median,weekday,Shopping/grocery shopping,1120,,,1.9260352333783615
+p00454,student | 18-25 | weekday | Income=Above median,weekday,Collect/deliver goods,1129,,,1.7705049982330416
+p00454,student | 18-25 | weekday | Income=Above median,weekday,Return home,1135,,,1.7705049982330416
+p00455,employed | 18-25 | weekday | Income=Below median,weekday,Shopping/grocery shopping,818,,,1.622422075518398
+p00455,employed | 18-25 | weekday | Income=Below median,weekday,Return home,825,,,1.622422075518398
+p00455,employed | 18-25 | weekday | Income=Below median,weekday,Shopping/grocery shopping,853,,,0.46100959540081266
+p00455,employed | 18-25 | weekday | Income=Below median,weekday,Return home,883,,,0.46100959540081266
+p00455,employed | 18-25 | weekday | Income=Below median,weekday,Services/personal care,938,,,11.416590971786517
+p00457,employed | 18-25 | weekday | Income=Below median,weekday,To and from work,417,,,7.4397058134589855
+p00457,employed | 18-25 | weekday | Income=Below median,weekday,Return home,813,,,7.4397058134589855
+p00457,employed | 18-25 | weekday | Income=Below median,weekday,Touring/hiking,1139,,,6.432581546671585
+p00458,employed | 18-25 | weekday | Income=Below median,weekday,To and from work,532,,,2.6527232704342985
+p00460,employed | 18-25 | weekday | Income=High income,weekday,Visitors/staying over,559,,,14.745409615616959
+p00460,employed | 18-25 | weekday | Income=High income,weekday,Return home,953,,,14.745409615616959
+p00460,employed | 18-25 | weekday | Income=High income,weekday,Shopping/grocery shopping,997,,,1.6819116729460453
+p00461,employed | 18-25 | weekday | Income=High income,weekday,Sports/hobbies,927,,,0.27354166871423313
+p00462,employed | 18-25 | weekday | Income=High income,weekday,Services/personal care,536,,,6.407765129914973
+p00462,employed | 18-25 | weekday | Income=High income,weekday,Return home,564,,,6.407765129914973
+p00462,employed | 18-25 | weekday | Income=High income,weekday,Shopping/grocery shopping,686,,,0.17707895006865354
+p00463,employed | 18-25 | weekday | Income=High income,weekday,Shopping/grocery shopping,504,,,1.5057255086196542
+p00463,employed | 18-25 | weekday | Income=High income,weekday,Pick up/drop off people,538,,,0.4262413965584315
+p00463,employed | 18-25 | weekday | Income=High income,weekday,Services/personal care,540,,,3.913343173481128
+p00463,employed | 18-25 | weekday | Income=High income,weekday,Services/personal care,563,,,7.120141473290224
+p00463,employed | 18-25 | weekday | Income=High income,weekday,Return home,718,,,7.120141473290224
+p00464,employed | 18-25 | weekday | Income=High income,weekday,To and from work,348,,,7.979452243644348
+p00464,employed | 18-25 | weekday | Income=High income,weekday,Return home,977,,,7.979452243644348
+p00464,employed | 18-25 | weekday | Income=High income,weekday,Pick up/drop off people,1149,,,0.6400982656205978
+p00466,employed | 18-25 | weekday | Income=Median,weekday,Pick up/drop off people,537,,,1.8781442594476618
+p00466,employed | 18-25 | weekday | Income=Median,weekday,Return home,546,,,1.8781442594476618
+p00466,employed | 18-25 | weekday | Income=Median,weekday,Sports/hobbies,585,,,1.345151129532853
+p00466,employed | 18-25 | weekday | Income=Median,weekday,Return home,673,,,1.345151129532853
+p00467,employed | 18-25 | weekday | Income=Median,weekday,To and from work,585,,,1.7806456264147965
+p00467,employed | 18-25 | weekday | Income=Median,weekday,Return home,1074,,,1.7806456264147965
+p00468,employed | 18-25 | weekday | Income=Median,weekday,Pick up/drop off people,371,,,52.04414401938787
+p00468,employed | 18-25 | weekday | Income=Median,weekday,Return home,408,,,52.04414401938787
+p00468,employed | 18-25 | weekday | Income=Median,weekday,Services/personal care,651,,,0.5541157622642693
+p00468,employed | 18-25 | weekday | Income=Median,weekday,Return home,690,,,0.5541157622642693
+p00468,employed | 18-25 | weekday | Income=Median,weekday,Shopping/grocery shopping,705,,,10.266390515189071
+p00471,employed | 46-50 | weekday | Income=Above median,weekday,Shopping/grocery shopping,615,,,2.1465297657760902
+p00471,employed | 46-50 | weekday | Income=Above median,weekday,Return home,618,,,2.1465297657760902
+p00471,employed | 46-50 | weekday | Income=Above median,weekday,Sports/hobbies,1227,,,16.86206815454821
+p00472,employed | 46-50 | weekday | Income=Above median,weekday,Shopping/grocery shopping,617,,,1.9431234430420037
+p00472,employed | 46-50 | weekday | Income=Above median,weekday,Return home,632,,,1.9431234430420037
+p00472,employed | 46-50 | weekday | Income=Above median,weekday,Visitors/staying over,659,,,36.96497414289639
+p00473,employed | 46-50 | weekday | Income=Above median,weekday,Pick up/drop off people,440,,,1.2589855537373125
+p00473,employed | 46-50 | weekday | Income=Above median,weekday,Return home,452,,,1.2589855537373125
+p00473,employed | 46-50 | weekday | Income=Above median,weekday,Collect/deliver goods,541,,,1.250543235640532
+p00473,employed | 46-50 | weekday | Income=Above median,weekday,Return home,573,,,1.250543235640532
+p00474,employed | 46-50 | weekday | Income=Above median,weekday,Shopping/grocery shopping,711,,,15.765840008894354
+p00474,employed | 46-50 | weekday | Income=Above median,weekday,Return home,728,,,15.765840008894354
+p00474,employed | 46-50 | weekday | Income=Above median,weekday,Shopping/grocery shopping,785,,,9.99941844037191
+p00474,employed | 46-50 | weekday | Income=Above median,weekday,Return home,806,,,9.99941844037191
+p00475,employed | 46-50 | weekday | Income=Below median,weekday,Shopping/grocery shopping,495,,,1.7554287447836825
+p00475,employed | 46-50 | weekday | Income=Below median,weekday,Return home,515,,,1.7554287447836825
+p00476,employed | 46-50 | weekday | Income=Below median,weekday,Touring/hiking,495,,,2.290497970111043
+p00478,employed | 46-50 | weekday | Income=Below median,weekday,To and from work,260,,,0.33573331718112076
+p00479,employed | 46-50 | weekday | Income=Below median,weekday,Shopping/grocery shopping,495,,,6.069228061818262
+p00480,employed | 46-50 | weekday | Income=Low income,weekday,To and from work,784,,,30.935432863170497
+p00480,employed | 46-50 | weekday | Income=Low income,weekday,Business visit in a working atmosphere,939,,,28.74283901571801
+p00480,employed | 46-50 | weekday | Income=Low income,weekday,Return home,983,,,28.74283901571801
+p00481,employed | 46-50 | weekday | Income=Low income,weekday,Shopping/grocery shopping,585,,,4.451819410994535
+p00481,employed | 46-50 | weekday | Income=Low income,weekday,Return home,631,,,4.451819410994535
+p00481,employed | 46-50 | weekday | Income=Low income,weekday,To and from work,722,,,9.389411419315492
+p00482,employed | 46-50 | weekday | Income=Low income,weekday,Touring/hiking,557,,,3.4030111827412783
+p00482,employed | 46-50 | weekday | Income=Low income,weekday,Return home,610,,,3.4030111827412783
+p00483,employed | 46-50 | weekday | Income=Low income,weekday,To and from work,649,,,32.396773452271944
+p00483,employed | 46-50 | weekday | Income=Low income,weekday,Return home,857,,,32.396773452271944
+p00483,employed | 46-50 | weekday | Income=Low income,weekday,Visitors/staying over,986,,,7.238211510197751
+p00483,employed | 46-50 | weekday | Income=Low income,weekday,Other leisure activities,1066,,,6.262139923880178
+p00483,employed | 46-50 | weekday | Income=Low income,weekday,Visitors/staying over,1105,,,51.37658458219784
+p00483,employed | 46-50 | weekday | Income=Low income,weekday,Return home,1298,,,51.37658458219784
+p00483,employed | 46-50 | weekday | Income=Low income,weekday,Visitors/staying over,1414,,,1.2842438897455295
+p00484,employed | 46-50 | weekday | Income=Low income,weekday,Visitors/staying over,697,,,0.5839571003823062
+p00485,employed | 46-50 | weekday | Income=Median,weekday,To and from work,372,,,6.8666846399876444
+p00485,employed | 46-50 | weekday | Income=Median,weekday,Return home,789,,,6.8666846399876444
+p00486,employed | 46-50 | weekday | Income=Median,weekday,Pick up/drop off people,646,,,0.1629778396354957
+p00486,employed | 46-50 | weekday | Income=Median,weekday,Visitors/staying over,653,,,0.13343267187623598
+p00486,employed | 46-50 | weekday | Income=Median,weekday,Return home,867,,,0.13343267187623598
+p00487,employed | 46-50 | weekday | Income=Median,weekday,Visitors/staying over,614,,,0.989890494102867
+p00487,employed | 46-50 | weekday | Income=Median,weekday,Shopping/grocery shopping,726,,,0.9053732624348375
+p00487,employed | 46-50 | weekday | Income=Median,weekday,Return home,758,,,0.9053732624348375
+p00488,employed | 46-50 | weekday | Income=Median,weekday,Touring/hiking,568,,,1.9403930506654499
+p00490,inactive | 65+ | weekday | Income=Above median,weekday,Business visit in a working atmosphere,1022,,,1.3393410901024487
+p00490,inactive | 65+ | weekday | Income=Above median,weekday,To and from work,1052,,,27.109198887070196
+p00490,inactive | 65+ | weekday | Income=Above median,weekday,Sports/hobbies,1402,,,14.635190165055999
+p00491,inactive | 65+ | weekday | Income=Above median,weekday,Visitors/staying over,611,,,15.687586789521406
+p00491,inactive | 65+ | weekday | Income=Above median,weekday,Return home,662,,,15.687586789521406
+p00491,inactive | 65+ | weekday | Income=Above median,weekday,Shopping/grocery shopping,783,,,0.4671615395265292
+p00491,inactive | 65+ | weekday | Income=Above median,weekday,Return home,860,,,0.4671615395265292
+p00491,inactive | 65+ | weekday | Income=Above median,weekday,Different motive,1002,,,26.736096971769424
+p00492,inactive | 65+ | weekday | Income=Above median,weekday,Visitors/staying over,723,,,0.7316819255217502
+p00492,inactive | 65+ | weekday | Income=Above median,weekday,Return home,860,,,0.7316819255217502
+p00493,inactive | 65+ | weekday | Income=Above median,weekday,To and from work,811,,,20.870263366917474
+p00493,inactive | 65+ | weekday | Income=Above median,weekday,Taking education/course,1104,,,11.864733219307453
+p00493,inactive | 65+ | weekday | Income=Above median,weekday,Return home,1203,,,11.864733219307453
+p00494,inactive | 65+ | weekday | Income=Above median,weekday,Visitors/staying over,777,,,2.3641578638777947
+p00494,inactive | 65+ | weekday | Income=Above median,weekday,Return home,899,,,2.3641578638777947
+p00494,inactive | 65+ | weekday | Income=Above median,weekday,Shopping/grocery shopping,1188,,,5.0441068635570945
+p00494,inactive | 65+ | weekday | Income=Above median,weekday,Return home,1226,,,5.0441068635570945
+p00496,inactive | 65+ | weekday | Income=High income,weekday,Business visit in a working atmosphere,325,,,18.327662758726433
+p00497,inactive | 65+ | weekday | Income=High income,weekday,To and from work,580,,,7.797641104138504
+p00497,inactive | 65+ | weekday | Income=High income,weekday,Shopping/grocery shopping,1042,,,0.6814972909416168
+p00497,inactive | 65+ | weekday | Income=High income,weekday,Return home,1064,,,0.6814972909416168
+p00498,inactive | 65+ | weekday | Income=High income,weekday,Different motive,437,,,2.1915592594570588
+p00498,inactive | 65+ | weekday | Income=High income,weekday,Shopping/grocery shopping,618,,,5.431663566011101
+p00498,inactive | 65+ | weekday | Income=High income,weekday,Collect/deliver goods,657,,,0.4091829126591173
+p00498,inactive | 65+ | weekday | Income=High income,weekday,Return home,747,,,0.4091829126591173
+p00502,inactive | 65+ | weekday | Income=Low income,weekday,Other leisure activities,904,,,11.032477090970328
+p00502,inactive | 65+ | weekday | Income=Low income,weekday,Return home,947,,,11.032477090970328
+p00502,inactive | 65+ | weekday | Income=Low income,weekday,Shopping/grocery shopping,1157,,,2.8457965337937288
+p00503,inactive | 65+ | weekday | Income=Low income,weekday,Different motive,1121,,,11.073370555453828
+p00503,inactive | 65+ | weekday | Income=Low income,weekday,To and from work,1242,,,10.41430422885148
+p00503,inactive | 65+ | weekday | Income=Low income,weekday,Touring/hiking,1391,,,24.306918603837914
+p00504,inactive | 65+ | weekday | Income=Low income,weekday,Shopping/grocery shopping,894,,,1.3854559466809016
+p00504,inactive | 65+ | weekday | Income=Low income,weekday,Return home,918,,,1.3854559466809016
+p00504,inactive | 65+ | weekday | Income=Low income,weekday,Shopping/grocery shopping,937,,,6.52032532965309
+p00504,inactive | 65+ | weekday | Income=Low income,weekday,Return home,990,,,6.52032532965309
+p00505,incapacitated | 65+ | weekday,weekday,Visitors/staying over,1029,,,5.445473063342351
+p00505,incapacitated | 65+ | weekday,weekday,Return home,1148,,,5.445473063342351
+p00505,incapacitated | 65+ | weekday,weekday,To and from work,1177,,,2.6703123864455436
+p00506,incapacitated | 65+ | weekday,weekday,Shopping/grocery shopping,560,,,0.3271916232664848
+p00506,incapacitated | 65+ | weekday,weekday,Return home,606,,,0.3271916232664848
+p00507,incapacitated | 65+ | weekday,weekday,Shopping/grocery shopping,739,,,0.1691222729856444
+p00509,incapacitated | 65+ | weekday,weekday,Shopping/grocery shopping,575,,,0.03656135891109019
+p00509,incapacitated | 65+ | weekday,weekday,Return home,680,,,0.03656135891109019
+p00510,inactive | 41-45 | weekday,weekday,Pick up/drop off people,536,,,1.4314895320671328
+p00510,inactive | 41-45 | weekday,weekday,Return home,539,,,1.4314895320671328
+p00510,inactive | 41-45 | weekday,weekday,Business visit in a working atmosphere,700,,,1.2525163409525444
+p00510,inactive | 41-45 | weekday,weekday,Return home,746,,,1.2525163409525444
+p00511,inactive | 41-45 | weekday,weekday,Other leisure activities,525,,,2.6949059170844185
+p00511,inactive | 41-45 | weekday,weekday,Shopping/grocery shopping,645,,,1.6231031449770825
+p00511,inactive | 41-45 | weekday,weekday,Return home,672,,,1.6231031449770825
+p00512,inactive | 41-45 | weekday,weekday,Visitors/staying over,671,,,2.028415803381286
+p00512,inactive | 41-45 | weekday,weekday,Pick up/drop off people,761,,,1.6023514028502894
+p00512,inactive | 41-45 | weekday,weekday,Return home,792,,,1.6023514028502894
+p00514,inactive | 41-45 | weekday,weekday,Other leisure activities,365,,,0.7540676238692248
+p00514,inactive | 41-45 | weekday,weekday,Visitors/staying over,432,,,2.3354726356829016
+p00514,inactive | 41-45 | weekday,weekday,Different motive,810,,,1.6557866800361298
+p00514,inactive | 41-45 | weekday,weekday,Shopping/grocery shopping,908,,,3.8128361318339437
+p00514,inactive | 41-45 | weekday,weekday,Return home,933,,,3.8128361318339437
+p00515,employed | 65+ | weekday | Income=Median,weekday,Collect/deliver goods,435,,,33.6166195846742
+p00515,employed | 65+ | weekday | Income=Median,weekday,Touring/hiking,496,,,1.76140874210951
+p00515,employed | 65+ | weekday | Income=Median,weekday,Return home,500,,,1.76140874210951
+p00516,employed | 65+ | weekday | Income=Median,weekday,Sports/hobbies,386,,,3.1311462255441813
+p00516,employed | 65+ | weekday | Income=Median,weekday,To and from work,516,,,3.406640219089945
+p00516,employed | 65+ | weekday | Income=Median,weekday,Return home,611,,,3.406640219089945
+p00516,employed | 65+ | weekday | Income=Median,weekday,Other leisure activities,817,,,3.421644556474668
+p00516,employed | 65+ | weekday | Income=Median,weekday,Business visit in a working atmosphere,974,,,13.586085052953058
+p00516,employed | 65+ | weekday | Income=Median,weekday,Visitors/staying over,1136,,,2.330225771687822
+p00516,employed | 65+ | weekday | Income=Median,weekday,Business visit in a working atmosphere,1340,,,33.86448566051032
+p00516,employed | 65+ | weekday | Income=Median,weekday,Return home,1373,,,33.86448566051032
+p00517,employed | 65+ | weekday | Income=Median,weekday,Different motive,636,,,37.11768941289678
+p00518,employed | 65+ | weekday | Income=Median,weekday,Other leisure activities,512,,,5.067183828336942
+p00518,employed | 65+ | weekday | Income=Median,weekday,Return home,573,,,5.067183828336942
+p00518,employed | 65+ | weekday | Income=Median,weekday,Services/personal care,864,,,17.231174115198
+p00519,employed | 65+ | weekday | Income=Median,weekday,Shopping/grocery shopping,1074,,,0.45170975122788004
+p00519,employed | 65+ | weekday | Income=Median,weekday,Return home,1105,,,0.45170975122788004
+p00520,student | 41-45 | weekday,weekday,Touring/hiking,643,,,1.710289868966471
+p00521,student | 41-45 | weekday,weekday,Pick up/drop off people,434,,,10.332402737722239
+p00521,student | 41-45 | weekday,weekday,Shopping/grocery shopping,460,,,7.413255990205258
+p00521,student | 41-45 | weekday,weekday,Different motive,567,,,24.202519133195544
+p00521,student | 41-45 | weekday,weekday,Touring/hiking,569,,,1.6469456021955315
+p00521,student | 41-45 | weekday,weekday,Shopping/grocery shopping,743,,,4.421649882000141
+p00521,student | 41-45 | weekday,weekday,Return home,766,,,4.421649882000141
+p00521,student | 41-45 | weekday,weekday,Touring/hiking,858,,,3.362166791029229
+p00522,student | 41-45 | weekday,weekday,Shopping/grocery shopping,413,,,8.48957795150791
+p00522,student | 41-45 | weekday,weekday,Return home,499,,,8.48957795150791
+p00522,student | 41-45 | weekday,weekday,Pick up/drop off people,881,,,1.6584588172044794
+p00522,student | 41-45 | weekday,weekday,Return home,884,,,1.6584588172044794
+p00523,student | 41-45 | weekday,weekday,Taking education/course,290,,,20.80617471732062
+p00523,student | 41-45 | weekday,weekday,Return home,633,,,20.80617471732062
+p00523,student | 41-45 | weekday,weekday,Sports/hobbies,774,,,10.542431108895478
+p00523,student | 41-45 | weekday,weekday,Return home,903,,,10.542431108895478
+p00524,student | 41-45 | weekday,weekday,Pick up/drop off people,719,,,0.03906989425759474
+p00524,student | 41-45 | weekday,weekday,Return home,728,,,0.03906989425759474
+p00524,student | 41-45 | weekday,weekday,Pick up/drop off people,736,,,0.57319653813752
+p00524,student | 41-45 | weekday,weekday,Business visit in a working atmosphere,813,,,6.271516133272642
+p00524,student | 41-45 | weekday,weekday,Touring/hiking,892,,,5.172809887991014
+p00524,student | 41-45 | weekday,weekday,Pick up/drop off people,920,,,2.014519339867537
+p00524,student | 41-45 | weekday,weekday,Return home,922,,,2.014519339867537
+p00524,student | 41-45 | weekday,weekday,Visitors/staying over,1031,,,3.871042645997122
+p00525,inactive | 26-30 | weekday,weekday,Services/personal care,502,,,7.193922586459075
+p00526,inactive | 26-30 | weekday,weekday,Collect/deliver goods,412,,,1.5812260000281324
+p00526,inactive | 26-30 | weekday,weekday,Sports/hobbies,424,,,1.169571623817011
+p00526,inactive | 26-30 | weekday,weekday,Return home,557,,,1.169571623817011
+p00527,inactive | 26-30 | weekday,weekday,Services/personal care,293,,,1.5928342596988343
+p00527,inactive | 26-30 | weekday,weekday,Return home,315,,,1.5928342596988343
+p00528,inactive | 26-30 | weekday,weekday,Other leisure activities,565,,,8.505023382849707
+p00531,unemployed | 31-35 | weekday,weekday,Shopping/grocery shopping,462,,,0.8295545204856796
+p00531,unemployed | 31-35 | weekday,weekday,Taking education/course,476,,,5.2539466474477425
+p00531,unemployed | 31-35 | weekday,weekday,Return home,935,,,5.2539466474477425
+p00532,unemployed | 31-35 | weekday,weekday,Taking education/course,630,,,0.496790066104011
+p00532,unemployed | 31-35 | weekday,weekday,Return home,799,,,0.496790066104011
+p00532,unemployed | 31-35 | weekday,weekday,Different motive,927,,,5.660073024014633
+p00533,unemployed | 31-35 | weekday,weekday,Shopping/grocery shopping,660,,,0.4563279295878608
+p00534,unemployed | 31-35 | weekday,weekday,Taking education/course,662,,,7.239240901459132
+p00535,incapacitated | 36-40 | weekday,weekday,Pick up/drop off people,358,,,3.261749308345049
+p00535,incapacitated | 36-40 | weekday,weekday,Return home,370,,,3.261749308345049
+p00535,incapacitated | 36-40 | weekday,weekday,Pick up/drop off people,498,,,13.812309469567776
+p00535,incapacitated | 36-40 | weekday,weekday,Return home,553,,,13.812309469567776
+p00536,incapacitated | 36-40 | weekday,weekday,Taking education/course,1094,,,7.776548867316581
+p00536,incapacitated | 36-40 | weekday,weekday,Return home,1166,,,7.776548867316581
+p00539,incapacitated | 36-40 | weekday,weekday,Pick up/drop off people,433,,,3.864901403910951
+p00540,unemployed | 41-45 | weekday,weekday,Visitors/staying over,633,,,16.579740433750974
+p00540,unemployed | 41-45 | weekday,weekday,Return home,700,,,16.579740433750974
+p00541,unemployed | 41-45 | weekday,weekday,Shopping/grocery shopping,379,,,3.6287715835180463
+p00541,unemployed | 41-45 | weekday,weekday,Return home,384,,,3.6287715835180463
+p00543,unemployed | 41-45 | weekday,weekday,Visitors/staying over,788,,,0.5468859118774697
+p00543,unemployed | 41-45 | weekday,weekday,Return home,917,,,0.5468859118774697
+p00543,unemployed | 41-45 | weekday,weekday,Different motive,1127,,,8.325351509415517
+p00543,unemployed | 41-45 | weekday,weekday,Return home,1142,,,8.325351509415517
+p00544,unemployed | 41-45 | weekday,weekday,Services/personal care,468,,,7.153105312456416
+p00544,unemployed | 41-45 | weekday,weekday,Return home,575,,,7.153105312456416
+p00544,unemployed | 41-45 | weekday,weekday,Collect/deliver goods,1353,,,10.028109691055386
+p00544,unemployed | 41-45 | weekday,weekday,To and from work,1361,,,34.99076197716033
+p00545,working_retired | 51-66 | weekday,weekday,Services/personal care,401,,,2.323461665853858
+p00545,working_retired | 51-66 | weekday,weekday,Taking education/course,634,,,62.64037485082702
+p00545,working_retired | 51-66 | weekday,weekday,Return home,672,,,62.64037485082702
+p00546,working_retired | 51-66 | weekday,weekday,Other leisure activities,519,,,0.4999418530140741
+p00546,working_retired | 51-66 | weekday,weekday,Shopping/grocery shopping,655,,,10.72693898041069
+p00546,working_retired | 51-66 | weekday,weekday,Taking education/course,659,,,1.1558475024159063
+p00546,working_retired | 51-66 | weekday,weekday,Shopping/grocery shopping,682,,,0.12460487183967649
+p00546,working_retired | 51-66 | weekday,weekday,Return home,699,,,0.12460487183967649
+p00548,working_retired | 51-66 | weekday,weekday,Different motive,460,,,1.7516638962717446
+p00548,working_retired | 51-66 | weekday,weekday,Return home,776,,,1.7516638962717446
+p00549,working_retired | 51-66 | weekday,weekday,Shopping/grocery shopping,784,,,1.4961671470885838
+p00549,working_retired | 51-66 | weekday,weekday,Return home,808,,,1.4961671470885838
+p00550,inactive | 31-35 | weekday,weekday,Touring/hiking,363,,,1.9352226658811416
+p00550,inactive | 31-35 | weekday,weekday,Shopping/grocery shopping,450,,,1.1995082633955725
+p00550,inactive | 31-35 | weekday,weekday,Touring/hiking,469,,,4.864836691723424
+p00550,inactive | 31-35 | weekday,weekday,Pick up/drop off people,678,,,5.630334555559121
+p00550,inactive | 31-35 | weekday,weekday,Return home,695,,,5.630334555559121
+p00551,inactive | 31-35 | weekday,weekday,Services/personal care,629,,,12.341916384358298
+p00552,inactive | 31-35 | weekday,weekday,Touring/hiking,536,,,1.283790762686333
+p00552,inactive | 31-35 | weekday,weekday,Pick up/drop off people,778,,,8.714111050156683
+p00552,inactive | 31-35 | weekday,weekday,Return home,782,,,8.714111050156683
+p00553,inactive | 31-35 | weekday,weekday,Pick up/drop off people,789,,,7.761994389279236
+p00554,inactive | 31-35 | weekday,weekday,Different motive,665,,,2.440757640119676
+p00556,incapacitated | 46-50 | weekday,weekday,To and from work,701,,,39.26847604689899
+p00556,incapacitated | 46-50 | weekday,weekday,Return home,1093,,,39.26847604689899
+p00557,incapacitated | 46-50 | weekday,weekday,Collect/deliver goods,627,,,3.714458607732638
+p00557,incapacitated | 46-50 | weekday,weekday,To and from work,655,,,179.67748368751086
+p00557,incapacitated | 46-50 | weekday,weekday,Business visit in a working atmosphere,1149,,,9.130988162180422
+p00557,incapacitated | 46-50 | weekday,weekday,Taking education/course,1252,,,9.962320071672721
+p00558,incapacitated | 46-50 | weekday,weekday,Shopping/grocery shopping,382,,,4.463897559385521
+p00558,incapacitated | 46-50 | weekday,weekday,Return home,424,,,4.463897559385521
+p00558,incapacitated | 46-50 | weekday,weekday,Shopping/grocery shopping,689,,,0.13423643298309082
+p00558,incapacitated | 46-50 | weekday,weekday,Return home,733,,,0.13423643298309082
+p00559,incapacitated | 46-50 | weekday,weekday,Taking education/course,459,,,9.875421102500496
+p00559,incapacitated | 46-50 | weekday,weekday,Sports/hobbies,916,,,1.623212667326636
+p00559,incapacitated | 46-50 | weekday,weekday,Return home,962,,,1.623212667326636
+p00560,unemployed | 36-40 | weekday,weekday,Touring/hiking,494,,,1.3616300202714011
+p00560,unemployed | 36-40 | weekday,weekday,Business visit in a working atmosphere,537,,,16.216986968790593
+p00560,unemployed | 36-40 | weekday,weekday,Return home,614,,,16.216986968790593
+p00561,unemployed | 36-40 | weekday,weekday,Touring/hiking,455,,,6.7907438975619305
+p00561,unemployed | 36-40 | weekday,weekday,Touring/hiking,926,,,3.4002443430767824
+p00561,unemployed | 36-40 | weekday,weekday,Return home,935,,,3.4002443430767824
+p00563,unemployed | 36-40 | weekday,weekday,Pick up/drop off people,563,,,9.34036568084775
+p00563,unemployed | 36-40 | weekday,weekday,Services/personal care,575,,,3.5973644548091923
+p00563,unemployed | 36-40 | weekday,weekday,Return home,601,,,3.5973644548091923
+p00563,unemployed | 36-40 | weekday,weekday,Other leisure activities,752,,,4.133067416020946
+p00564,unemployed | 36-40 | weekday,weekday,Pick up/drop off people,896,,,33.162254166101754
+p00564,unemployed | 36-40 | weekday,weekday,Return home,909,,,33.162254166101754
+p00564,unemployed | 36-40 | weekday,weekday,Sports/hobbies,1161,,,2.611494770409459

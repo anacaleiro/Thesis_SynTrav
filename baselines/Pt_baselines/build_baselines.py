@@ -60,11 +60,12 @@ import os
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))           # baselines/Pt_baselines
+ROOT = os.path.dirname(os.path.dirname(HERE))                # project root
 ODIN_TRAIN = os.path.join(ROOT, "ODiN (DATA)", "DATAVERSE", "intermediarie_csvs", "odin_train.csv")
 ODIN_RESP = os.path.join(ROOT, "ODiN (DATA)", "DATAVERSE", "ODiN Data (RAW)", "Respondents.csv")
 CENSUS_DIR = os.path.join(ROOT, "Portugal_POI_data")
-OUT_DIR = os.path.join(ROOT, "Json_files")
+OUT_DIR = HERE                                               # baseline CSVs/reports live next to this script
 OEIRAS_CODE = "1110:Oeiras"   # municipality row (not the parish "Oeiras e São Julião...")
 
 # ── B2 calibration target: IMOB 2017 AML mode share, exactly as INJECTED in the Full prompt ──

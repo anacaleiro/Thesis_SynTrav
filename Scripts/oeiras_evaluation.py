@@ -59,10 +59,11 @@ if ROOT not in sys.path:
 from baselines.Pt_baselines.build_baselines import MODE_IMOB, MODE_DETAIL, PURPOSE_IMOB, DIST_MIDPOINT_KM   # same mappings as B1/B2p
 from Helpers.agent_demographics import assign_agent_demographics
 
-# ── Inputs ─────────────────────────────────────────────────────────────────────
+#  Inputs 
 JSON_DIR = os.path.join(ROOT, "Json_files")
-B1_FILE = os.path.join(JSON_DIR, "baseline_B1_trips.csv")
-B2P_FILE = os.path.join(JSON_DIR, "baseline_B2p_trips.csv")
+BASELINE_DIR = os.path.join(ROOT, "baselines", "Pt_baselines")
+B1_FILE = os.path.join(BASELINE_DIR, "baseline_B1_trips.csv")
+B2P_FILE = os.path.join(BASELINE_DIR, "baseline_B2p_trips.csv")
 WITHHELD_FILE = os.path.join(JSON_DIR, "withheld_targets_2026-11-18.json")
 TABLE_DIR = os.path.join(ROOT, "figures", "tables")
 
@@ -77,7 +78,8 @@ CONDITIONS = {
     "Full":        ("full",        [42, 7, 13], "B2p"),
 }
 POST_HOC = {"FreeV2", "FreeV2NoPat"}          # scored on the common cells, do not choose them
-RUN_FILE = os.path.join(JSON_DIR, "oeiras_{tag}_seed{seed}.json")
+RUN_DIR = os.path.join(JSON_DIR, "pt_ablations", "article_experiments")
+RUN_FILE = os.path.join(RUN_DIR, "oeiras_{tag}_seed{seed}.json")
 
 MIN_TRIPS_DISTANCE_CELL = 10   # distance means from fewer trips than this are not scored
 
@@ -95,7 +97,7 @@ MODES5 = ["car", "walk", "bicycle", "public_transport_TC", "other"]
 PURPOSES7 = ["work", "study", "accompany", "leisure", "shopping", "personal_business", "other"]
 
 
-# ── Loading ────────────────────────────────────────────────────────────────────
+#  Loading 
 
 def load_baseline(path):
     b = pd.read_csv(path)
@@ -187,7 +189,7 @@ def load_datasets(weighted):
     return datasets
 
 
-# ── Metrics: each returns {cell: (value, n_trips_unweighted)} ──────────────────
+#  Metrics: each returns {cell: (value, n_trips_unweighted)} 
 
 def _pct(sub, mask):
     total = sub["w"].sum()
@@ -317,7 +319,7 @@ def build_metrics(withheld):
     return metrics
 
 
-# ── Scoring ────────────────────────────────────────────────────────────────────
+#  Scoring 
 
 def score_cells(datasets, metrics):
     """Long DataFrame: one row per (metric, scored cell, dataset) with its absolute error."""

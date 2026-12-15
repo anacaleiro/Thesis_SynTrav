@@ -1,0 +1,7 @@
+condition,train_10provinces,holdout_utrecht,holdout_friesland
+SynTrav,1.0,1.0,1.0
+SMP (as reported),0.9943195374873819,0.992570002772387,0.991448275862069
+SMP | same pop,1.0,1.0,1.0
+SMP-tour,1.0,1.0,1.0
+SMP-matched,1.0,1.0,1.0
+Bootstrap person-days,1.0,1.0,1.0

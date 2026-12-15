@@ -1,0 +1,9 @@
+Withheld target,Unit,Cells,B1,C1,Free (post hoc),"Free, no patterns (post hoc)",B2p,Full
+Oeiras mode share (IMOB IV.1 (Oeiras)),pp,5 / 5,14.51,15.41 ± 0.60,**7.12 ± 0.88**,**7.47 ± 0.85**,2.38,7.59 ± 0.53
+PT share by sex x age (IMOB IV.3 (AML)),pp,10 / 10,10.89,14.84 ± 0.39,**7.27 ± 0.11**,17.09 ± 1.77,8.28,9.44 ± 1.15
+PT share by employment (IMOB IV.4 (AML)),pp,6 / 6,11.69,15.24 ± 0.29,**5.32 ± 0.17**,16.18 ± 1.48,4.92,8.56 ± 1.05
+Oeiras purpose share (outbound) (IMOB IV.13 (Oeiras)),pp,7 / 7,7.62,**6.52 ± 0.36**,**5.33 ± 0.50**,**4.31 ± 0.69**,6.33,7.10 ± 0.13
+Census commute mode (first work/study trip) (Census 2021 (Oeiras)),pp,45 / 45,16.87,19.65 ± 0.37,**12.40 ± 1.20**,**13.27 ± 1.03**,6.92,10.31 ± 0.62
+Oeiras mean trip distance (IMOB IV.15 (Oeiras)),km,1 / 1,2.85,9.56 ± 0.06,6.04 ± 0.25,3.93 ± 0.43,2.03,8.10 ± 0.18
+Mean distance by purpose x mode (IMOB IV.17 (AML)),km,3 / 35,0.67,**0.55 ± 0.09**,**0.57 ± 0.05**,0.65 ± 0.04 †,0.68,**0.58 ± 0.06**
+Closer than matched baseline (all seeds),,,—,2/7,6/7,3/7,—,1/6
