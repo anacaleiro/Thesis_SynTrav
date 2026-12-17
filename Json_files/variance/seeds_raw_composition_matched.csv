@@ -1,0 +1,161 @@
+model,label,metric,value,seed
+SynTrav,Llama 3.3-70B,SD,0.033752720625606615,3
+SynTrav,Llama 3.3-70B,SI,0.04428043054964669,3
+SynTrav,Llama 3.3-70B,DARD,0.43575896744035364,3
+SynTrav,Llama 3.3-70B,DailyLoc,0.05318432130265521,3
+SynTrav,Llama 3.3-70B,SD,0.02032664840807062,7
+SynTrav,Llama 3.3-70B,SI,0.0376744080748902,7
+SynTrav,Llama 3.3-70B,DARD,0.4443635654710547,7
+SynTrav,Llama 3.3-70B,DailyLoc,0.05947644853671878,7
+SynTrav,Llama 3.3-70B,SD,0.02674429644874982,13
+SynTrav,Llama 3.3-70B,SI,0.038019533591845865,13
+SynTrav,Llama 3.3-70B,DARD,0.4454198280139026,13
+SynTrav,Llama 3.3-70B,DailyLoc,0.06011228001372767,13
+SynTrav,Llama 3.3-70B,SD,0.03594402119891426,27
+SynTrav,Llama 3.3-70B,SI,0.03857359525422837,27
+SynTrav,Llama 3.3-70B,DARD,0.43380163844777025,27
+SynTrav,Llama 3.3-70B,DailyLoc,0.049846863400661384,27
+SynTrav,Llama 3.3-70B,SD,0.01864786602749648,42
+SynTrav,Llama 3.3-70B,SI,0.03472398303244201,42
+SynTrav,Llama 3.3-70B,DARD,0.45402025617885433,42
+SynTrav,Llama 3.3-70B,DailyLoc,0.04887186776485721,42
+SynTrav,GPT-4o-mini,SD,0.033205483712380524,3
+SynTrav,GPT-4o-mini,SI,0.027500630159467285,3
+SynTrav,GPT-4o-mini,DARD,0.4417618860652658,3
+SynTrav,GPT-4o-mini,DailyLoc,0.07662359132417071,3
+SynTrav,GPT-4o-mini,SD,0.026032392455874732,7
+SynTrav,GPT-4o-mini,SI,0.024500735625394548,7
+SynTrav,GPT-4o-mini,DARD,0.40156351288128156,7
+SynTrav,GPT-4o-mini,DailyLoc,0.04469826916958687,7
+SynTrav,GPT-4o-mini,SD,0.02513553240348714,13
+SynTrav,GPT-4o-mini,SI,0.032123190553547815,13
+SynTrav,GPT-4o-mini,DARD,0.43606986416424276,13
+SynTrav,GPT-4o-mini,DailyLoc,0.043647265176014756,13
+SynTrav,GPT-4o-mini,SD,0.020687529334987236,27
+SynTrav,GPT-4o-mini,SI,0.02805084213394,27
+SynTrav,GPT-4o-mini,DARD,0.41181709728777405,27
+SynTrav,GPT-4o-mini,DailyLoc,0.04540583319329183,27
+SynTrav,GPT-4o-mini,SD,0.019020070908428638,42
+SynTrav,GPT-4o-mini,SI,0.026524946819109156,42
+SynTrav,GPT-4o-mini,DARD,0.43542215100089954,42
+SynTrav,GPT-4o-mini,DailyLoc,0.06414446258391923,42
+SynTrav,Claude Haiku,SD,0.029057196510642553,3
+SynTrav,Claude Haiku,SI,0.031123764194719815,3
+SynTrav,Claude Haiku,DARD,0.4478996201905495,3
+SynTrav,Claude Haiku,DailyLoc,0.0816319455876261,3
+SynTrav,Claude Haiku,SD,0.035716205884025166,7
+SynTrav,Claude Haiku,SI,0.036926062255426766,7
+SynTrav,Claude Haiku,DARD,0.4497438874199655,7
+SynTrav,Claude Haiku,DailyLoc,0.06727857996798912,7
+SynTrav,Claude Haiku,SD,0.0172655635133043,13
+SynTrav,Claude Haiku,SI,0.06678932330444609,13
+SynTrav,Claude Haiku,DARD,0.4814952449618326,13
+SynTrav,Claude Haiku,DailyLoc,0.07968756476667824,13
+SynTrav,Claude Haiku,SD,0.03359512955739434,27
+SynTrav,Claude Haiku,SI,0.05304836192796956,27
+SynTrav,Claude Haiku,DARD,0.4642053571435548,27
+SynTrav,Claude Haiku,DailyLoc,0.06129529069000243,27
+SynTrav,Claude Haiku,SD,0.01839109659045842,42
+SynTrav,Claude Haiku,SI,0.04226085897044898,42
+SynTrav,Claude Haiku,DARD,0.4475058339045098,42
+SynTrav,Claude Haiku,DailyLoc,0.10177937856319129,42
+SynTrav,w/o daily plan,SD,0.026323473255546605,3
+SynTrav,w/o daily plan,SI,0.11780502237749625,3
+SynTrav,w/o daily plan,DARD,0.5357910175696381,3
+SynTrav,w/o daily plan,DailyLoc,0.04538077583552023,3
+SynTrav,w/o daily plan,SD,0.013368827421922169,7
+SynTrav,w/o daily plan,SI,0.1420525449052624,7
+SynTrav,w/o daily plan,DARD,0.5159547111677761,7
+SynTrav,w/o daily plan,DailyLoc,0.04299477840752613,7
+SynTrav,w/o daily plan,SD,0.023593212900168675,13
+SynTrav,w/o daily plan,SI,0.11131529908304927,13
+SynTrav,w/o daily plan,DARD,0.5386638070804685,13
+SynTrav,w/o daily plan,DailyLoc,0.041253162526926755,13
+SynTrav,w/o daily plan,SD,0.012347592928397075,27
+SynTrav,w/o daily plan,SI,0.13455871107493514,27
+SynTrav,w/o daily plan,DARD,0.5032269588586599,27
+SynTrav,w/o daily plan,DailyLoc,0.057090972037662585,27
+SynTrav,w/o daily plan,SD,0.014689351715801258,42
+SynTrav,w/o daily plan,SI,0.12265391526190682,42
+SynTrav,w/o daily plan,DARD,0.5152315364552187,42
+SynTrav,w/o daily plan,DailyLoc,0.03253426749809862,42
+SynTrav,w/o persona + pattern,SD,0.034449445749042656,3
+SynTrav,w/o persona + pattern,SI,0.11797689791990314,3
+SynTrav,w/o persona + pattern,DARD,0.5996627208089612,3
+SynTrav,w/o persona + pattern,DailyLoc,0.10786521742648349,3
+SynTrav,w/o persona + pattern,SD,0.034059878267957144,7
+SynTrav,w/o persona + pattern,SI,0.10938721486168164,7
+SynTrav,w/o persona + pattern,DARD,0.6025774950894541,7
+SynTrav,w/o persona + pattern,DailyLoc,0.11706848983751371,7
+SynTrav,w/o persona + pattern,SD,0.022698142077604365,13
+SynTrav,w/o persona + pattern,SI,0.12023073720776212,13
+SynTrav,w/o persona + pattern,DARD,0.6033953213015956,13
+SynTrav,w/o persona + pattern,DailyLoc,0.12365440591445787,13
+SynTrav,w/o persona + pattern,SD,0.02958415801418707,27
+SynTrav,w/o persona + pattern,SI,0.13475896996126602,27
+SynTrav,w/o persona + pattern,DARD,0.6049054963195472,27
+SynTrav,w/o persona + pattern,DailyLoc,0.10042900443768966,27
+SynTrav,w/o persona + pattern,SD,0.02239678705046725,42
+SynTrav,w/o persona + pattern,SI,0.1227957327242921,42
+SynTrav,w/o persona + pattern,DARD,0.5876807207412205,42
+SynTrav,w/o persona + pattern,DailyLoc,0.1089604287519988,42
+SynTrav,with distance reasoning,SD,0.1982812582388894,3
+SynTrav,with distance reasoning,SI,0.03909879926377053,3
+SynTrav,with distance reasoning,DARD,0.4393148524862343,3
+SynTrav,with distance reasoning,DailyLoc,0.07351408187152689,3
+SynTrav,with distance reasoning,SD,0.19384159083841315,7
+SynTrav,with distance reasoning,SI,0.04033528129540775,7
+SynTrav,with distance reasoning,DARD,0.4670069047184044,7
+SynTrav,with distance reasoning,DailyLoc,0.05610779778221038,7
+SynTrav,with distance reasoning,SD,0.2282760482463755,13
+SynTrav,with distance reasoning,SI,0.034479006095796655,13
+SynTrav,with distance reasoning,DARD,0.4397803536358339,13
+SynTrav,with distance reasoning,DailyLoc,0.07934805387117923,13
+SynTrav,with distance reasoning,SD,0.20477231212642938,27
+SynTrav,with distance reasoning,SI,0.04012520030201196,27
+SynTrav,with distance reasoning,DARD,0.43778068498647277,27
+SynTrav,with distance reasoning,DailyLoc,0.0427601706416729,27
+SynTrav,with distance reasoning,SD,0.18263779234191577,42
+SynTrav,with distance reasoning,SI,0.038379898475459105,42
+SynTrav,with distance reasoning,DARD,0.44121646007774273,42
+SynTrav,with distance reasoning,DailyLoc,0.03726056950529684,42
+SynTrav,with mode reasoning,SD,0.013046787869340765,3
+SynTrav,with mode reasoning,SI,0.04320562309332934,3
+SynTrav,with mode reasoning,DARD,0.46274767551742846,3
+SynTrav,with mode reasoning,DailyLoc,0.06120599718124961,3
+SynTrav,with mode reasoning,SD,0.014934206683666303,7
+SynTrav,with mode reasoning,SI,0.043138525065426835,7
+SynTrav,with mode reasoning,DARD,0.4349583762700941,7
+SynTrav,with mode reasoning,DailyLoc,0.05223094421816412,7
+SynTrav,with mode reasoning,SD,0.011111997475203543,13
+SynTrav,with mode reasoning,SI,0.04318244879982059,13
+SynTrav,with mode reasoning,DARD,0.43003986290512786,13
+SynTrav,with mode reasoning,DailyLoc,0.046982846848939365,13
+SynTrav,with mode reasoning,SD,0.01013981726876251,27
+SynTrav,with mode reasoning,SI,0.030527977424518325,27
+SynTrav,with mode reasoning,DARD,0.42979230606539237,27
+SynTrav,with mode reasoning,DailyLoc,0.03693139096857198,27
+SynTrav,with mode reasoning,SD,0.008415120271049521,42
+SynTrav,with mode reasoning,SI,0.039681732427096286,42
+SynTrav,with mode reasoning,DARD,0.4325950373492466,42
+SynTrav,with mode reasoning,DailyLoc,0.05762997543507014,42
+SynTrav,with mode + distance reasoning,SD,0.17869984419178983,3
+SynTrav,with mode + distance reasoning,SI,0.034575899807266615,3
+SynTrav,with mode + distance reasoning,DARD,0.42828885091304675,3
+SynTrav,with mode + distance reasoning,DailyLoc,0.07401560159921819,3
+SynTrav,with mode + distance reasoning,SD,0.1603286501932496,7
+SynTrav,with mode + distance reasoning,SI,0.03997638150422662,7
+SynTrav,with mode + distance reasoning,DARD,0.4560013294328359,7
+SynTrav,with mode + distance reasoning,DailyLoc,0.055677219162806706,7
+SynTrav,with mode + distance reasoning,SD,0.1597354208627914,13
+SynTrav,with mode + distance reasoning,SI,0.04478232658415818,13
+SynTrav,with mode + distance reasoning,DARD,0.4279415268368977,13
+SynTrav,with mode + distance reasoning,DailyLoc,0.05802582470534585,13
+SynTrav,with mode + distance reasoning,SD,0.18126865227602704,27
+SynTrav,with mode + distance reasoning,SI,0.035945315381702606,27
+SynTrav,with mode + distance reasoning,DARD,0.4223098680731009,27
+SynTrav,with mode + distance reasoning,DailyLoc,0.038184437578758224,27
+SynTrav,with mode + distance reasoning,SD,0.17453479496094773,42
+SynTrav,with mode + distance reasoning,SI,0.04739318768086067,42
+SynTrav,with mode + distance reasoning,DARD,0.43740503568082095,42
+SynTrav,with mode + distance reasoning,DailyLoc,0.04854202742164227,42
